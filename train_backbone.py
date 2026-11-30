@@ -167,6 +167,7 @@ def fit(
     semantic_weight: float = 0.1,
     context_weight: float = 0.1,
     context_folds: int = 5,
+    gradient_diagnostics: bool = False,
 ) -> Dict[str, float]:
     seed_everything(seed)
     optimizer = model.make_optimizer()
@@ -269,6 +270,36 @@ def fit(
             loss = loss + topology_weight * topology_loss
         if not torch.isfinite(loss):
             raise RuntimeError("Training produced a non-finite loss.")
+        if gradient_diagnostics and epoch == 0 and aux is not None:
+            def flat_gradient(component, parameters):
+                grads = torch.autograd.grad(
+                    component, parameters, retain_graph=True, allow_unused=True
+                )
+                return torch.cat([
+                    torch.zeros_like(p).reshape(-1) if g is None else g.detach().reshape(-1)
+                    for p, g in zip(parameters, grads)
+                ])
+
+            def grad_norm(value):
+                return torch.linalg.vector_norm(value).item()
+
+            def grad_cosine(a, b):
+                denominator = torch.linalg.vector_norm(a) * torch.linalg.vector_norm(b)
+                return float("nan") if denominator.item() < 1e-12 else (torch.dot(a, b) / denominator).item()
+
+            components = {"cls": loss_cls, "sem": semantic_weight * loss_sem,
+                          "ctx": context_weight * loss_ctx}
+            p_params = tuple(model.semantic_context.semantic_proj.parameters())
+            gnn_params = tuple(model.blocks.parameters())
+            p_grads = {key: flat_gradient(value, p_params) for key, value in components.items()}
+            gnn_grads = {key: flat_gradient(value, gnn_params) for key, value in components.items()}
+            print(
+                f"[GRAD-DIAG] mode={model.semantic_context.gradient_mode}\n"
+                f"  P: cls={grad_norm(p_grads['cls']):.6e}, sem={grad_norm(p_grads['sem']):.6e}, ctx={grad_norm(p_grads['ctx']):.6e}\n"
+                f"  P cosine: cls-sem={grad_cosine(p_grads['cls'], p_grads['sem']):.4f}, cls-ctx={grad_cosine(p_grads['cls'], p_grads['ctx']):.4f}, sem-ctx={grad_cosine(p_grads['sem'], p_grads['ctx']):.4f}\n"
+                f"  IGNN: cls={grad_norm(gnn_grads['cls']):.6e}, sem={grad_norm(gnn_grads['sem']):.6e}, ctx={grad_norm(gnn_grads['ctx']):.6e}",
+                flush=True,
+            )
         loss.backward()
         optimizer.step()
 
@@ -362,7 +393,7 @@ def fit(
     return metrics
 
 
-def build_variant(name, data, device, variant, *, config=None):
+def build_variant(name, data, device, variant, *, config=None, semantic_gradient_mode="isolated"):
     if config is None:
         config = MODEL_SETTINGS[name]
 
@@ -398,6 +429,7 @@ def build_variant(name, data, device, variant, *, config=None):
         spectral=(variant == "sfd"),
         fusion_mode=variant,
         cache_name=name,
+        semantic_gradient_mode=semantic_gradient_mode,
     ).to(device)
 
     copy_shared_parameters(plain, model)
@@ -429,6 +461,8 @@ def parse_args() -> argparse.Namespace:
         default=0.1,
         help="Weight of the semantic reconstruction loss.",
     )
+    parser.add_argument("--semantic-gradient-mode", choices=("isolated", "anchored", "joint"), default="isolated", help="Gradient flow strategy for semantic-context disentanglement.")
+    parser.add_argument("--gradient-diagnostics", action="store_true", help="Print per-loss gradient norms for the first training epoch.")
     parser.add_argument(
         "--context-weight",
         type=float,
@@ -497,7 +531,8 @@ def main() -> None:
             seed_everything(seed)
 
             model = build_variant(
-                name, data, device, args.variant, config=config
+                name, data, device, args.variant, config=config,
+                semantic_gradient_mode=args.semantic_gradient_mode,
             )
 
             record = fit(
@@ -509,6 +544,7 @@ def main() -> None:
                 semantic_weight=args.semantic_weight,
                 context_weight=args.context_weight,
                 context_folds=args.context_folds,
+                gradient_diagnostics=args.gradient_diagnostics,
             )  # record 就是一次实验的结果记录[一次split]
 
             record.update(
@@ -517,6 +553,7 @@ def main() -> None:
                 seed=seed,
                 variant=args.variant,
                 semantic_weight=args.semantic_weight,
+                semantic_gradient_mode=args.semantic_gradient_mode,
                 context_weight=args.context_weight,
                 context_folds=args.context_folds,
                 hops=config.hops,
@@ -541,6 +578,9 @@ def main() -> None:
 
     # 计算平均准确率和样本标准差----汇总实验结果
         scores = [r["test_accuracy"] for r in dataset_result["records"]]
+        val_scores = [r["best_val_accuracy"] for r in dataset_result["records"]]
+        val_mean = sum(val_scores) / len(val_scores)
+        val_std = math.sqrt(sum((x - val_mean) ** 2 for x in val_scores) / (len(val_scores) - 1)) if len(val_scores) > 1 else 0.
         best_scores = [r["best_test_accuracy"] for r in dataset_result["records"]]
 
         mean = sum(scores) / len(scores)
@@ -561,6 +601,8 @@ def main() -> None:
                 f"Date: {datetime.now():%Y-%m-%d %H:%M:%S}\n"
                 f"Dataset: {name}\n"
                 f"Variant: {args.variant}\n"
+                f"Gradient Mode: {args.semantic_gradient_mode}\n"
+                f"Best Val: {val_mean:.2%} ± {val_std:.2%}\n"
                 f"Val-selected Test: {mean:.2%} ± {std:.2%}\n"
                 f"Best Test: {best_mean:.2%} ± {best_std:.2%}\n"
                 f"n={len(scores)}\n\n"

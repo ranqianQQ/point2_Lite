@@ -632,8 +632,12 @@ class SemanticContextDisentangler(nn.Module):
         hops: int,
         width: int,
         num_classes: int,
+        gradient_mode: str = "isolated",
     ) -> None:
         super().__init__()
+        if gradient_mode not in {"isolated", "anchored", "joint"}:
+            raise ValueError(f"Unknown gradient_mode: {gradient_mode}")
+        self.gradient_mode = gradient_mode
 
         # S_k = P_k(H_0)
         self.semantic_proj = nn.ModuleList([
@@ -668,15 +672,20 @@ class SemanticContextDisentangler(nn.Module):
             hop_features[:, 1:, :].unbind(dim=1)
         ):
             # 1. Extract self-semantic component.
-            semantic_part = self.semantic_proj[k](h0.detach())
+            semantic_input = h0 if self.gradient_mode == "joint" else h0.detach()
+            semantic_part = self.semantic_proj[k](semantic_input)
 
             # 2. Remove the semantic-explainable component.
-            context = hk - semantic_part.detach()
+            context = (
+                hk - semantic_part.detach()
+                if self.gradient_mode == "isolated"
+                else hk - semantic_part
+            )
 
             outputs.append(context)
 
             if return_aux:
-                target = hk.detach()
+                target = hk if self.gradient_mode == "joint" else hk.detach()
 
                 # Relative reconstruction error.
                 error = (

@@ -73,6 +73,7 @@ class GraphFusionModel(nn.Module):
                 hops=config.hops,
                 width=config.hidden_channels,
                 num_classes=class_count,
+                gradient_mode=semantic_gradient_mode,
             )
             if self.semantic_context_enabled
             else None
