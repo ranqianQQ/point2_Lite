@@ -1,0 +1,342 @@
+"""Train backbone variants on fixed splits."""
+
+from __future__ import annotations
+
+import argparse
+import copy
+import sys
+import time
+from dataclasses import replace
+from pathlib import Path
+from typing import Dict, Tuple
+
+import torch
+import torch.nn.functional as F
+import json
+import math
+from datetime import datetime
+
+from config import DATASETS, MODEL_SETTINGS  
+from data import GraphData, load_graph, load_split  
+from models import GraphFusionModel, copy_shared_parameters  
+from models.reconstruction import (  
+    PlainReconstructionModel,
+    UndirectedEdgeReconstruction,
+)
+from utils import (  
+    accuracy,
+    choose_device,
+    seed_everything,
+    split_fingerprint,
+    write_json,
+)
+
+TOPOLOGY_CHANNELS = 256
+TOPOLOGY_SAMPLES = 8192
+# RDGCN Table 3 provides the topology encoder depth and auxiliary loss weight.
+TOPOLOGY_SETTINGS = {"chameleon": (5, .31), "actor": (1, .62)}
+BALANCED_TOPOLOGY_WEIGHT = .1
+STRUCTURE_RANKS = {"plain_structure_balanced": 0, "plain_structure_positional": 32}
+STRUCTURE_VARIANTS = ("plain_structure", *STRUCTURE_RANKS)
+VARIANTS = (
+    "plain", "plainNodefuse", "plain_reconstruction","plainNodefuse_channel",
+) + STRUCTURE_VARIANTS
+PROJECT_ROOT = Path(__file__).resolve().parent
+
+
+def fit(
+    model: GraphFusionModel,
+    data: GraphData,
+    masks: Tuple[torch.Tensor, torch.Tensor, torch.Tensor],
+    seed: int,
+    max_epochs: int,
+    *,
+    rec_weight: float = 0.,
+    rec_sampling: str = "uniform",
+    evaluate_test: bool = True,
+) -> Dict[str, float]:
+    seed_everything(seed)
+    optimizer = model.make_optimizer()
+    reconstruction = None
+    edge_reconstruction = None
+    if isinstance(model, PlainReconstructionModel):
+        edge_reconstruction = UndirectedEdgeReconstruction(data.edge_index, data.num_nodes, seed, rec_sampling)
+    best_value, best_epoch, best_state = -1., -1, None
+    started = time.perf_counter()
+    epoch = -1
+    best_test_value = -1
+    best_test_epoch = -1
+    for epoch in range(max_epochs):
+        model.train()
+        optimizer.zero_grad()
+        if edge_reconstruction is not None:
+            hidden = model(data.edge_index, data.x)
+            logits = model.classifier(hidden)
+        elif reconstruction is None:
+            logits = model.logits(data.edge_index, data.x)
+        else:
+            fused, topology = model.embeddings(data.edge_index, data.x)
+            logits = model.classifier(fused)
+        loss = F.cross_entropy(logits[masks[0]], data.y[masks[0]])
+        if edge_reconstruction is not None:
+            loss = loss + rec_weight * edge_reconstruction(model.reconstruction_projection(hidden))
+        if reconstruction is not None:
+            topology_loss = reconstruction(
+                topology, TOPOLOGY_SAMPLES, balanced=model.degree_features
+            )
+            loss = loss + topology_weight * topology_loss
+        if not torch.isfinite(loss):
+            raise RuntimeError("Training produced a non-finite loss.")
+        loss.backward()
+        optimizer.step()
+
+        model.eval()
+        with torch.no_grad():
+            validation = accuracy(
+                model.logits(data.edge_index, data.x), data.y, masks[1]
+            )
+
+            test = accuracy(
+                model.logits(data.edge_index, data.x), data.y, masks[2]
+            )
+            if (epoch + 1) % 50 == 0:
+                print(f"Epoch [{epoch + 1}/{max_epochs}] | "f"Loss: {loss.item():.4f} | "f"Val: {validation:.2%} | "f"Test: {test:.2%} | "f"Best Test: {best_test_value:.2%}",flush=True)
+            if test > best_test_value:
+                best_test_value = test
+                best_test_epoch = epoch + 1
+        if validation >= best_value:
+            best_value = validation
+            best_epoch = epoch          
+            best_state = copy.deepcopy(model.state_dict())
+        if epoch - best_epoch >= model.config.patience:
+            break
+    if best_state is None:
+        raise RuntimeError("No valid model state was produced.")
+    model.load_state_dict(best_state)
+    model.eval()
+
+    
+
+    metrics = {
+        "best_epoch": best_epoch + 1,
+        "best_val_accuracy": best_value,
+        "epochs": epoch + 1,
+        "training_seconds": time.perf_counter() - started,
+        "best_test_accuracy": best_test_value,
+        "best_test_epoch": best_test_epoch
+    }
+    if evaluate_test:
+        with torch.no_grad():
+            metrics["test_accuracy"] = accuracy(
+                model.logits(data.edge_index, data.x), data.y, masks[2]
+            )
+    if edge_reconstruction is not None:
+        metrics["positive_edges"] = edge_reconstruction.positive_count
+        if rec_sampling != "uniform":
+            metrics["original_positive_edges"] = edge_reconstruction.original_positive_count
+            metrics["positive_coverage"] = edge_reconstruction.positive_count / edge_reconstruction.original_positive_count
+            metrics["swapped_anchors"] = edge_reconstruction.swapped_count
+    if reconstruction is not None:
+        metrics.update(
+            topology_layers=len(model.topology_layers),
+            topology_channels=model.topology_projection.out_features,
+            topology_weight=topology_weight,
+            topology_samples_per_stratum=TOPOLOGY_SAMPLES,
+        )
+        if model.degree_features:
+            metrics["topology_balanced_mse"] = True
+            metrics["topology_positional_rank"] = model.positional_rank
+    nchs = model.blocks[0].mixer.nchs
+    if nchs is not None:
+        attention = nchs.last_attention
+        scale = nchs.last_scale
+        metrics["attention_entropy"] = float(
+            -(attention * attention.clamp_min(1e-12).log()).sum(dim=-1).mean()
+        )
+        metrics["attention_node_variance"] = float(
+            attention.var(dim=0, unbiased=False).mean()
+        )
+        metrics["mean_abs_scale_minus_one"] = float((scale - 1.0).abs().mean())
+    return metrics
+
+
+def build_variant(name, data, device, variant, *, config=None):
+    if config is None:
+        config = MODEL_SETTINGS[name]
+
+    if variant in STRUCTURE_RANKS:
+        rank = STRUCTURE_RANKS[variant]
+        positions = directed_positions(data.edge_index.to(device), data.num_nodes, rank) if rank else None
+        return PlainStructureModel(
+            data.num_features, data.num_classes, config, 32, 1, degree_features=True,
+            positions=positions,
+        ).to(device)
+
+    if variant == "plain_structure":
+        topology_layers, _ = TOPOLOGY_SETTINGS[name]
+        return PlainStructureModel(
+            data.num_features, data.num_classes, config,
+            TOPOLOGY_CHANNELS, topology_layers,
+        ).to(device)
+
+    if variant in ("plain", "plainNodefuse", "plainNodefuse_channel"):
+        return GraphFusionModel(
+            data.num_features, data.num_classes, config,
+            spectral=False, fusion_mode=variant, cache_name=name,
+        ).to(device)
+
+    # 先创建 Plain，保证共享骨干参数初始化一致
+    plain = GraphFusionModel(
+        data.num_features, data.num_classes, config,
+        spectral=False, fusion_mode="plain", cache_name=name,
+    ).to(device)
+
+    model = GraphFusionModel(
+        data.num_features, data.num_classes, config,
+        spectral=(variant == "sfd"),
+        fusion_mode=variant,
+        cache_name=name,
+    ).to(device)
+
+    copy_shared_parameters(plain, model)
+
+    if name == "toy":
+        plain.eval()
+        model.eval()
+        with torch.no_grad():
+            torch.testing.assert_close(
+                plain.logits(data.edge_index, data.x),
+                model.logits(data.edge_index, data.x),
+                rtol=0., atol=0.,
+            )
+
+    return model
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="qr point2"
+    )
+    parser.add_argument(
+        "--datasets", nargs="+", choices=("toy",) + DATASETS, default=["chameleon"]
+    )
+    parser.add_argument("--device", default="cuda:0")
+    parser.add_argument("--max-epochs", type=int, default=2000)
+    parser.add_argument("--hops", type=int, help="Override propagation hops per block.")
+    parser.add_argument("--layers", type=int, help="Override the number of graph fusion blocks.")
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=PROJECT_ROOT / "exp_results" / datetime.now().strftime("%y_%m_%d") / "backbone.json",
+        help="结果输出目录"
+    )
+    parser.add_argument(
+        "--variant",
+        choices=VARIANTS,
+        default="plainNodefuse",
+    )
+    return parser.parse_args()
+
+
+def main() -> None:
+    args = parse_args()
+
+    run_time = datetime.now().strftime("%H-%M-%S")
+    results_dir = args.output.parent
+
+    device = choose_device(args.device)
+    overrides = {
+        name: value for name, value in (("hops", args.hops), ("layers", args.layers))
+        if value is not None
+    }
+    configs = {name: replace(MODEL_SETTINGS[name], **overrides) for name in args.datasets}
+
+    result = {
+        "records": []
+    }
+
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+
+    for name in args.datasets:
+        run_time = datetime.now().strftime("%H-%M-%S")
+        experiment_dir = results_dir / f"{name}_{args.variant}"
+        experiment_dir.mkdir(parents=True, exist_ok=True)
+
+        output_path = experiment_dir / f"backbone{run_time}.json"
+        dataset_result = {"records": []}
+
+        data = load_graph(name).to(device)
+        config = configs[name]
+
+        for split in range(0, 10):
+            masks = tuple(
+                mask.to(device)
+                for mask in load_split(name, split, data.num_nodes)
+            )
+
+            seed = 42 + split
+            seed_everything(seed)
+
+            model = build_variant(
+                name, data, device, args.variant, config=config
+            )
+
+            record = fit(
+                model, data, masks, seed, args.max_epochs
+            )  # record 就是一次实验的结果记录[一次split]
+
+            record.update(
+                dataset=name,
+                split=split,
+                seed=seed,
+                variant=args.variant,
+                hops=config.hops,
+                layers=config.layers,
+                split_hash=split_fingerprint(masks),
+                parameters=sum(
+                    p.numel() for p in model.parameters()
+                ),
+                args=args,
+                config=config,
+            )
+
+            result["records"].append(record)
+            dataset_result["records"].append(record)
+            write_json(output_path, dataset_result)
+
+            print(
+                name, split, "[变体名字："+args.variant+"]",
+                f"test={record['test_accuracy']:.4f}",
+                flush=True,
+            )
+
+    # 计算平均准确率和样本标准差----汇总实验结果
+        scores = [r["test_accuracy"] for r in dataset_result["records"]]
+        best_scores = [r["best_test_accuracy"] for r in dataset_result["records"]]
+
+        mean = sum(scores) / len(scores)
+        std = math.sqrt(
+            sum((x - mean) ** 2 for x in scores) / (len(scores) - 1)
+        ) if len(scores) > 1 else 0.
+
+        best_mean = sum(best_scores) / len(best_scores)
+        best_std = math.sqrt(
+            sum((x - best_mean) ** 2 for x in best_scores) / (len(best_scores) - 1)
+        ) if len(best_scores) > 1 else 0.
+
+        summary_path = PROJECT_ROOT / "exp_results" / "backbone.txt"
+        summary_path.parent.mkdir(parents=True, exist_ok=True)
+
+        with summary_path.open("a", encoding="utf-8") as f:
+            f.write(
+                f"Date: {datetime.now():%Y-%m-%d %H:%M:%S}\n"
+                f"Dataset: {name}\n"
+                f"Variant: {args.variant}\n"
+                f"Val-selected Test: {mean:.2%} ± {std:.2%}\n"
+                f"Best Test: {best_mean:.2%} ± {best_std:.2%}\n"
+                f"n={len(scores)}\n\n"
+            )
+
+        print(f"{name} 汇总结果已保存到 backbone.txt", flush=True)
+
+if __name__ == "__main__":
+    main()
