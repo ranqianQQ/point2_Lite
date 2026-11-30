@@ -192,3 +192,188 @@ Val-selected Test: 37.89% ± 1.52%
 Best Test: 38.65% ± 1.32%
 n=10
 
+Date: 2026-11-30 14:35:41
+Dataset: toy
+Variant: semantic_context
+Val-selected Test: 100.00% ± 0.00%
+Best Test: 100.00% ± 0.00%
+n=10
+
+Date: 2026-11-30 14:38:07
+Dataset: chameleon
+Variant: plain
+Val-selected Test: 47.58% ± 4.22%
+Best Test: 53.15% ± 3.09%
+n=10
+
+Date: 2026-11-30 14:41:30
+Dataset: chameleon
+Variant: semantic_context
+Val-selected Test: 44.89% ± 2.86%
+Best Test: 52.92% ± 2.96%
+n=10
+
+Date: 2026-11-30 14:43:30
+Dataset: chameleon
+Variant: semantic_context
+Val-selected Test: 49.21% ± 4.46%
+Best Test: 53.65% ± 3.99%
+n=10
+
+-----
+
+
+Date: 2026-11-30 14:57:21
+Dataset: squirrel
+Variant: plain
+Val-selected Test: 44.40% ± 2.38%
+Best Test: 46.88% ± 1.82%
+n=10
+
+Date: 2026-11-30 15:02:17
+Dataset: squirrel
+Variant: semantic_context
+Val-selected Test: 44.52% ± 1.64%
+Best Test: 47.28% ± 1.73%
+n=10
+
+Date: 2026-11-30 15:07:00
+Dataset: squirrel
+Variant: semantic_context
+Val-selected Test: 43.75% ± 1.67%
+Best Test: 47.15% ± 2.02%
+n=10
+
+Date: 2026-11-30 15:09:50
+Dataset: actor
+Variant: plain
+Val-selected Test: 38.21% ± 1.37%
+Best Test: 39.44% ± 1.26%
+n=10
+
+Date: 2026-11-30 15:13:10
+Dataset: actor
+Variant: semantic_context
+Val-selected Test: 38.19% ± 1.63%
+Best Test: 39.32% ± 1.10%
+n=10
+
+Date: 2026-11-30 15:16:26
+Dataset: actor
+Variant: semantic_context
+Val-selected Test: 38.28% ± 1.56%
+Best Test: 39.44% ± 1.19%
+n=10
+
+
+-----
+Date: 2026-11-30 15:32:47
+Dataset: chameleon
+Variant: semantic_context
+Val-selected Test: 49.72% ± 3.79%
+Best Test: 53.31% ± 4.33%
+n=10
+
+---squirrel、chameleon\actor 调参
+
+
+Date: 2026-11-30 15:38:33
+Dataset: chameleon
+Variant: semantic_context
+Val-selected Test: 49.83% ± 4.16%
+Best Test: 54.16% ± 3.65%
+n=10
+
+Date: 2026-11-30 15:40:32
+Dataset: chameleon
+Variant: semantic_context
+Val-selected Test: 48.26% ± 3.96%
+Best Test: 53.31% ± 4.23%
+n=10
+
+Date: 2026-11-30 15:45:38
+Dataset: squirrel
+Variant: semantic_context
+Val-selected Test: 44.72% ± 1.67%
+Best Test: 47.30% ± 1.84%
+n=10
+
+Date: 2026-11-30 15:50:31
+Dataset: squirrel
+Variant: semantic_context
+Val-selected Test: 44.67% ± 1.51%
+Best Test: 47.03% ± 1.63%
+n=10
+
+Date: 2026-11-30 16:00:40
+Dataset: squirrel
+Variant: semantic_context
+Val-selected Test: 44.85% ± 2.16%
+Best Test: 46.85% ± 1.56%
+n=10
+
+Date: 2026-11-30 16:04:00
+Dataset: actor
+Variant: semantic_context
+Val-selected Test: 38.03% ± 1.76%
+Best Test: 39.49% ± 1.18%
+n=10
+
+Date: 2026-11-30 16:07:13
+Dataset: actor
+Variant: semantic_context
+Val-selected Test: 38.15% ± 1.39%
+Best Test: 39.61% ± 1.06%
+n=10
+
+Date: 2026-11-30 16:10:31
+Dataset: actor
+Variant: semantic_context
+Val-selected Test: 38.06% ± 1.85%
+Best Test: 39.50% ± 1.22%
+n=10
+
+==================Date: 2026-11-30 16:18:08
+Dataset: pubmed
+Variant: semantic_context
+Val-selected Test: 90.29% ± 0.50%
+Best Test: 90.69% ± 0.46%
+n=10
+
+Date: 2026-11-30 16:24:57
+Dataset: pubmed
+Variant: semantic_context
+Val-selected Test: 90.24% ± 0.54%
+Best Test: 90.65% ± 0.45%
+n=10
+
+Date: 2026-11-30 16:31:43
+Dataset: pubmed
+Variant: semantic_context
+Val-selected Test: 90.22% ± 0.50%
+Best Test: 90.67% ± 0.41%
+n=10
+
+-----调整语义超参数---语义损失没作用
+Date: 2026-11-30 16:35:16
+Dataset: chameleon
+Variant: semantic_context
+Val-selected Test: 49.16% ± 4.54%
+Best Test: 53.71% ± 3.95%
+n=10
+
+Date: 2026-11-30 16:37:12
+Dataset: chameleon
+Variant: semantic_context
+Val-selected Test: 49.16% ± 4.54%
+Best Test: 53.71% ± 3.95%
+n=10
+
+Date: 2026-11-30 16:39:03
+Dataset: chameleon
+Variant: semantic_context
+Val-selected Test: 49.16% ± 4.54%
+Best Test: 53.71% ± 3.95%
+n=10
+
+-----调整语义超参数---改语义损失试试

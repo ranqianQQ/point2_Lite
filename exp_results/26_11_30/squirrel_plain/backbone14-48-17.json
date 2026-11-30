@@ -1,0 +1,26 @@
+{
+  "records": [
+    {
+      "best_epoch": 288,
+      "best_val_accuracy": 0.4542897343635559,
+      "epochs": 488,
+      "training_seconds": 160.9514512,
+      "best_test_accuracy": 0.4808988869190216,
+      "best_test_epoch": 201,
+      "test_accuracy": 0.4606741666793823,
+      "dataset": "squirrel",
+      "split": 0,
+      "seed": 42,
+      "variant": "plain",
+      "semantic_weight": 0.1,
+      "context_weight": 0.1,
+      "context_folds": 5,
+      "hops": 3,
+      "layers": 3,
+      "split_hash": "0af83f17a26be805366d1a46b966eb53534dd4175d004de50ad54cd5083ee89c",
+      "parameters": 1607296,
+      "args": "Namespace(datasets=['squirrel'], device='cuda:0', max_epochs=2000, semantic_weight=0.1, context_weight=0.1, context_folds=5, hops=None, layers=None, output=WindowsPath('E:/important_temp/point2_Lite/exp_results/26_11_30/backbone.json'), variant='plain')",
+      "config": "ModelConfig(hidden_channels=128, learning_rate=0.005, spectral_learning_rate=0.0025, gate_lr_multiplier=0.25, weight_decay=0.0, hops=3, layers=3, patience=200, normalization='none', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.8, hidden_dropout=0.2, classifier_dropout=0.8, fusion='raw', row_normalize_features=True)"
+    }
+  ]
+}

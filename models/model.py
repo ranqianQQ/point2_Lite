@@ -8,8 +8,11 @@ import torch
 from torch import nn
 
 from config import ModelConfig
-from .layers import MultiHopBlock, symmetric_adjacency
-
+from .layers import (
+    MultiHopBlock,
+    SemanticContextDisentangler,
+    symmetric_adjacency,
+)
 
 class GraphFusionModel(nn.Module):
     """Multi-hop backbone with optional learnable spectral detail gates."""
@@ -25,8 +28,24 @@ class GraphFusionModel(nn.Module):
     ) -> None:
         super().__init__()
         self.config = config
-        self.fusion_mode = fusion_mode or ("sfd" if spectral else "plain")
-        self.spectral = self.fusion_mode == "sfd"
+
+        self.fusion_mode = fusion_mode or (
+            "sfd" if spectral else "plain"
+        )
+
+        self.semantic_context_enabled = (
+            self.fusion_mode == "semantic_context"
+        )
+
+        # 新变体仍然使用原始 Plain 的 HopMixer。
+        block_mode = (
+            "plain"
+            if self.semantic_context_enabled
+            else self.fusion_mode
+        )
+
+        self.spectral = block_mode == "sfd"
+
         blocks: List[MultiHopBlock] = []
         current_channels = in_channels
         for layer in range(config.layers):
@@ -36,7 +55,7 @@ class GraphFusionModel(nn.Module):
                 hops=config.hops,
                 fusion=config.fusion,
                 spectral=self.spectral,
-                fusion_mode=self.fusion_mode,
+                fusion_mode=block_mode,
                 cache_hops=config.cache_hops if layer == 0 else False,
                 pre_linear=config.pre_linear,
                 input_dropout=config.input_dropout,
@@ -49,6 +68,15 @@ class GraphFusionModel(nn.Module):
             blocks.append(block)
             current_channels = block.out_channels
         self.blocks = nn.ModuleList(blocks)
+        self.semantic_context = (
+            SemanticContextDisentangler(
+                hops=config.hops,
+                width=config.hidden_channels,
+                num_classes=class_count,
+            )
+            if self.semantic_context_enabled
+            else None
+        )
         self.classifier = nn.Sequential(
             nn.Dropout(config.classifier_dropout),
             nn.Linear(current_channels, class_count),
@@ -70,15 +98,88 @@ class GraphFusionModel(nn.Module):
             self._adjacency_key = key
         return self._cached_adjacency
 
-    def forward(self, edge_index: torch.Tensor, features: torch.Tensor) -> torch.Tensor:
+    def _forward_semantic_context(
+        self,
+        edge_index: torch.Tensor,
+        features: torch.Tensor,
+        return_aux: bool = False,
+    ):
         adjacency = self._adjacency(
-            edge_index, int(features.shape[0]), features.dtype
+            edge_index,
+            int(features.shape[0]),
+            features.dtype,
         )
+
         hidden = features
+        aux = None
+
+        for index, block in enumerate(self.blocks):
+
+            if index == 0:
+
+                # 1. Generate multi-hop representations.
+                hop_features = block.encode_hops(
+                    hidden, adjacency
+                )
+
+                # 2. Semantic-context disentanglement.
+                hop_features, aux = self.semantic_context(
+                    hop_features,
+                    return_aux=return_aux,
+                )
+
+                # 3. Original Plain fusion.
+                hidden = block.fuse_hops(hop_features)
+
+            else:
+                # Subsequent blocks remain unchanged.
+                hidden = block(hidden, adjacency)
+
+        return hidden, aux
+
+    def forward(
+        self,
+        edge_index: torch.Tensor,
+        features: torch.Tensor,
+    ) -> torch.Tensor:
+
+        if self.semantic_context is not None:
+            hidden, _ = self._forward_semantic_context(
+                edge_index,
+                features,
+                return_aux=False,
+            )
+            return hidden
+
+        adjacency = self._adjacency(
+            edge_index,
+            int(features.shape[0]),
+            features.dtype,
+        )
+
+        hidden = features
+
         for block in self.blocks:
             hidden = block(hidden, adjacency)
+
         return hidden
 
+    def forward_with_aux(
+        self,
+        edge_index: torch.Tensor,
+        features: torch.Tensor,
+    ):
+        if self.semantic_context is None:
+            raise RuntimeError(
+                "Semantic-context module is not enabled."
+            )
+
+        return self._forward_semantic_context(
+            edge_index,
+            features,
+            return_aux=True,
+        )
+        
     def logits(self, edge_index: torch.Tensor, features: torch.Tensor) -> torch.Tensor:
         return self.classifier(self(edge_index, features))
 

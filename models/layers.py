@@ -399,32 +399,50 @@ class HopMixer(nn.Module):
             )
         return self.detail_gates.tanh()
 
+
     def forward(self, features: torch.Tensor) -> torch.Tensor:
+        """Fuse already-generated hop features."""
         if self.nha is not None:
-            hops = features.reshape(features.shape[0], self.token_count, self.width)
+            hops = features.reshape(
+                features.shape[0], self.token_count, self.width
+            )
             return self.base(self.nha(hops).flatten(1))
+
         if self.gpr_weights is not None:
-            hops = features.reshape(features.shape[0], self.token_count, self.width)
-            return self.base((hops * self.gpr_weights.view(1, -1, 1)).flatten(1))
+            hops = features.reshape(
+                features.shape[0], self.token_count, self.width
+            )
+            weighted = hops * self.gpr_weights.view(1, -1, 1)
+            return self.base(weighted.flatten(1))
+
         if self.nchs is not None:
-            hops = features.reshape(features.shape[0], self.token_count, self.width)
+            hops = features.reshape(
+                features.shape[0], self.token_count, self.width
+            )
             return self.base(self.nchs(hops).flatten(1))
+
         if self.ncif is not None:
-            hops = features.reshape(features.shape[0], self.token_count, self.width)
+            hops = features.reshape(
+                features.shape[0], self.token_count, self.width
+            )
             return self.base(self.ncif(hops).flatten(1))
+
         if self.detail_gates is None or self.token_count == 1:
             return self.base(features)
-        hops = features.reshape(features.shape[0], self.token_count, self.width)
+
+        hops = features.reshape(
+            features.shape[0], self.token_count, self.width
+        )
         detail = hops[:, 1:] - hops[:, :-1]
         refined = torch.cat(
             (
                 hops[:, :1],
-                hops[:, 1:] + self.coefficients().unsqueeze(0) * detail,
+                hops[:, 1:]
+                + self.coefficients().unsqueeze(0) * detail,
             ),
             dim=1,
         )
         return self.base(refined.flatten(1))
-
 
 class MultiHopBlock(nn.Module):
     """Generate hop-specific features and fuse them into one representation."""
@@ -554,7 +572,12 @@ class MultiHopBlock(nn.Module):
         self._cached_inputs = values
         return values
 
-    def forward(self, features: torch.Tensor, adjacency: torch.Tensor) -> torch.Tensor:
+    def _transformed_hops(
+        self,
+        features: torch.Tensor,
+        adjacency: torch.Tensor,
+    ) -> List[torch.Tensor]:
+        """Generate the transformed 0-hop through K-hop representations."""
         if self.cache_hops:
             hop_inputs = self._cached_hop_inputs(features, adjacency)
         else:
@@ -567,7 +590,125 @@ class MultiHopBlock(nn.Module):
             for propagation in self.propagations:
                 current = propagation(adjacency, current)
                 hop_inputs.append(current)
-        transformed = [
-            transform(value) for transform, value in zip(self.transforms, hop_inputs)
+
+        return [
+            transform(value)
+            for transform, value in zip(self.transforms, hop_inputs)
         ]
+
+    def encode_hops(
+        self,
+        features: torch.Tensor,
+        adjacency: torch.Tensor,
+    ) -> torch.Tensor:
+        """Return transformed hop representations with shape [N, K+1, D]."""
+        return torch.stack(
+            self._transformed_hops(features, adjacency),
+            dim=1,
+        )
+
+    def fuse_hops(self, hop_features: torch.Tensor) -> torch.Tensor:
+        """Apply the block's existing fusion module to [N, K+1, D]."""
+        return self.mixer(hop_features.flatten(start_dim=1))
+
+    def forward(
+        self,
+        features: torch.Tensor,
+        adjacency: torch.Tensor,
+    ) -> torch.Tensor:
+        transformed = self._transformed_hops(features, adjacency)
+
+        # Preserve the original concatenation and fusion path.
         return self.mixer(torch.cat(transformed, dim=1))
+
+
+class SemanticContextDisentangler(nn.Module):
+    """
+    Separate self-semantic information from multi-hop context.
+    """
+
+    def __init__(
+        self,
+        hops: int,
+        width: int,
+        num_classes: int,
+    ) -> None:
+        super().__init__()
+
+        # S_k = P_k(H_0)
+        self.semantic_proj = nn.ModuleList([
+            nn.Linear(width, width, bias=False)
+            for _ in range(hops)
+        ])
+
+        # Zero initialization: initially C_k = H_k.
+        for layer in self.semantic_proj:
+            nn.init.zeros_(layer.weight)
+
+        # Auxiliary context prediction heads.
+        self.context_heads = nn.ModuleList([
+            nn.Linear(width, num_classes)
+            for _ in range(hops)
+        ])
+
+    def forward(
+        self,
+        hop_features: torch.Tensor,
+        return_aux: bool = False,
+    ):
+        # [N, K+1, D]
+        h0 = hop_features[:, 0, :]
+
+        outputs = [h0]
+        semantic_errors = []
+        residual_ratios = []
+        context_logits = []
+
+        for k, hk in enumerate(
+            hop_features[:, 1:, :].unbind(dim=1)
+        ):
+            # 1. Extract self-semantic component.
+            semantic_part = self.semantic_proj[k](h0.detach())
+
+            # 2. Remove the semantic-explainable component.
+            context = hk - semantic_part.detach()
+
+            outputs.append(context)
+
+            if return_aux:
+                target = hk.detach()
+
+                # Relative reconstruction error.
+                error = (
+                    (semantic_part - target).pow(2).mean(dim=-1)
+                    / (target.pow(2).mean(dim=-1) + 1e-8)
+                )
+
+                semantic_errors.append(error)
+
+                # Fraction of hop representation energy retained in C_k.
+                residual_ratio = (
+                    context.detach().pow(2).sum()
+                    / target.pow(2).sum().clamp_min(1e-8)
+                )
+                residual_ratios.append(residual_ratio)
+
+                # Predict neighborhood label distribution.
+                context_logits.append(
+                    self.context_heads[k](context)
+                )
+
+        refined = torch.stack(outputs, dim=1)
+
+        if not return_aux:
+            return refined, None
+
+        aux = {
+            "semantic_error": torch.stack(
+                semantic_errors, dim=0
+            ).mean(dim=0),
+            "context_logits": context_logits,
+            "residual_ratio": torch.stack(residual_ratios, dim=0),
+        }
+
+        return refined, aux

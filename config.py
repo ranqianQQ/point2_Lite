@@ -85,13 +85,13 @@ MODEL_SETTINGS: Dict[str, ModelConfig] = {
         hidden_dropout=.5, classifier_dropout=.6, fusion="projected"),
     "roman-empire": _setting(
         hidden_channels=256, learning_rate=.01, spectral_learning_rate=.01,
-        gate_lr_multiplier=4., weight_decay=5e-5, hops=1, layers=5,
+        gate_lr_multiplier=4., weight_decay=5e-5, hops=1, layers=3,
         patience=200, normalization="batch", activation="relu",
         pre_linear=True, cache_hops=False, input_dropout=.5,
         hidden_dropout=.2, classifier_dropout=.4, fusion="raw"),
     "squirrel": _setting(
         hidden_channels=128, learning_rate=.005, spectral_learning_rate=.0025,
-        gate_lr_multiplier=.25, weight_decay=0., hops=3, layers=3,
+        gate_lr_multiplier=.25, weight_decay=0., hops=1, layers=3,
         patience=200, normalization="none", activation="relu",
         pre_linear=False, cache_hops=False, input_dropout=.8,
         hidden_dropout=.2, classifier_dropout=.8, fusion="raw",

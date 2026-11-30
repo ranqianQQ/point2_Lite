@@ -30,6 +30,7 @@ from utils import (
     split_fingerprint,
     write_json,
 )
+from models.layers import symmetric_adjacency
 
 TOPOLOGY_CHANNELS = 256
 TOPOLOGY_SAMPLES = 8192
@@ -39,10 +40,119 @@ BALANCED_TOPOLOGY_WEIGHT = .1
 STRUCTURE_RANKS = {"plain_structure_balanced": 0, "plain_structure_positional": 32}
 STRUCTURE_VARIANTS = ("plain_structure", *STRUCTURE_RANKS)
 VARIANTS = (
-    "plain", "plainNodefuse", "plain_reconstruction","plainNodefuse_channel",
+    "plain",
+    "plainNodefuse",
+    "plain_reconstruction",
+    "plainNodefuse_channel",
+    "semantic_context",
 ) + STRUCTURE_VARIANTS
 PROJECT_ROOT = Path(__file__).resolve().parent
 
+
+
+def build_context_targets(
+    data: GraphData,
+    train_mask: torch.Tensor,
+    hops: int,
+    folds: int = 5,
+):
+    """
+    Build soft k-step neighborhood-label targets for training nodes.
+
+    For each fold, labels of all nodes in that fold are hidden before
+    propagation. Therefore, a node is never supervised with a target
+    constructed from its own label.
+    """
+    if folds < 2:
+        raise ValueError("context_folds must be >= 2")
+    if hops < 1:
+        raise ValueError("context targets require hops >= 1")
+
+    device = data.y.device
+    node_count = data.num_nodes
+    num_classes = data.num_classes
+    train_idx = train_mask.nonzero(as_tuple=False).flatten()
+
+    if train_idx.numel() < 2:
+        raise ValueError(
+            "At least two training nodes are required for cross-fitting."
+        )
+
+    fold_count = min(folds, int(train_idx.numel()))
+
+    generator = torch.Generator(device="cpu").manual_seed(2026)
+    permutation = torch.randperm(
+        train_idx.numel(),
+        generator=generator,
+    ).to(device)
+
+    fold_ids = torch.empty(
+        train_idx.numel(),
+        dtype=torch.long,
+        device=device,
+    )
+    fold_ids[permutation] = (
+        torch.arange(train_idx.numel(), device=device) % fold_count
+    )
+
+    adjacency = symmetric_adjacency(
+        data.edge_index,
+        node_count,
+        data.x.dtype,
+    )
+
+    targets = [
+        torch.zeros(
+            node_count,
+            num_classes,
+            dtype=data.x.dtype,
+            device=device,
+        )
+        for _ in range(hops)
+    ]
+    valid_masks = [
+        torch.zeros(
+            node_count,
+            dtype=torch.bool,
+            device=device,
+        )
+        for _ in range(hops)
+    ]
+
+    with torch.no_grad():
+        for fold in range(fold_count):
+            centers = train_idx[fold_ids == fold]
+
+            # Keep only training labels outside the current center fold.
+            seed_mask = train_mask.clone()
+            seed_mask[centers] = False
+
+            seed_labels = torch.zeros(
+                node_count,
+                num_classes,
+                dtype=data.x.dtype,
+                device=device,
+            )
+            seed_labels[seed_mask] = F.one_hot(
+                data.y[seed_mask],
+                num_classes=num_classes,
+            ).to(data.x.dtype)
+
+            propagated = seed_labels
+            for hop_index in range(hops):
+                propagated = torch.sparse.mm(adjacency, propagated)
+                mass = propagated.sum(dim=-1)
+                valid = mass > 1e-12
+
+                distribution = (
+                    propagated
+                    / mass.clamp_min(1e-12).unsqueeze(-1)
+                )
+
+                targets[hop_index][centers] = distribution[centers]
+                valid_masks[hop_index][centers] = valid[centers]
+
+    return targets, valid_masks
 
 def fit(
     model: GraphFusionModel,
@@ -54,9 +164,26 @@ def fit(
     rec_weight: float = 0.,
     rec_sampling: str = "uniform",
     evaluate_test: bool = True,
+    semantic_weight: float = 0.1,
+    context_weight: float = 0.1,
+    context_folds: int = 5,
 ) -> Dict[str, float]:
     seed_everything(seed)
     optimizer = model.make_optimizer()
+
+    if semantic_weight < 0 or context_weight < 0:
+        raise ValueError("semantic_weight and context_weight must be non-negative")
+
+    context_targets = None
+    context_valid = None
+    if model.semantic_context is not None and context_weight > 0:
+        context_targets, context_valid = build_context_targets(
+            data,
+            masks[0],
+            model.config.hops,
+            folds=context_folds,
+        )
+
     reconstruction = None
     edge_reconstruction = None
     if isinstance(model, PlainReconstructionModel):
@@ -69,7 +196,15 @@ def fit(
     for epoch in range(max_epochs):
         model.train()
         optimizer.zero_grad()
-        if edge_reconstruction is not None:
+        aux = None
+
+        if model.semantic_context is not None:
+            hidden, aux = model.forward_with_aux(
+                data.edge_index,
+                data.x,
+            )
+            logits = model.classifier(hidden)
+        elif edge_reconstruction is not None:
             hidden = model(data.edge_index, data.x)
             logits = model.classifier(hidden)
         elif reconstruction is None:
@@ -77,7 +212,54 @@ def fit(
         else:
             fused, topology = model.embeddings(data.edge_index, data.x)
             logits = model.classifier(fused)
-        loss = F.cross_entropy(logits[masks[0]], data.y[masks[0]])
+
+        loss_cls = F.cross_entropy(
+            logits[masks[0]],
+            data.y[masks[0]],
+        )
+        loss = loss_cls
+
+        if aux is not None:
+            # The projection learns only through this reconstruction loss.
+            loss_sem = aux["semantic_error"][masks[0]].mean()
+
+            context_losses = []
+            if context_targets is not None:
+                for pred, target, valid in zip(
+                    aux["context_logits"],
+                    context_targets,
+                    context_valid,
+                ):
+                    selected = masks[0] & valid
+                    if selected.any():
+                        log_prob = F.log_softmax(
+                            pred[selected],
+                            dim=-1,
+                        )
+                        soft_ce = -(
+                            target[selected] * log_prob
+                        ).sum(dim=-1).mean()
+                        context_losses.append(soft_ce)
+
+            if context_losses:
+                loss_ctx = torch.stack(context_losses).mean()
+            else:
+                loss_ctx = logits.new_zeros(())
+
+            loss = (
+                loss_cls
+                + semantic_weight * loss_sem
+                + context_weight * loss_ctx
+            )
+
+            if (epoch + 1) % 50 == 0:
+                print(
+                    f"L_cls={loss_cls.detach().item():.4f} | "
+                    f"g*L_sem={(semantic_weight * loss_sem).detach().item():.4f} | "
+                    f"b*L_ctx={(context_weight * loss_ctx).detach().item():.4f}"
+                    f"L_total={loss.detach().item():.4f}"
+                )
+
         if edge_reconstruction is not None:
             loss = loss + rec_weight * edge_reconstruction(model.reconstruction_projection(hidden))
         if reconstruction is not None:
@@ -123,8 +305,28 @@ def fit(
         "epochs": epoch + 1,
         "training_seconds": time.perf_counter() - started,
         "best_test_accuracy": best_test_value,
-        "best_test_epoch": best_test_epoch
+        "best_test_epoch": best_test_epoch,
     }
+
+    if model.semantic_context is not None:
+        metrics["semantic_weight"] = semantic_weight
+        metrics["context_weight"] = context_weight
+        metrics["context_folds"] = context_folds
+
+        with torch.no_grad():
+            _, semantic_aux = model.forward_with_aux(
+                data.edge_index,
+                data.x,
+            )
+
+        for hop_index, ratio in enumerate(
+            semantic_aux["residual_ratio"],
+            start=1,
+        ):
+            metrics[f"semantic_residual_ratio_hop_{hop_index}"] = float(
+                ratio.item()
+            )
+
     if evaluate_test:
         with torch.no_grad():
             metrics["test_accuracy"] = accuracy(
@@ -221,6 +423,24 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--device", default="cuda:0")
     parser.add_argument("--max-epochs", type=int, default=2000)
+    parser.add_argument(
+        "--semantic-weight",
+        type=float,
+        default=0.1,
+        help="Weight of the semantic reconstruction loss.",
+    )
+    parser.add_argument(
+        "--context-weight",
+        type=float,
+        default=0.1,
+        help="Weight of the cross-fitted neighborhood-context loss.",
+    )
+    parser.add_argument(
+        "--context-folds",
+        type=int,
+        default=5,
+        help="Number of cross-fitting folds for context targets.",
+    )
     parser.add_argument("--hops", type=int, help="Override propagation hops per block.")
     parser.add_argument("--layers", type=int, help="Override the number of graph fusion blocks.")
     parser.add_argument(
@@ -281,7 +501,14 @@ def main() -> None:
             )
 
             record = fit(
-                model, data, masks, seed, args.max_epochs
+                model,
+                data,
+                masks,
+                seed,
+                args.max_epochs,
+                semantic_weight=args.semantic_weight,
+                context_weight=args.context_weight,
+                context_folds=args.context_folds,
             )  # record 就是一次实验的结果记录[一次split]
 
             record.update(
@@ -289,6 +516,9 @@ def main() -> None:
                 split=split,
                 seed=seed,
                 variant=args.variant,
+                semantic_weight=args.semantic_weight,
+                context_weight=args.context_weight,
+                context_folds=args.context_folds,
                 hops=config.hops,
                 layers=config.layers,
                 split_hash=split_fingerprint(masks),
