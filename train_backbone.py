@@ -4,16 +4,18 @@ from __future__ import annotations
 
 import argparse
 import copy
-import sys
+import json
 import time
 from dataclasses import replace
+from datetime import datetime
+from math import isfinite
 from pathlib import Path
+from statistics import median
+from tempfile import TemporaryDirectory
 from typing import Dict, Tuple
 
 import torch
 import torch.nn.functional as F
-import json
-from datetime import datetime
 
 from config import DATASETS, MODEL_SETTINGS  
 from data import GraphData, load_graph, load_split  
@@ -22,7 +24,7 @@ from models.reconstruction import (
     PlainReconstructionModel,
     UndirectedEdgeReconstruction,
 )
-from models.topology import POSITION_NOISE, TopologyData, load_topology
+from models.topology import TopologyData, load_topology
 from utils import (  
     accuracy,
     choose_device,
@@ -47,8 +49,9 @@ RECONSTRUCTION_FUSIONS = {
 GRAPH_PAE_VARIANT = "plainNodefuse_channel_GraphPAE"
 TOPOLOGY_FUSION_VARIANT = "plainNodefuse_channel_TopoFuse"
 TOPOLOGY_POSITION_VARIANTS = (TOPOLOGY_FUSION_VARIANT, GRAPH_PAE_VARIANT)
-# Mask ratio and position loss weight, respectively.
+# Mask ratio and reference weight for the gradient calibration pilot.
 GRAPH_PAE_SETTINGS = {"chameleon": (0.25, 0.01), "actor": (0.25, 0.01), "squirrel": (0.5, 0.001)}
+TOPOLOGY_VERSION = "distance_rbf_scaled_residual_v2"
 VARIANTS = (
     "plain",
     "plainNodefuse",
@@ -58,6 +61,58 @@ VARIANTS = (
 ) + TOPOLOGY_POSITION_VARIANTS + STRUCTURE_VARIANTS
 PROJECT_ROOT = Path(__file__).resolve().parent
 TOPOLOGY_CACHE = PROJECT_ROOT / "topology_cache"
+
+
+def _encoder_gradient_norm(loss, parameters):
+    """Measure a loss on the shared parameters without modifying optimizer gradients."""
+    if not loss.requires_grad:
+        return 0.0
+    grads = torch.autograd.grad(loss, parameters, retain_graph=True, allow_unused=True)
+    norms = [
+        torch.linalg.vector_norm(grad.detach().reshape(-1).double())
+        for grad in grads if grad is not None
+    ]
+    norm = torch.stack(norms).norm().item() if norms else 0.0
+    return norm if isfinite(norm) else None
+
+
+def _position_gradient_sample(epoch, encoder, ce_loss, position_loss, weight):
+    parameters = tuple(p for p in encoder.parameters() if p.requires_grad)
+    ce_norm = _encoder_gradient_norm(ce_loss, parameters)
+    pos_norm = _encoder_gradient_norm(position_loss, parameters)
+    # A vanishing CE norm cannot define a useful reference for calibrating lambda.
+    raw_ratio = None
+    if ce_norm is not None and ce_norm > 1e-12 and pos_norm is not None:
+        raw_ratio = pos_norm / (ce_norm + 1e-12)
+    weighted_norm = None if pos_norm is None else weight * pos_norm
+    ratio = None if raw_ratio is None else weight * raw_ratio
+    return {
+        "epoch": epoch,
+        "ce_gradient_norm": ce_norm,
+        "position_gradient_norm": pos_norm,
+        "weighted_position_gradient_norm": weighted_norm if weighted_norm is not None and isfinite(weighted_norm) else None,
+        "unweighted_gradient_ratio": raw_ratio if raw_ratio is not None and isfinite(raw_ratio) else None,
+        "gradient_ratio": ratio if ratio is not None and isfinite(ratio) else None,
+    }
+
+
+def _recommended_weight(samples, target):
+    ratios = [s["unweighted_gradient_ratio"] for s in samples if s["unweighted_gradient_ratio"] is not None]
+    typical_ratio = median(ratios) if ratios else 0.0
+    if typical_ratio <= 0.0:
+        return None
+    weight = target / typical_ratio
+    return weight if isfinite(weight) and weight > 0.0 else None
+
+
+@torch.no_grad()
+def _evaluation_logits(model, data, fusion_ratios, stage=None):
+    """At a diagnostic checkpoint, measure the exact residual used for these logits."""
+    if isinstance(model, PlainTopoPosModel) and stage is not None:
+        fused, ratio = model.forward_with_fusion_ratio(data.edge_index, data.x)
+        fusion_ratios[stage] = ratio.item()
+        return model.classifier(fused)
+    return model.logits(data.edge_index, data.x)
 
 
 def fit(
@@ -70,8 +125,15 @@ def fit(
     rec_weight: float = 0.,
     rec_sampling: str = "uniform",
     evaluate_test: bool = True,
-) -> Dict[str, float]:
+    position_weight: float | None = None,
+    noise_eta: float = 0.25,
+    huber_beta: float = 0.1,
+    gradient_epochs: int = 0,
+    gradient_target: float = 0.2,
+    mechanism_check: bool = False,
+) -> Dict[str, object]:
     seed_everything(seed)
+    evaluate_test = evaluate_test and not mechanism_check
     optimizer = model.make_optimizer()
     reconstruction = None
     edge_reconstruction = None
@@ -81,10 +143,26 @@ def fit(
     position_model = model if isinstance(model, PlainTopoPosModel) else None
     position_generator = None
     position_loss_sum = 0.0
+    fusion_ratios = {}
+    gradient_samples = []
+    denoising = {}
+    diagnostics = {}
+    if position_model is not None:
+        position_model.eval()
+        with torch.no_grad():
+            diagnostics["topology_diagnostics"] = position_model.topology_diagnostics()
+            _evaluation_logits(position_model, data, fusion_ratios, "initial")
+            if mechanism_check:
+                diagnostics["sign_flip_diagnostics"] = position_model.sign_flip_diagnostics()
     if position_model is not None and position_model.position_decoder is not None:
-        position_mask_ratio, position_weight = GRAPH_PAE_SETTINGS.get(data.name, (0.25, 0.01))
+        position_mask_ratio, pilot_weight = GRAPH_PAE_SETTINGS.get(data.name, (0.25, 0.01))
+        if position_weight is None:
+            position_weight = pilot_weight
         # Keep the denoising RNG separate from backbone dropout for the fusion-only control.
         position_generator = torch.Generator(device=position_model.u.device).manual_seed(seed)
+        eval_disturbance = dict(mask_ratio=position_mask_ratio, seed=seed + 1_000_000, noise_eta=noise_eta)
+        with torch.no_grad():
+            denoising["initial"] = position_model.denoising_metrics(**eval_disturbance)
     best_value, best_epoch, best_state = -1., -1, None
     started = time.perf_counter()
     epoch = -1
@@ -101,7 +179,8 @@ def fit(
         else:
             fused, topology = model.embeddings(data.edge_index, data.x)
             logits = model.classifier(fused)
-        loss = F.cross_entropy(logits[masks[0]], data.y[masks[0]])
+        ce_loss = F.cross_entropy(logits[masks[0]], data.y[masks[0]])
+        loss = ce_loss
         rec_loss = None
         if edge_reconstruction is not None:
             rec_loss = edge_reconstruction(model.reconstruction_projection(hidden))
@@ -110,7 +189,7 @@ def fit(
         position_loss = None
         if position_generator is not None:
             position_loss = position_model.position_reconstruction_loss(
-                position_mask_ratio, position_generator,
+                position_mask_ratio, position_generator, noise_eta=noise_eta, huber_beta=huber_beta,
             )
             position_loss_sum += position_loss.detach().item()
             loss = loss + position_weight * position_loss
@@ -121,18 +200,24 @@ def fit(
             loss = loss + topology_weight * topology_loss
         if not torch.isfinite(loss):
             raise RuntimeError("Training produced a non-finite loss.")
+        if position_loss is not None and epoch < gradient_epochs:
+            gradient_samples.append(_position_gradient_sample(
+                epoch + 1, position_model.topology_encoder, ce_loss, position_loss, position_weight,
+            ))
         loss.backward()
         optimizer.step()
 
         model.eval()
         with torch.no_grad():
-            validation = accuracy(
-                model.logits(data.edge_index, data.x), data.y, masks[1]
-            )
-
-            test = accuracy(
-                model.logits(data.edge_index, data.x), data.y, masks[2]
-            )
+            # Epoch checkpoints use clean inputs after the optimizer update.
+            stage = f"epoch_{epoch + 1}" if epoch + 1 in (1, 10, 50) else None
+            eval_logits = _evaluation_logits(model, data, fusion_ratios, stage)
+            validation = accuracy(eval_logits, data.y, masks[1])
+            if evaluate_test:
+                test = accuracy(eval_logits, data.y, masks[2])
+                if test > best_test_value:
+                    best_test_value = test
+                    best_test_epoch = epoch + 1
             if (epoch + 1) % 50 == 0:
                 rec_info = (
                     f" | Rec: {rec_loss.item():.4f}"
@@ -140,18 +225,14 @@ def fit(
                 )
                 if position_loss is not None:
                     rec_info += f" | Pos: {position_loss.item():.4f}"
+                test_info = f" | Test: {test:.2%} | Best Test: {best_test_value:.2%}" if evaluate_test else ""
                 print(
                     f"Epoch [{epoch + 1}/{max_epochs}] | "
                     f"Loss: {loss.item():.4f}"
                     f"{rec_info} | "
-                    f"Val: {validation:.2%} | "
-                    f"Test: {test:.2%} | "
-                    f"Best Test: {best_test_value:.2%}",
+                    f"Val: {validation:.2%}{test_info}",
                     flush=True,
                 )
-            if test > best_test_value:
-                best_test_value = test
-                best_test_epoch = epoch + 1
         if validation >= best_value:
             best_value = validation
             best_epoch = epoch          
@@ -160,24 +241,26 @@ def fit(
             break
     if best_state is None:
         raise RuntimeError("No valid model state was produced.")
+    if position_generator is not None:
+        with torch.no_grad():
+            denoising["final"] = position_model.denoising_metrics(**eval_disturbance)
     model.load_state_dict(best_state)
     model.eval()
-
-    
 
     metrics = {
         "best_epoch": best_epoch + 1,
         "best_val_accuracy": best_value,
         "epochs": epoch + 1,
         "training_seconds": time.perf_counter() - started,
-        "best_test_accuracy": best_test_value,
-        "best_test_epoch": best_test_epoch
     }
+    if evaluate_test or position_model is not None:
+        best_logits = _evaluation_logits(model, data, fusion_ratios, "best_validation")
     if evaluate_test:
         with torch.no_grad():
-            test_logits = model.logits(data.edge_index, data.x)
-            metrics["test_accuracy"] = accuracy(test_logits, data.y, masks[2])
-            metrics["test_macro_f1"] = macro_f1(test_logits, data.y, masks[2])
+            metrics["best_test_accuracy"] = best_test_value
+            metrics["best_test_epoch"] = best_test_epoch
+            metrics["test_accuracy"] = accuracy(best_logits, data.y, masks[2])
+            metrics["test_macro_f1"] = macro_f1(best_logits, data.y, masks[2])
     if edge_reconstruction is not None:
         metrics.update(
             reconstruction_loss_mean=rec_loss_sum / (epoch + 1),
@@ -195,12 +278,22 @@ def fit(
             metrics["swapped_anchors"] = edge_reconstruction.swapped_count
     if position_model is not None:
         metrics["topology_pe_dim"] = position_model.u.shape[1]
+        metrics["fusion_ratio"] = fusion_ratios
+        metrics.update(diagnostics)
     if position_generator is not None:
+        with torch.no_grad():
+            denoising["best_validation"] = position_model.denoising_metrics(**eval_disturbance)
         metrics.update(
             position_loss_mean=position_loss_sum / (epoch + 1),
             position_loss_weight=position_weight,
             position_mask_ratio=position_mask_ratio,
-            position_noise=POSITION_NOISE,
+            position_noise_eta=noise_eta,
+            position_huber_beta=huber_beta,
+            position_gradients=gradient_samples,
+            gradient_target=gradient_target,
+            recommended_position_weight=_recommended_weight(gradient_samples, gradient_target),
+            denoising_eval_seed=eval_disturbance["seed"],
+            denoising=denoising,
         )
     if reconstruction is not None:
         metrics.update(
@@ -297,15 +390,27 @@ def build_variant(
 
     return model
 
-def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(
-        description="qr point2"
-    )
+def parse_args(argv=None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--datasets", nargs="+", choices=("toy",) + DATASETS, default=["chameleon"]
     )
     parser.add_argument("--device", default="cuda:0")
-    parser.add_argument("--max-epochs", type=int, default=2000)
+    parser.add_argument("--max-epochs", type=int, help="Default: 50 for a mechanism check, otherwise 2000.")
+    parser.add_argument("--splits", type=int, nargs="+", choices=range(10),
+                        help="Fixed split indices. Default: 0 for a mechanism check, otherwise 0 through 9.")
+    parser.add_argument("--mechanism-check", action="store_true",
+                        help="Run GraphPAE diagnostics without test-set evaluation and save position_calibration.json.")
+    weights = parser.add_mutually_exclusive_group()
+    weights.add_argument("--position-weight", type=float, help="Fixed coefficient of the normalized position loss.")
+    weights.add_argument("--position-calibration", type=Path,
+                         help="Use each dataset's position weight, noise eta and Huber beta from a pilot JSON.")
+    parser.add_argument("--noise-eta", type=float, help="Relative Gaussian noise scale (default: 0.25).")
+    parser.add_argument("--huber-beta", type=float, help="Huber transition in normalized distance units (default: 0.1).")
+    parser.add_argument("--gradient-epochs", type=int,
+                        help="Measure shared encoder gradient norms for the first N epochs (pilot default: 10).")
+    parser.add_argument("--gradient-target", type=float, default=0.2,
+                        help="Target weighted position/CE gradient norm ratio for calibration.")
     parser.add_argument("--rec-weight", type=float, default=0.05)
     parser.add_argument(
         "--rec-sampling",
@@ -325,7 +430,59 @@ def parse_args() -> argparse.Namespace:
         choices=VARIANTS,
         default="plainNodefuse",
     )
-    return parser.parse_args()
+    args = parser.parse_args(argv)
+    if args.max_epochs is None:
+        args.max_epochs = 50 if args.mechanism_check else 2000
+    if args.splits is None:
+        args.splits = [0] if args.mechanism_check else list(range(10))
+    if args.gradient_epochs is None:
+        args.gradient_epochs = 10 if args.mechanism_check else 0
+    if args.max_epochs < 1 or args.gradient_epochs < 0:
+        parser.error("--max-epochs must be positive and --gradient-epochs must be nonnegative.")
+    if len(set(args.splits)) != len(args.splits):
+        parser.error("--splits must contain distinct split indices.")
+    if args.variant == GRAPH_PAE_VARIANT:
+        if args.mechanism_check:
+            if args.position_calibration is not None or args.gradient_epochs == 0:
+                parser.error("A mechanism check needs gradient measurements and a pilot weight.")
+        elif args.position_weight is None and args.position_calibration is None:
+            parser.error("GraphPAE needs a fixed --position-weight or a pilot --position-calibration file. "
+                         "Use --mechanism-check to calibrate first.")
+    elif (args.mechanism_check or args.position_weight is not None or args.position_calibration is not None
+          or args.noise_eta is not None or args.huber_beta is not None or args.gradient_epochs):
+        parser.error("Position loss and mechanism-check options require the GraphPAE variant.")
+    if args.position_calibration is not None and (args.noise_eta is not None or args.huber_beta is not None):
+        parser.error("The calibration file already supplies --noise-eta and --huber-beta.")
+    if args.noise_eta is None:
+        args.noise_eta = 0.25
+    if args.huber_beta is None:
+        args.huber_beta = 0.1
+    if not all(isfinite(x) and x > 0 for x in (args.noise_eta, args.huber_beta, args.gradient_target)):
+        parser.error("--noise-eta, --huber-beta and --gradient-target must be finite and positive.")
+    if args.position_weight is not None and (not isfinite(args.position_weight) or args.position_weight < 0):
+        parser.error("--position-weight must be finite and nonnegative.")
+    return args
+
+
+def load_position_calibration(path, configs):
+    """Read all requested datasets before starting any of the formal runs."""
+    with path.open(encoding="utf-8") as handle:
+        calibration = json.load(handle)
+    if not isinstance(calibration, dict) or calibration.get("topology_version") != TOPOLOGY_VERSION:
+        raise ValueError(f"Incompatible GraphPAE calibration: {path}")
+    datasets = calibration.get("datasets")
+    if not isinstance(datasets, dict):
+        raise ValueError(f"Missing datasets in GraphPAE calibration: {path}")
+    selected = {}
+    for name, config in configs.items():
+        entry = datasets.get(name)
+        if not isinstance(entry, dict) or entry.get("config") != str(config):
+            raise ValueError(f"Missing or mismatched pilot configuration for {name} in {path}")
+        values = [entry.get(key) for key in ("position_weight", "noise_eta", "huber_beta")]
+        if not all(type(x) in (int, float) and isfinite(x) and x > 0 for x in values):
+            raise ValueError(f"No usable position calibration for {name} in {path}")
+        selected[name] = values
+    return selected
 
 
 def main() -> None:
@@ -333,7 +490,6 @@ def main() -> None:
     if args.variant in RECONSTRUCTION_FUSIONS and args.rec_weight <= 0:
         raise ValueError("Reconstruction variants require rec-weight > 0.")
 
-    run_time = datetime.now().strftime("%H-%M-%S")
     results_dir = args.output.parent
 
     device = choose_device(args.device)
@@ -342,12 +498,10 @@ def main() -> None:
         if value is not None
     }
     configs = {name: replace(MODEL_SETTINGS[name], **overrides) for name in args.datasets}
+    calibrated = load_position_calibration(args.position_calibration, configs) if args.position_calibration else {}
+    pilot_entries = {}
 
-    result = {
-        "records": []
-    }
-
-    args.output.parent.mkdir(parents=True, exist_ok=True)
+    results_dir.mkdir(parents=True, exist_ok=True)
 
     for name in args.datasets:
         run_time = datetime.now().strftime("%H-%M-%S")
@@ -365,8 +519,11 @@ def main() -> None:
             ).to(device)
         data = data.to(device)
         config = configs[name]
+        pos_weight, noise_eta, huber_beta = calibrated.get(
+            name, (args.position_weight, args.noise_eta, args.huber_beta)
+        )
 
-        for split in range(0, 10):
+        for split in args.splits:
             masks = tuple(
                 mask.to(device)
                 for mask in load_split(name, split, data.num_nodes)
@@ -387,6 +544,13 @@ def main() -> None:
                 args.max_epochs,
                 rec_weight=args.rec_weight,
                 rec_sampling=args.rec_sampling,
+                position_weight=pos_weight,
+                noise_eta=noise_eta,
+                huber_beta=huber_beta,
+                gradient_epochs=args.gradient_epochs,
+                gradient_target=args.gradient_target,
+                mechanism_check=args.mechanism_check,
+                evaluate_test=not args.mechanism_check,
             )  # record 就是一次实验的结果记录[一次split]
 
             record.update(
@@ -404,18 +568,31 @@ def main() -> None:
                 config=config,
             )
 
-            result["records"].append(record)
+            if args.variant in TOPOLOGY_POSITION_VARIANTS:
+                record["topology_version"] = TOPOLOGY_VERSION
             dataset_result["records"].append(record)
             write_json(output_path, dataset_result)
 
+            if args.mechanism_check:
+                print(f"{name} split {split}: recommended position weight = "
+                      f"{record['recommended_position_weight']}; diagnostics: {output_path}", flush=True)
+                continue
             print(
                 name, split, "[变体名字："+args.variant+"]",
                 f"test={record['test_accuracy']:.4f}",
                 flush=True,
             )
 
-    # 计算平均准确率和样本标准差----汇总实验结果
         records = dataset_result["records"]
+        if args.mechanism_check:
+            weights = [r["recommended_position_weight"] for r in records]
+            pilot_entries[name] = {
+                "position_weight": median(weights) if all(w is not None for w in weights) else None,
+                "noise_eta": noise_eta, "huber_beta": huber_beta,
+                "config": str(config), "splits": args.splits, "gradient_target": args.gradient_target,
+                "diagnostics": output_path.relative_to(results_dir).as_posix(),
+            }
+            continue
         mean, std = mean_and_sample_std(r["test_accuracy"] for r in records)
         f1_mean, f1_std = mean_and_sample_std(r["test_macro_f1"] for r in records)
         sampling = records[0].get("reconstruction_sampling", "none")
@@ -425,6 +602,8 @@ def main() -> None:
             position_mean, _ = mean_and_sample_std(r["position_loss_mean"] for r in records)
             position_summary = (
                 f"Position Loss Weight: {records[0]['position_loss_weight']:g}\n"
+                f"Position Noise Eta: {noise_eta:g}\n"
+                f"Position Huber Beta: {huber_beta:g}\n"
                 f"Mean Position Loss: {position_mean:.6f}\n"
             )
 
@@ -445,6 +624,14 @@ def main() -> None:
             )
 
         print(f"{name} 汇总结果已保存到 backbone.txt", flush=True)
+
+    if args.mechanism_check:
+        path = results_dir / "position_calibration.json"
+        with TemporaryDirectory(dir=results_dir) as staging:
+            staged = Path(staging) / path.name
+            write_json(staged, {"topology_version": TOPOLOGY_VERSION, "datasets": pilot_entries})
+            staged.replace(path)
+        print(f"Position calibration: {path}", flush=True)
 
 if __name__ == "__main__":
     main()
