@@ -25,6 +25,7 @@ class GraphFusionModel(nn.Module):
         spectral: bool = True,
         fusion_mode: Optional[str] = None,
         cache_name: str = "default",
+        semantic_gradient_mode: str = "isolated",
     ) -> None:
         super().__init__()
         self.config = config

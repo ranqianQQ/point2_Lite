@@ -1,0 +1,47 @@
+{
+  "dataset": "pubmed",
+  "split": 0,
+  "seed": 42,
+  "arm": "context_rec",
+  "split_hash": "7f301e6965da517fd8ddb43e0325b6da49b306b2d29ddc2385c72b1d7e442b9c",
+  "config": {
+    "hidden_channels": 64,
+    "learning_rate": 0.01,
+    "spectral_learning_rate": 0.01,
+    "gate_lr_multiplier": 1.0,
+    "weight_decay": 0.0005,
+    "hops": 2,
+    "layers": 1,
+    "patience": 250,
+    "normalization": "none",
+    "activation": "relu",
+    "pre_linear": true,
+    "cache_hops": false,
+    "input_dropout": 0.2,
+    "hidden_dropout": 0.5,
+    "classifier_dropout": 0.6,
+    "fusion": "projected",
+    "row_normalize_features": false
+  },
+  "epochs_limit": 250,
+  "options": {
+    "semantic_weight": 0.0,
+    "context_weight": 0.2,
+    "rec_weight": 0.1,
+    "rec_objective": "balanced_mse"
+  },
+  "metrics": {
+    "best_epoch": 225,
+    "best_val_accuracy": 0.9042637348175049,
+    "epochs": 250,
+    "training_seconds": 20.781137700000045,
+    "best_test_accuracy": 0.8968052268028259,
+    "best_test_epoch": 248,
+    "semantic_weight": 0.0,
+    "context_weight": 0.2,
+    "context_folds": 5,
+    "semantic_residual_ratio_hop_1": 1.0,
+    "semantic_residual_ratio_hop_2": 1.0,
+    "test_accuracy": 0.8942697644233704
+  }
+}

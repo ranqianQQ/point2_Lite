@@ -20,6 +20,7 @@ from config import DATASETS, MODEL_SETTINGS
 from data import GraphData, load_graph, load_split  
 from models import GraphFusionModel, copy_shared_parameters  
 from models.reconstruction import (  
+    AdjacencyMSE,
     PlainReconstructionModel,
     UndirectedEdgeReconstruction,
 )
@@ -31,6 +32,7 @@ from utils import (
     write_json,
 )
 from models.layers import symmetric_adjacency
+from models.structure import PlainStructureModel, directed_positions
 
 TOPOLOGY_CHANNELS = 256
 TOPOLOGY_SAMPLES = 8192
@@ -163,6 +165,7 @@ def fit(
     *,
     rec_weight: float = 0.,
     rec_sampling: str = "uniform",
+    rec_objective: str = "bce",
     evaluate_test: bool = True,
     semantic_weight: float = 0.1,
     context_weight: float = 0.1,
@@ -186,9 +189,18 @@ def fit(
         )
 
     reconstruction = None
+    if isinstance(model, PlainStructureModel):
+        reconstruction = AdjacencyMSE(data.edge_index, data.num_nodes, seed)
+        topology_weight = BALANCED_TOPOLOGY_WEIGHT if model.degree_features else TOPOLOGY_SETTINGS[data.name][1]
     edge_reconstruction = None
-    if isinstance(model, PlainReconstructionModel):
-        edge_reconstruction = UndirectedEdgeReconstruction(data.edge_index, data.num_nodes, seed, rec_sampling)
+    adjacency_mse = None
+    if getattr(model, "reconstruction_projection", None) is not None:
+        if rec_objective in ("mse", "balanced_mse"):
+            adjacency_mse = AdjacencyMSE(data.edge_index, data.num_nodes, seed)
+        elif rec_objective == "bce":
+            edge_reconstruction = UndirectedEdgeReconstruction(data.edge_index, data.num_nodes, seed, rec_sampling)
+        else:
+            raise ValueError(f"Unknown adjacency reconstruction loss {rec_objective}")
     best_value, best_epoch, best_state = -1., -1, None
     started = time.perf_counter()
     epoch = -1
@@ -205,7 +217,7 @@ def fit(
                 data.x,
             )
             logits = model.classifier(hidden)
-        elif edge_reconstruction is not None:
+        elif edge_reconstruction is not None or adjacency_mse is not None:
             hidden = model(data.edge_index, data.x)
             logits = model.classifier(hidden)
         elif reconstruction is None:
@@ -263,6 +275,9 @@ def fit(
 
         if edge_reconstruction is not None:
             loss = loss + rec_weight * edge_reconstruction(model.reconstruction_projection(hidden))
+        if adjacency_mse is not None:
+            loss = loss + rec_weight * adjacency_mse(model.reconstruction_projection(hidden),
+                                                     TOPOLOGY_SAMPLES, balanced=rec_objective == "balanced_mse")
         if reconstruction is not None:
             topology_loss = reconstruction(
                 topology, TOPOLOGY_SAMPLES, balanced=model.degree_features

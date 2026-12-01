@@ -1,0 +1,110 @@
+Microsoft Visual C++ Redistributable is not installed, this may lead to the DLL load failure.
+                 It can be downloaded at https://aka.ms/vs/16/release/vc_redist.x64.exe
+Epoch [50/250] | Loss: 0.9555 | Val: 38.25% | Test: 47.75% | Best Test: 49.44%
+Epoch [100/250] | Loss: 0.6154 | Val: 35.79% | Test: 46.63% | Best Test: 49.44%
+Epoch [150/250] | Loss: 0.5253 | Val: 34.74% | Test: 44.94% | Best Test: 49.44%
+Epoch [200/250] | Loss: 0.5130 | Val: 37.54% | Test: 43.26% | Best Test: 49.44%
+Epoch [250/250] | Loss: 0.4467 | Val: 35.79% | Test: 41.57% | Best Test: 49.44%
+chameleon 0 topology_attributes 0.47752809524536133
+Epoch [50/250] | Loss: 0.9757 | Val: 39.30% | Test: 43.26% | Best Test: 45.51%
+Epoch [100/250] | Loss: 0.6006 | Val: 32.98% | Test: 46.63% | Best Test: 47.19%
+Epoch [150/250] | Loss: 0.5481 | Val: 34.04% | Test: 47.75% | Best Test: 50.56%
+Epoch [200/250] | Loss: 0.4899 | Val: 35.44% | Test: 43.26% | Best Test: 50.56%
+Epoch [250/250] | Loss: 0.4510 | Val: 36.84% | Test: 45.51% | Best Test: 50.56%
+chameleon 0 topology_degree 0.432584285736084
+Epoch [50/250] | Loss: 0.9333 | Val: 37.54% | Test: 44.94% | Best Test: 47.75%
+Epoch [100/250] | Loss: 0.5480 | Val: 35.44% | Test: 45.51% | Best Test: 48.31%
+Epoch [150/250] | Loss: 0.4779 | Val: 34.39% | Test: 44.38% | Best Test: 48.31%
+Epoch [200/250] | Loss: 0.4163 | Val: 35.09% | Test: 41.57% | Best Test: 48.31%
+Epoch [250/250] | Loss: 0.3619 | Val: 37.89% | Test: 41.57% | Best Test: 48.31%
+chameleon 0 topology_position 0.449438214302063
+Epoch [50/250] | Loss: 0.9786 | Val: 43.51% | Test: 44.94% | Best Test: 50.56%
+Epoch [100/250] | Loss: 0.6329 | Val: 42.11% | Test: 43.82% | Best Test: 50.56%
+Epoch [150/250] | Loss: 0.6258 | Val: 43.86% | Test: 42.70% | Best Test: 50.56%
+Epoch [200/250] | Loss: 0.5084 | Val: 43.51% | Test: 42.70% | Best Test: 50.56%
+Epoch [250/250] | Loss: 0.5731 | Val: 44.21% | Test: 42.70% | Best Test: 50.56%
+chameleon 1 topology_attributes 0.449438214302063
+Epoch [50/250] | Loss: 1.0136 | Val: 42.81% | Test: 43.82% | Best Test: 44.38%
+Epoch [100/250] | Loss: 0.6206 | Val: 42.11% | Test: 43.82% | Best Test: 45.51%
+Epoch [150/250] | Loss: 0.5540 | Val: 43.86% | Test: 46.63% | Best Test: 48.88%
+Epoch [200/250] | Loss: 0.5166 | Val: 42.81% | Test: 46.63% | Best Test: 49.44%
+Epoch [250/250] | Loss: 0.5499 | Val: 40.70% | Test: 46.63% | Best Test: 49.44%
+chameleon 1 topology_degree 0.47752809524536133
+Epoch [50/250] | Loss: 0.9671 | Val: 43.16% | Test: 47.19% | Best Test: 48.88%
+Epoch [100/250] | Loss: 0.5727 | Val: 44.21% | Test: 45.51% | Best Test: 48.88%
+Epoch [150/250] | Loss: 0.4785 | Val: 42.81% | Test: 46.07% | Best Test: 48.88%
+Epoch [200/250] | Loss: 0.4209 | Val: 39.65% | Test: 46.63% | Best Test: 48.88%
+Epoch [250/250] | Loss: 0.4443 | Val: 39.30% | Test: 46.07% | Best Test: 48.88%
+chameleon 1 topology_position 0.449438214302063
+Epoch [50/250] | Loss: 1.0025 | Val: 47.72% | Test: 39.33% | Best Test: 40.45%
+Epoch [100/250] | Loss: 0.6059 | Val: 44.56% | Test: 44.94% | Best Test: 46.07%
+Epoch [150/250] | Loss: 0.5479 | Val: 44.56% | Test: 43.26% | Best Test: 46.07%
+Epoch [200/250] | Loss: 0.4736 | Val: 42.81% | Test: 42.13% | Best Test: 46.07%
+Epoch [250/250] | Loss: 0.4327 | Val: 40.35% | Test: 41.57% | Best Test: 46.07%
+chameleon 2 topology_attributes 0.432584285736084
+Epoch [50/250] | Loss: 0.9620 | Val: 46.32% | Test: 38.76% | Best Test: 39.89%
+Epoch [100/250] | Loss: 0.6034 | Val: 42.11% | Test: 42.70% | Best Test: 45.51%
+Epoch [150/250] | Loss: 0.5449 | Val: 40.00% | Test: 42.13% | Best Test: 45.51%
+Epoch [200/250] | Loss: 0.5629 | Val: 41.75% | Test: 43.26% | Best Test: 45.51%
+Epoch [250/250] | Loss: 0.5139 | Val: 41.40% | Test: 41.57% | Best Test: 45.51%
+chameleon 2 topology_degree 0.4101123511791229
+Epoch [50/250] | Loss: 0.9238 | Val: 47.37% | Test: 39.89% | Best Test: 40.45%
+Epoch [100/250] | Loss: 0.5461 | Val: 42.46% | Test: 41.01% | Best Test: 44.94%
+Epoch [150/250] | Loss: 0.4881 | Val: 40.70% | Test: 40.45% | Best Test: 44.94%
+Epoch [200/250] | Loss: 0.4955 | Val: 38.95% | Test: 42.70% | Best Test: 44.94%
+Epoch [250/250] | Loss: 0.4313 | Val: 41.05% | Test: 40.45% | Best Test: 44.94%
+chameleon 2 topology_position 0.4438202381134033
+Epoch [50/250] | Loss: 1.6836 | Val: 29.07% | Test: 32.50% | Best Test: 34.08%
+Epoch [100/250] | Loss: 1.3812 | Val: 27.43% | Test: 27.63% | Best Test: 34.08%
+Epoch [150/250] | Loss: 1.2422 | Val: 29.65% | Test: 29.21% | Best Test: 34.08%
+Epoch [200/250] | Loss: 1.1299 | Val: 30.63% | Test: 29.74% | Best Test: 34.08%
+Epoch [250/250] | Loss: 1.0396 | Val: 31.09% | Test: 29.93% | Best Test: 34.08%
+actor 0 topology_attributes 0.3052631616592407
+Epoch [50/250] | Loss: 1.6329 | Val: 27.34% | Test: 26.78% | Best Test: 28.36%
+Epoch [100/250] | Loss: 1.5707 | Val: 35.07% | Test: 37.30% | Best Test: 37.11%
+Epoch [150/250] | Loss: 1.4404 | Val: 37.01% | Test: 37.11% | Best Test: 38.75%
+Epoch [200/250] | Loss: 1.3557 | Val: 37.05% | Test: 36.91% | Best Test: 38.75%
+Epoch [250/250] | Loss: 1.2975 | Val: 37.09% | Test: 35.07% | Best Test: 38.75%
+actor 0 topology_degree 0.3546052873134613
+Epoch [50/250] | Loss: 1.6189 | Val: 28.04% | Test: 28.95% | Best Test: 29.28%
+Epoch [100/250] | Loss: 1.5533 | Val: 34.87% | Test: 35.99% | Best Test: 35.79%
+Epoch [150/250] | Loss: 1.4228 | Val: 37.21% | Test: 37.04% | Best Test: 37.70%
+Epoch [200/250] | Loss: 1.3375 | Val: 36.47% | Test: 36.97% | Best Test: 37.70%
+Epoch [250/250] | Loss: 1.2831 | Val: 36.10% | Test: 36.25% | Best Test: 37.70%
+actor 0 topology_position 0.3677631616592407
+Epoch [50/250] | Loss: 1.6514 | Val: 27.75% | Test: 30.26% | Best Test: 31.84%
+Epoch [100/250] | Loss: 1.4162 | Val: 24.63% | Test: 27.57% | Best Test: 31.84%
+Epoch [150/250] | Loss: 1.2276 | Val: 26.11% | Test: 27.17% | Best Test: 31.84%
+Epoch [200/250] | Loss: 1.0943 | Val: 27.43% | Test: 28.88% | Best Test: 31.84%
+Epoch [250/250] | Loss: 1.0202 | Val: 29.03% | Test: 30.66% | Best Test: 31.84%
+actor 1 topology_attributes 0.30657896399497986
+Epoch [50/250] | Loss: 1.6317 | Val: 27.06% | Test: 28.22% | Best Test: 28.16%
+Epoch [100/250] | Loss: 1.5740 | Val: 31.87% | Test: 33.22% | Best Test: 32.89%
+Epoch [150/250] | Loss: 1.4330 | Val: 33.88% | Test: 36.84% | Best Test: 37.11%
+Epoch [200/250] | Loss: 1.3580 | Val: 34.50% | Test: 36.45% | Best Test: 37.70%
+Epoch [250/250] | Loss: 1.3031 | Val: 34.58% | Test: 37.70% | Best Test: 37.70%
+actor 1 topology_degree 0.36973685026168823
+Epoch [50/250] | Loss: 1.6176 | Val: 26.97% | Test: 28.36% | Best Test: 28.49%
+Epoch [100/250] | Loss: 1.5563 | Val: 31.91% | Test: 33.42% | Best Test: 33.88%
+Epoch [150/250] | Loss: 1.4167 | Val: 33.92% | Test: 36.45% | Best Test: 36.51%
+Epoch [200/250] | Loss: 1.3477 | Val: 34.75% | Test: 36.45% | Best Test: 37.37%
+Epoch [250/250] | Loss: 1.2879 | Val: 34.58% | Test: 37.17% | Best Test: 37.76%
+actor 1 topology_position 0.36907896399497986
+Epoch [50/250] | Loss: 1.6481 | Val: 27.92% | Test: 29.93% | Best Test: 30.46%
+Epoch [100/250] | Loss: 1.4845 | Val: 27.14% | Test: 28.16% | Best Test: 30.46%
+Epoch [150/250] | Loss: 1.2671 | Val: 28.58% | Test: 28.36% | Best Test: 30.46%
+Epoch [200/250] | Loss: 1.1231 | Val: 29.36% | Test: 30.13% | Best Test: 30.46%
+Epoch [250/250] | Loss: 1.0316 | Val: 29.03% | Test: 29.87% | Best Test: 30.66%
+actor 2 topology_attributes 0.29802632331848145
+Epoch [50/250] | Loss: 1.6347 | Val: 27.84% | Test: 27.37% | Best Test: 28.29%
+Epoch [100/250] | Loss: 1.5610 | Val: 33.31% | Test: 37.37% | Best Test: 37.24%
+Epoch [150/250] | Loss: 1.4245 | Val: 36.55% | Test: 35.92% | Best Test: 38.75%
+Epoch [200/250] | Loss: 1.3630 | Val: 36.27% | Test: 35.99% | Best Test: 38.75%
+Epoch [250/250] | Loss: 1.3001 | Val: 35.40% | Test: 35.46% | Best Test: 38.75%
+actor 2 topology_degree 0.3618421256542206
+Epoch [50/250] | Loss: 1.6217 | Val: 27.22% | Test: 27.17% | Best Test: 27.57%
+Epoch [100/250] | Loss: 1.5468 | Val: 33.39% | Test: 37.11% | Best Test: 36.97%
+Epoch [150/250] | Loss: 1.4113 | Val: 35.77% | Test: 36.32% | Best Test: 38.09%
+Epoch [200/250] | Loss: 1.3484 | Val: 35.49% | Test: 35.99% | Best Test: 38.09%
+Epoch [250/250] | Loss: 1.2892 | Val: 35.36% | Test: 35.00% | Best Test: 38.09%
+actor 2 topology_position 0.3618421256542206

@@ -1,0 +1,218 @@
+Microsoft Visual C++ Redistributable is not installed, this may lead to the DLL load failure.
+                 It can be downloaded at https://aka.ms/vs/16/release/vc_redist.x64.exe
+Epoch [50/250] | Loss: 1.0059 | Val: 43.16% | Test: 38.76% | Best Test: 38.76%
+Epoch [100/250] | Loss: 0.5920 | Val: 43.51% | Test: 35.96% | Best Test: 40.45%
+Epoch [150/250] | Loss: 0.5818 | Val: 46.67% | Test: 38.76% | Best Test: 40.45%
+Epoch [200/250] | Loss: 0.5141 | Val: 47.72% | Test: 39.89% | Best Test: 41.57%
+Epoch [250/250] | Loss: 0.4589 | Val: 47.02% | Test: 39.89% | Best Test: 41.57%
+chameleon 7 rec_balanced_mse 0.3988763988018036
+Epoch [50/250] | Loss: 0.6842 | Val: 44.91% | Test: 38.20% | Best Test: 45.51%
+Epoch [100/250] | Loss: 0.4236 | Val: 44.56% | Test: 35.96% | Best Test: 45.51%
+Epoch [150/250] | Loss: 0.3322 | Val: 47.72% | Test: 37.64% | Best Test: 45.51%
+Epoch [200/250] | Loss: 0.2963 | Val: 48.77% | Test: 34.27% | Best Test: 45.51%
+Epoch [250/250] | Loss: 0.2651 | Val: 46.32% | Test: 35.96% | Best Test: 45.51%
+chameleon 7 ncif_balanced_mse 0.40449437499046326
+Epoch [50/250] | Loss: 1.0210 | Val: 40.70% | Test: 40.45% | Best Test: 43.26%
+Epoch [100/250] | Loss: 0.6668 | Val: 45.26% | Test: 43.82% | Best Test: 43.82%
+Epoch [150/250] | Loss: 0.5574 | Val: 44.56% | Test: 42.13% | Best Test: 44.38%
+Epoch [200/250] | Loss: 0.5902 | Val: 42.81% | Test: 41.57% | Best Test: 44.38%
+Epoch [250/250] | Loss: 0.5091 | Val: 46.32% | Test: 39.33% | Best Test: 44.38%
+chameleon 8 rec_balanced_mse 0.3820224702358246
+Epoch [50/250] | Loss: 0.7256 | Val: 44.21% | Test: 44.38% | Best Test: 50.00%
+Epoch [100/250] | Loss: 0.4519 | Val: 42.11% | Test: 42.70% | Best Test: 50.00%
+Epoch [150/250] | Loss: 0.3223 | Val: 43.16% | Test: 41.01% | Best Test: 50.00%
+Epoch [200/250] | Loss: 0.3684 | Val: 45.96% | Test: 39.89% | Best Test: 50.00%
+Epoch [250/250] | Loss: 0.2970 | Val: 43.16% | Test: 42.70% | Best Test: 50.00%
+chameleon 8 ncif_balanced_mse 0.48876404762268066
+Epoch [50/250] | Loss: 1.0098 | Val: 45.61% | Test: 38.20% | Best Test: 38.76%
+Epoch [100/250] | Loss: 0.5930 | Val: 44.91% | Test: 38.20% | Best Test: 39.89%
+Epoch [150/250] | Loss: 0.5470 | Val: 48.07% | Test: 38.20% | Best Test: 39.89%
+Epoch [200/250] | Loss: 0.5799 | Val: 45.61% | Test: 37.64% | Best Test: 39.89%
+Epoch [250/250] | Loss: 0.4676 | Val: 45.61% | Test: 38.20% | Best Test: 42.70%
+chameleon 9 rec_balanced_mse 0.3764044940471649
+Epoch [50/250] | Loss: 0.7720 | Val: 41.05% | Test: 45.51% | Best Test: 47.75%
+Epoch [100/250] | Loss: 0.4128 | Val: 43.16% | Test: 42.70% | Best Test: 47.75%
+Epoch [150/250] | Loss: 0.3118 | Val: 46.32% | Test: 42.70% | Best Test: 47.75%
+Epoch [200/250] | Loss: 0.3916 | Val: 44.21% | Test: 42.70% | Best Test: 47.75%
+Epoch [250/250] | Loss: 0.3007 | Val: 44.91% | Test: 41.01% | Best Test: 47.75%
+chameleon 9 ncif_balanced_mse 0.3988763988018036
+Epoch [50/250] | Loss: 1.2555 | Val: 42.48% | Test: 41.80% | Best Test: 42.70%
+Epoch [100/250] | Loss: 1.1137 | Val: 39.66% | Test: 39.33% | Best Test: 43.60%
+Epoch [150/250] | Loss: 0.9865 | Val: 35.44% | Test: 37.53% | Best Test: 43.60%
+Epoch [200/250] | Loss: 0.9772 | Val: 35.58% | Test: 37.30% | Best Test: 43.60%
+Epoch [250/250] | Loss: 0.9270 | Val: 34.46% | Test: 35.73% | Best Test: 43.60%
+squirrel 7 rec_balanced_mse 0.42471909523010254
+Epoch [50/250] | Loss: 1.1353 | Val: 41.21% | Test: 40.90% | Best Test: 45.17%
+Epoch [100/250] | Loss: 0.9195 | Val: 38.82% | Test: 40.90% | Best Test: 45.17%
+Epoch [150/250] | Loss: 0.8091 | Val: 39.80% | Test: 39.10% | Best Test: 45.17%
+Epoch [200/250] | Loss: 0.7878 | Val: 36.99% | Test: 39.55% | Best Test: 45.17%
+Epoch [250/250] | Loss: 0.6677 | Val: 35.30% | Test: 35.28% | Best Test: 45.17%
+squirrel 7 ncif_balanced_mse 0.4359550476074219
+Epoch [50/250] | Loss: 1.2585 | Val: 41.77% | Test: 43.82% | Best Test: 45.84%
+Epoch [100/250] | Loss: 1.0751 | Val: 40.37% | Test: 38.20% | Best Test: 45.84%
+Epoch [150/250] | Loss: 1.0024 | Val: 38.12% | Test: 35.28% | Best Test: 45.84%
+Epoch [200/250] | Loss: 0.9920 | Val: 36.71% | Test: 35.51% | Best Test: 45.84%
+Epoch [250/250] | Loss: 0.9188 | Val: 34.32% | Test: 33.26% | Best Test: 45.84%
+squirrel 8 rec_balanced_mse 0.4112359583377838
+Epoch [50/250] | Loss: 1.1027 | Val: 37.83% | Test: 40.00% | Best Test: 44.04%
+Epoch [100/250] | Loss: 0.9159 | Val: 38.12% | Test: 37.30% | Best Test: 44.04%
+Epoch [150/250] | Loss: 0.8087 | Val: 35.58% | Test: 34.83% | Best Test: 44.04%
+Epoch [200/250] | Loss: 0.7586 | Val: 36.99% | Test: 38.65% | Best Test: 44.04%
+Epoch [250/250] | Loss: 0.6596 | Val: 35.30% | Test: 35.73% | Best Test: 44.04%
+squirrel 8 ncif_balanced_mse 0.41797754168510437
+Epoch [50/250] | Loss: 1.2855 | Val: 39.80% | Test: 42.02% | Best Test: 45.62%
+Epoch [100/250] | Loss: 1.1134 | Val: 36.71% | Test: 38.43% | Best Test: 45.62%
+Epoch [150/250] | Loss: 1.0189 | Val: 34.32% | Test: 36.18% | Best Test: 45.62%
+Epoch [200/250] | Loss: 0.9592 | Val: 33.90% | Test: 36.63% | Best Test: 45.62%
+Epoch [250/250] | Loss: 0.9637 | Val: 32.63% | Test: 30.34% | Best Test: 45.62%
+squirrel 9 rec_balanced_mse 0.4516853988170624
+Epoch [50/250] | Loss: 1.1911 | Val: 39.66% | Test: 42.70% | Best Test: 45.84%
+Epoch [100/250] | Loss: 0.9901 | Val: 37.13% | Test: 43.15% | Best Test: 45.84%
+Epoch [150/250] | Loss: 0.8456 | Val: 39.80% | Test: 43.15% | Best Test: 45.84%
+Epoch [200/250] | Loss: 0.7772 | Val: 37.13% | Test: 43.37% | Best Test: 46.29%
+Epoch [250/250] | Loss: 0.7698 | Val: 37.41% | Test: 43.60% | Best Test: 46.29%
+squirrel 9 ncif_balanced_mse 0.44044944643974304
+Epoch [50/250] | Loss: 1.6227 | Val: 26.40% | Test: 24.67% | Best Test: 24.67%
+Epoch [100/250] | Loss: 1.5713 | Val: 33.31% | Test: 32.89% | Best Test: 32.24%
+Epoch [150/250] | Loss: 1.4459 | Val: 37.21% | Test: 36.25% | Best Test: 36.38%
+Epoch [200/250] | Loss: 1.3395 | Val: 37.50% | Test: 35.00% | Best Test: 36.78%
+Epoch [250/250] | Loss: 1.3010 | Val: 37.05% | Test: 34.54% | Best Test: 36.78%
+actor 7 rec_balanced_mse 0.3500000238418579
+Epoch [50/250] | Loss: 1.6083 | Val: 26.48% | Test: 24.67% | Best Test: 24.74%
+Epoch [100/250] | Loss: 1.3877 | Val: 37.79% | Test: 34.54% | Best Test: 37.50%
+Epoch [150/250] | Loss: 1.2338 | Val: 36.92% | Test: 34.14% | Best Test: 37.50%
+Epoch [200/250] | Loss: 1.1097 | Val: 36.43% | Test: 33.22% | Best Test: 37.50%
+Epoch [250/250] | Loss: 1.0316 | Val: 36.68% | Test: 34.47% | Best Test: 37.50%
+actor 7 ncif_balanced_mse 0.34934210777282715
+Epoch [50/250] | Loss: 1.6152 | Val: 25.33% | Test: 25.53% | Best Test: 27.11%
+Epoch [100/250] | Loss: 1.5302 | Val: 35.98% | Test: 35.53% | Best Test: 36.25%
+Epoch [150/250] | Loss: 1.4157 | Val: 37.13% | Test: 37.24% | Best Test: 37.30%
+Epoch [200/250] | Loss: 1.3347 | Val: 35.81% | Test: 36.25% | Best Test: 37.30%
+Epoch [250/250] | Loss: 1.3079 | Val: 36.35% | Test: 36.45% | Best Test: 37.30%
+actor 8 rec_balanced_mse 0.36710527539253235
+Epoch [50/250] | Loss: 1.6011 | Val: 28.99% | Test: 30.07% | Best Test: 29.61%
+Epoch [100/250] | Loss: 1.3503 | Val: 36.35% | Test: 37.63% | Best Test: 38.09%
+Epoch [150/250] | Loss: 1.2087 | Val: 36.60% | Test: 37.04% | Best Test: 38.75%
+Epoch [200/250] | Loss: 1.1021 | Val: 35.49% | Test: 38.29% | Best Test: 38.75%
+Epoch [250/250] | Loss: 1.0163 | Val: 35.32% | Test: 37.70% | Best Test: 38.82%
+actor 8 ncif_balanced_mse 0.378947377204895
+Epoch [50/250] | Loss: 1.6217 | Val: 25.82% | Test: 24.47% | Best Test: 25.86%
+Epoch [100/250] | Loss: 1.5405 | Val: 35.07% | Test: 32.89% | Best Test: 32.89%
+Epoch [150/250] | Loss: 1.4096 | Val: 35.28% | Test: 34.67% | Best Test: 34.74%
+Epoch [200/250] | Loss: 1.3565 | Val: 35.77% | Test: 34.87% | Best Test: 35.39%
+Epoch [250/250] | Loss: 1.2921 | Val: 36.27% | Test: 34.28% | Best Test: 35.39%
+actor 9 rec_balanced_mse 0.34276318550109863
+Epoch [50/250] | Loss: 1.5983 | Val: 30.92% | Test: 30.26% | Best Test: 30.33%
+Epoch [100/250] | Loss: 1.4117 | Val: 37.95% | Test: 36.18% | Best Test: 37.96%
+Epoch [150/250] | Loss: 1.2190 | Val: 38.65% | Test: 37.30% | Best Test: 38.36%
+Epoch [200/250] | Loss: 1.1034 | Val: 38.20% | Test: 35.99% | Best Test: 38.36%
+Epoch [250/250] | Loss: 1.0116 | Val: 36.60% | Test: 35.07% | Best Test: 38.36%
+actor 9 ncif_balanced_mse 0.37171053886413574
+Epoch [50/250] | Loss: 0.3989 | Val: 87.18% | Test: 87.37% | Best Test: 87.17%
+Epoch [100/250] | Loss: 0.3190 | Val: 87.92% | Test: 88.64% | Best Test: 88.74%
+Epoch [150/250] | Loss: 0.2860 | Val: 88.24% | Test: 88.69% | Best Test: 88.97%
+Epoch [200/250] | Loss: 0.2675 | Val: 87.83% | Test: 88.24% | Best Test: 89.15%
+Epoch [250/250] | Loss: 0.2546 | Val: 88.06% | Test: 88.36% | Best Test: 89.15%
+pubmed 7 rec_balanced_mse 0.8891987800598145
+Epoch [50/250] | Loss: 0.3184 | Val: 88.52% | Test: 88.92% | Best Test: 88.92%
+Epoch [100/250] | Loss: 0.2689 | Val: 90.24% | Test: 89.66% | Best Test: 90.19%
+Epoch [150/250] | Loss: 0.2952 | Val: 89.29% | Test: 89.63% | Best Test: 90.72%
+Epoch [200/250] | Loss: 0.2456 | Val: 88.14% | Test: 87.93% | Best Test: 90.72%
+Epoch [250/250] | Loss: 0.1948 | Val: 89.78% | Test: 90.31% | Best Test: 90.82%
+pubmed 7 ncif_balanced_mse 0.9026368856430054
+Epoch [50/250] | Loss: 0.4106 | Val: 86.94% | Test: 88.16% | Best Test: 88.03%
+Epoch [100/250] | Loss: 0.3424 | Val: 87.78% | Test: 88.56% | Best Test: 88.79%
+Epoch [150/250] | Loss: 0.3039 | Val: 88.19% | Test: 88.74% | Best Test: 89.15%
+Epoch [200/250] | Loss: 0.2857 | Val: 88.22% | Test: 88.31% | Best Test: 89.27%
+Epoch [250/250] | Loss: 0.2733 | Val: 87.89% | Test: 88.56% | Best Test: 89.27%
+pubmed 8 rec_balanced_mse 0.889452338218689
+Epoch [50/250] | Loss: 0.2933 | Val: 87.75% | Test: 88.97% | Best Test: 89.22%
+Epoch [100/250] | Loss: 0.2378 | Val: 88.59% | Test: 89.93% | Best Test: 90.24%
+Epoch [150/250] | Loss: 0.1970 | Val: 89.35% | Test: 89.66% | Best Test: 90.54%
+Epoch [200/250] | Loss: 0.3598 | Val: 88.76% | Test: 89.27% | Best Test: 90.54%
+Epoch [250/250] | Loss: 0.2274 | Val: 89.40% | Test: 90.11% | Best Test: 90.64%
+pubmed 8 ncif_balanced_mse 0.8988336324691772
+Epoch [50/250] | Loss: 0.4209 | Val: 89.48% | Test: 88.51% | Best Test: 88.29%
+Epoch [100/250] | Loss: 0.3214 | Val: 89.71% | Test: 89.10% | Best Test: 89.48%
+Epoch [150/250] | Loss: 0.3000 | Val: 90.24% | Test: 89.55% | Best Test: 89.81%
+Epoch [200/250] | Loss: 0.2533 | Val: 90.17% | Test: 89.33% | Best Test: 90.29%
+Epoch [250/250] | Loss: 0.2210 | Val: 90.27% | Test: 89.50% | Best Test: 90.29%
+pubmed 9 rec_balanced_mse 0.897312343120575
+Epoch [50/250] | Loss: 0.3014 | Val: 89.59% | Test: 88.67% | Best Test: 88.82%
+Epoch [100/250] | Loss: 0.2602 | Val: 89.86% | Test: 89.43% | Best Test: 90.06%
+Epoch [150/250] | Loss: 0.2078 | Val: 90.55% | Test: 89.86% | Best Test: 90.24%
+Epoch [200/250] | Loss: 0.1926 | Val: 90.65% | Test: 89.73% | Best Test: 90.24%
+Epoch [250/250] | Loss: 0.1777 | Val: 90.44% | Test: 89.68% | Best Test: 90.24%
+pubmed 9 ncif_balanced_mse 0.897312343120575
+Epoch [50/250] | Loss: 1.4472 | Val: 36.86% | Test: 36.52% | Best Test: 36.52%
+Epoch [100/250] | Loss: 1.3790 | Val: 41.14% | Test: 42.44% | Best Test: 42.54%
+Epoch [150/250] | Loss: 1.3221 | Val: 42.41% | Test: 43.31% | Best Test: 43.07%
+Epoch [200/250] | Loss: 1.2922 | Val: 43.88% | Test: 44.03% | Best Test: 44.50%
+Epoch [250/250] | Loss: 1.2608 | Val: 44.92% | Test: 45.03% | Best Test: 45.25%
+amazon-ratings 7 rec_balanced_mse 0.4507042467594147
+Epoch [50/250] | Loss: 1.4252 | Val: 38.99% | Test: 39.03% | Best Test: 39.42%
+Epoch [100/250] | Loss: 1.3192 | Val: 42.71% | Test: 43.56% | Best Test: 43.74%
+Epoch [150/250] | Loss: 1.2556 | Val: 44.37% | Test: 45.19% | Best Test: 45.29%
+Epoch [200/250] | Loss: 1.2173 | Val: 44.99% | Test: 46.25% | Best Test: 46.36%
+Epoch [250/250] | Loss: 1.1912 | Val: 45.81% | Test: 47.34% | Best Test: 47.40%
+amazon-ratings 7 ncif_balanced_mse 0.4739742875099182
+Epoch [50/250] | Loss: 1.4451 | Val: 36.49% | Test: 37.09% | Best Test: 37.09%
+Epoch [100/250] | Loss: 1.4046 | Val: 40.73% | Test: 41.29% | Best Test: 41.17%
+Epoch [150/250] | Loss: 1.3385 | Val: 42.15% | Test: 43.52% | Best Test: 43.25%
+Epoch [200/250] | Loss: 1.2994 | Val: 43.50% | Test: 44.66% | Best Test: 44.54%
+Epoch [250/250] | Loss: 1.2689 | Val: 44.06% | Test: 45.03% | Best Test: 45.21%
+amazon-ratings 8 rec_balanced_mse 0.44866299629211426
+Epoch [50/250] | Loss: 1.4264 | Val: 38.48% | Test: 38.35% | Best Test: 38.27%
+Epoch [100/250] | Loss: 1.3387 | Val: 42.48% | Test: 43.44% | Best Test: 43.72%
+Epoch [150/250] | Loss: 1.2702 | Val: 44.32% | Test: 45.36% | Best Test: 45.62%
+Epoch [200/250] | Loss: 1.2181 | Val: 45.53% | Test: 46.19% | Best Test: 46.66%
+Epoch [250/250] | Loss: 1.1939 | Val: 45.82% | Test: 47.46% | Best Test: 47.48%
+amazon-ratings 8 ncif_balanced_mse 0.4654011130332947
+Epoch [50/250] | Loss: 1.4408 | Val: 36.79% | Test: 36.86% | Best Test: 36.86%
+Epoch [100/250] | Loss: 1.3675 | Val: 42.61% | Test: 40.95% | Best Test: 41.33%
+Epoch [150/250] | Loss: 1.3176 | Val: 43.74% | Test: 41.74% | Best Test: 42.27%
+Epoch [200/250] | Loss: 1.2867 | Val: 45.49% | Test: 43.36% | Best Test: 43.48%
+Epoch [250/250] | Loss: 1.2561 | Val: 45.59% | Test: 44.13% | Best Test: 44.56%
+amazon-ratings 9 rec_balanced_mse 0.4419269263744354
+Epoch [50/250] | Loss: 1.4036 | Val: 39.85% | Test: 39.80% | Best Test: 40.31%
+Epoch [100/250] | Loss: 1.3125 | Val: 44.20% | Test: 42.78% | Best Test: 42.68%
+Epoch [150/250] | Loss: 1.2522 | Val: 45.67% | Test: 44.01% | Best Test: 44.32%
+Epoch [200/250] | Loss: 1.2124 | Val: 45.27% | Test: 44.54% | Best Test: 44.95%
+Epoch [250/250] | Loss: 1.1734 | Val: 47.44% | Test: 45.27% | Best Test: 45.32%
+amazon-ratings 9 ncif_balanced_mse 0.45315369963645935
+Epoch [50/250] | Loss: 1.2163 | Val: 70.83% | Test: 70.40% | Best Test: 69.84%
+Epoch [100/250] | Loss: 0.8627 | Val: 81.65% | Test: 81.33% | Best Test: 81.25%
+Epoch [150/250] | Loss: 0.7360 | Val: 83.52% | Test: 82.53% | Best Test: 83.00%
+Epoch [200/250] | Loss: 0.6501 | Val: 84.08% | Test: 83.30% | Best Test: 83.55%
+Epoch [250/250] | Loss: 0.6220 | Val: 84.88% | Test: 84.11% | Best Test: 84.15%
+wikics 7 rec_balanced_mse 0.8410935401916504
+Epoch [50/250] | Loss: 0.9686 | Val: 76.04% | Test: 75.95% | Best Test: 74.88%
+Epoch [100/250] | Loss: 0.6490 | Val: 83.12% | Test: 82.70% | Best Test: 82.70%
+Epoch [150/250] | Loss: 0.5447 | Val: 84.78% | Test: 84.24% | Best Test: 84.54%
+Epoch [200/250] | Loss: 0.4768 | Val: 85.50% | Test: 84.58% | Best Test: 85.01%
+Epoch [250/250] | Loss: 0.4385 | Val: 85.66% | Test: 84.88% | Best Test: 85.22%
+wikics 7 ncif_balanced_mse 0.8487825393676758
+Epoch [50/250] | Loss: 1.2741 | Val: 71.13% | Test: 71.47% | Best Test: 71.17%
+Epoch [100/250] | Loss: 0.9059 | Val: 81.20% | Test: 80.78% | Best Test: 80.52%
+Epoch [150/250] | Loss: 0.7645 | Val: 83.28% | Test: 82.91% | Best Test: 82.87%
+Epoch [200/250] | Loss: 0.6791 | Val: 83.92% | Test: 83.90% | Best Test: 83.81%
+Epoch [250/250] | Loss: 0.6391 | Val: 84.43% | Test: 84.24% | Best Test: 84.58%
+wikics 8 rec_balanced_mse 0.8406663537025452
+Epoch [50/250] | Loss: 1.0084 | Val: 74.28% | Test: 74.11% | Best Test: 73.73%
+Epoch [100/250] | Loss: 0.6718 | Val: 83.65% | Test: 82.87% | Best Test: 83.04%
+Epoch [150/250] | Loss: 0.5671 | Val: 84.83% | Test: 84.19% | Best Test: 84.28%
+Epoch [200/250] | Loss: 0.4779 | Val: 85.60% | Test: 85.13% | Best Test: 85.13%
+Epoch [250/250] | Loss: 0.4378 | Val: 85.63% | Test: 85.43% | Best Test: 85.69%
+wikics 8 ncif_balanced_mse 0.8547629117965698
+Epoch [50/250] | Loss: 1.3094 | Val: 68.96% | Test: 70.95% | Best Test: 70.23%
+Epoch [100/250] | Loss: 0.8711 | Val: 79.27% | Test: 80.01% | Best Test: 80.01%
+Epoch [150/250] | Loss: 0.7365 | Val: 82.91% | Test: 83.08% | Best Test: 83.04%
+Epoch [200/250] | Loss: 0.6583 | Val: 83.31% | Test: 84.02% | Best Test: 84.24%
+Epoch [250/250] | Loss: 0.5971 | Val: 83.92% | Test: 84.62% | Best Test: 84.84%
+wikics 9 rec_balanced_mse 0.8449380397796631
+Epoch [50/250] | Loss: 1.0277 | Val: 72.97% | Test: 74.75% | Best Test: 74.20%
+Epoch [100/250] | Loss: 0.6623 | Val: 81.73% | Test: 83.21% | Best Test: 83.04%
+Epoch [150/250] | Loss: 0.5540 | Val: 83.57% | Test: 84.84% | Best Test: 84.92%
+Epoch [200/250] | Loss: 0.4923 | Val: 83.97% | Test: 84.79% | Best Test: 85.09%
+Epoch [250/250] | Loss: 0.4318 | Val: 84.46% | Test: 85.13% | Best Test: 85.65%
+wikics 9 ncif_balanced_mse 0.8500640392303467

@@ -1,0 +1,52 @@
+{
+  "records": [
+    {
+      "best_epoch": 32,
+      "best_val_accuracy": 0.4009045958518982,
+      "epochs": 132,
+      "training_seconds": 18.198457899999998,
+      "best_test_accuracy": 0.4111842215061188,
+      "best_test_epoch": 33,
+      "semantic_weight": 0.1,
+      "context_weight": 0.2,
+      "context_folds": 5,
+      "semantic_residual_ratio_hop_1": 0.30745255947113037,
+      "test_accuracy": 0.4085526466369629,
+      "dataset": "actor",
+      "split": 0,
+      "seed": 42,
+      "variant": "semantic_context",
+      "semantic_gradient_mode": "joint",
+      "hops": 1,
+      "layers": 1,
+      "split_hash": "81701da1656303b0a3ce80eceb092eae57ca49bfd1514592459b8742e0fa327b",
+      "parameters": 1751470,
+      "args": "Namespace(datasets=['actor'], device='cuda:0', max_epochs=2000, semantic_weight=0.1, semantic_gradient_mode='joint', gradient_diagnostics=True, context_weight=0.2, context_folds=5, hops=None, layers=None, output=WindowsPath('exp_results/semantic_gradient_cross_dataset/actor/joint/output.json'), variant='semantic_context')",
+      "config": "ModelConfig(hidden_channels=512, learning_rate=0.001, spectral_learning_rate=0.0005, gate_lr_multiplier=0.25, weight_decay=0.0, hops=1, layers=1, patience=100, normalization='layer', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.0, hidden_dropout=0.8, classifier_dropout=0.9, fusion='projected', row_normalize_features=False)"
+    },
+    {
+      "best_epoch": 22,
+      "best_val_accuracy": 0.37952303886413574,
+      "epochs": 122,
+      "training_seconds": 16.0635819,
+      "best_test_accuracy": 0.40921053290367126,
+      "best_test_epoch": 32,
+      "semantic_weight": 0.1,
+      "context_weight": 0.2,
+      "context_folds": 5,
+      "semantic_residual_ratio_hop_1": 0.3076930642127991,
+      "test_accuracy": 0.38750001788139343,
+      "dataset": "actor",
+      "split": 1,
+      "seed": 43,
+      "variant": "semantic_context",
+      "semantic_gradient_mode": "joint",
+      "hops": 1,
+      "layers": 1,
+      "split_hash": "b5f679fd53e82f78c93e053e6bd0905831ca0c2c305855b1c5f72a6a1969d109",
+      "parameters": 1751470,
+      "args": "Namespace(datasets=['actor'], device='cuda:0', max_epochs=2000, semantic_weight=0.1, semantic_gradient_mode='joint', gradient_diagnostics=True, context_weight=0.2, context_folds=5, hops=None, layers=None, output=WindowsPath('exp_results/semantic_gradient_cross_dataset/actor/joint/output.json'), variant='semantic_context')",
+      "config": "ModelConfig(hidden_channels=512, learning_rate=0.001, spectral_learning_rate=0.0005, gate_lr_multiplier=0.25, weight_decay=0.0, hops=1, layers=1, patience=100, normalization='layer', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.0, hidden_dropout=0.8, classifier_dropout=0.9, fusion='projected', row_normalize_features=False)"
+    }
+  ]
+}

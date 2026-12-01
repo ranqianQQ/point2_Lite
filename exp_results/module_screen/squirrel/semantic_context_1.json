@@ -1,0 +1,45 @@
+{
+  "dataset": "squirrel",
+  "split": 1,
+  "seed": 43,
+  "arm": "semantic_context",
+  "split_hash": "cb34098011061298463d18eb7fb278ea77e7112b3582c69345e20768d5ceb476",
+  "config": {
+    "hidden_channels": 64,
+    "learning_rate": 0.005,
+    "spectral_learning_rate": 0.0025,
+    "gate_lr_multiplier": 0.25,
+    "weight_decay": 0.0,
+    "hops": 2,
+    "layers": 1,
+    "patience": 250,
+    "normalization": "none",
+    "activation": "relu",
+    "pre_linear": true,
+    "cache_hops": false,
+    "input_dropout": 0.8,
+    "hidden_dropout": 0.2,
+    "classifier_dropout": 0.8,
+    "fusion": "raw",
+    "row_normalize_features": true
+  },
+  "epochs_limit": 250,
+  "options": {
+    "semantic_weight": 0.1,
+    "context_weight": 0.2
+  },
+  "metrics": {
+    "best_epoch": 44,
+    "best_val_accuracy": 0.40787622332572937,
+    "epochs": 250,
+    "training_seconds": 9.8638464,
+    "best_test_accuracy": 0.44269663095474243,
+    "best_test_epoch": 39,
+    "semantic_weight": 0.1,
+    "context_weight": 0.2,
+    "context_folds": 5,
+    "semantic_residual_ratio_hop_1": 0.23226048052310944,
+    "semantic_residual_ratio_hop_2": 0.4026043713092804,
+    "test_accuracy": 0.4089887738227844
+  }
+}

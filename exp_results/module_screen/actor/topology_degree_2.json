@@ -1,0 +1,43 @@
+{
+  "dataset": "actor",
+  "split": 2,
+  "seed": 44,
+  "arm": "topology_degree",
+  "split_hash": "20a17014fe71268c1c4c184711d50b2ef0c63214108581482937e5209b36788c",
+  "config": {
+    "hidden_channels": 64,
+    "learning_rate": 0.001,
+    "spectral_learning_rate": 0.0005,
+    "gate_lr_multiplier": 0.25,
+    "weight_decay": 0.0,
+    "hops": 2,
+    "layers": 1,
+    "patience": 250,
+    "normalization": "layer",
+    "activation": "relu",
+    "pre_linear": true,
+    "cache_hops": false,
+    "input_dropout": 0.0,
+    "hidden_dropout": 0.8,
+    "classifier_dropout": 0.9,
+    "fusion": "projected",
+    "row_normalize_features": false
+  },
+  "epochs_limit": 250,
+  "options": {},
+  "metrics": {
+    "best_epoch": 157,
+    "best_val_accuracy": 0.36883223056793213,
+    "epochs": 250,
+    "training_seconds": 23.382980799999984,
+    "best_test_accuracy": 0.38750001788139343,
+    "best_test_epoch": 109,
+    "test_accuracy": 0.3618421256542206,
+    "topology_layers": 1,
+    "topology_channels": 32,
+    "topology_weight": 0.1,
+    "topology_samples_per_stratum": 8192,
+    "topology_balanced_mse": true,
+    "topology_positional_rank": 0
+  }
+}

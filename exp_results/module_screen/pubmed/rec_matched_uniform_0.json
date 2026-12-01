@@ -1,0 +1,44 @@
+{
+  "dataset": "pubmed",
+  "split": 0,
+  "seed": 42,
+  "arm": "rec_matched_uniform",
+  "split_hash": "7f301e6965da517fd8ddb43e0325b6da49b306b2d29ddc2385c72b1d7e442b9c",
+  "config": {
+    "hidden_channels": 64,
+    "learning_rate": 0.01,
+    "spectral_learning_rate": 0.01,
+    "gate_lr_multiplier": 1.0,
+    "weight_decay": 0.0005,
+    "hops": 2,
+    "layers": 1,
+    "patience": 250,
+    "normalization": "none",
+    "activation": "relu",
+    "pre_linear": true,
+    "cache_hops": false,
+    "input_dropout": 0.2,
+    "hidden_dropout": 0.5,
+    "classifier_dropout": 0.6,
+    "fusion": "projected",
+    "row_normalize_features": false
+  },
+  "epochs_limit": 250,
+  "options": {
+    "rec_weight": 0.1,
+    "rec_sampling": "matched_uniform"
+  },
+  "metrics": {
+    "best_epoch": 125,
+    "best_val_accuracy": 0.9029957056045532,
+    "epochs": 250,
+    "training_seconds": 22.582947200000035,
+    "best_test_accuracy": 0.8957910537719727,
+    "best_test_epoch": 186,
+    "test_accuracy": 0.8909736275672913,
+    "positive_edges": 44318,
+    "original_positive_edges": 44324,
+    "positive_coverage": 0.9998646331558524,
+    "swapped_anchors": 718
+  }
+}

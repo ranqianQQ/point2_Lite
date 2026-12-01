@@ -1,0 +1,43 @@
+{
+  "dataset": "chameleon",
+  "split": 1,
+  "seed": 43,
+  "arm": "topology_degree",
+  "split_hash": "e8762300db914070abd1cb9b3596ed3905c1ca880b1558296e5dc5313a7e273f",
+  "config": {
+    "hidden_channels": 64,
+    "learning_rate": 0.001,
+    "spectral_learning_rate": 0.0005,
+    "gate_lr_multiplier": 0.25,
+    "weight_decay": 0.0001,
+    "hops": 2,
+    "layers": 1,
+    "patience": 250,
+    "normalization": "none",
+    "activation": "none",
+    "pre_linear": true,
+    "cache_hops": false,
+    "input_dropout": 0.8,
+    "hidden_dropout": 0.3,
+    "classifier_dropout": 0.3,
+    "fusion": "projected",
+    "row_normalize_features": false
+  },
+  "epochs_limit": 250,
+  "options": {},
+  "metrics": {
+    "best_epoch": 145,
+    "best_val_accuracy": 0.4526315927505493,
+    "epochs": 250,
+    "training_seconds": 9.845009899999994,
+    "best_test_accuracy": 0.49438202381134033,
+    "best_test_epoch": 177,
+    "test_accuracy": 0.47752809524536133,
+    "topology_layers": 1,
+    "topology_channels": 32,
+    "topology_weight": 0.1,
+    "topology_samples_per_stratum": 8192,
+    "topology_balanced_mse": true,
+    "topology_positional_rank": 0
+  }
+}

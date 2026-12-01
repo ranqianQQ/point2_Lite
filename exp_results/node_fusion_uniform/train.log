@@ -1,0 +1,182 @@
+Microsoft Visual C++ Redistributable is not installed, this may lead to the DLL load failure.
+                 It can be downloaded at https://aka.ms/vs/16/release/vc_redist.x64.exe
+Epoch [50/250] | Loss: 0.9077 | Val: 40.70% | Test: 49.44% | Best Test: 51.12%
+Epoch [100/250] | Loss: 0.6111 | Val: 36.49% | Test: 47.75% | Best Test: 51.12%
+Epoch [150/250] | Loss: 0.4287 | Val: 37.54% | Test: 44.94% | Best Test: 51.12%
+Epoch [200/250] | Loss: 0.4523 | Val: 37.54% | Test: 49.44% | Best Test: 51.12%
+Epoch [250/250] | Loss: 0.3238 | Val: 37.89% | Test: 50.56% | Best Test: 51.12%
+chameleon 0 projected_sum {'backbone': 48.31}
+Epoch [50/250] | Loss: 0.8628 | Val: 45.96% | Test: 48.31% | Best Test: 49.44%
+Epoch [100/250] | Loss: 0.5758 | Val: 43.86% | Test: 48.88% | Best Test: 50.00%
+Epoch [150/250] | Loss: 0.4831 | Val: 41.05% | Test: 49.44% | Best Test: 51.69%
+Epoch [200/250] | Loss: 0.3571 | Val: 43.86% | Test: 48.31% | Best Test: 51.69%
+Epoch [250/250] | Loss: 0.4504 | Val: 42.11% | Test: 46.63% | Best Test: 51.69%
+chameleon 1 projected_sum {'backbone': 48.88}
+Epoch [50/250] | Loss: 0.8751 | Val: 46.32% | Test: 43.26% | Best Test: 43.26%
+Epoch [100/250] | Loss: 0.6116 | Val: 44.56% | Test: 44.94% | Best Test: 46.63%
+Epoch [150/250] | Loss: 0.4942 | Val: 44.21% | Test: 44.94% | Best Test: 47.19%
+Epoch [200/250] | Loss: 0.3903 | Val: 43.51% | Test: 45.51% | Best Test: 47.19%
+Epoch [250/250] | Loss: 0.3551 | Val: 41.75% | Test: 41.57% | Best Test: 47.19%
+chameleon 2 projected_sum {'backbone': 42.7}
+Epoch [50/250] | Loss: 0.8844 | Val: 42.46% | Test: 43.26% | Best Test: 43.82%
+Epoch [100/250] | Loss: 0.5497 | Val: 42.11% | Test: 43.26% | Best Test: 44.38%
+Epoch [150/250] | Loss: 0.4447 | Val: 41.75% | Test: 41.57% | Best Test: 44.38%
+Epoch [200/250] | Loss: 0.3794 | Val: 44.21% | Test: 41.57% | Best Test: 44.94%
+Epoch [250/250] | Loss: 0.3652 | Val: 43.51% | Test: 43.26% | Best Test: 44.94%
+chameleon 3 projected_sum {'backbone': 42.13}
+Epoch [50/250] | Loss: 0.9447 | Val: 45.26% | Test: 47.19% | Best Test: 46.63%
+Epoch [100/250] | Loss: 0.5361 | Val: 42.81% | Test: 45.51% | Best Test: 47.75%
+Epoch [150/250] | Loss: 0.4855 | Val: 41.05% | Test: 43.26% | Best Test: 47.75%
+Epoch [200/250] | Loss: 0.3666 | Val: 43.16% | Test: 46.63% | Best Test: 48.88%
+Epoch [250/250] | Loss: 0.3449 | Val: 43.51% | Test: 46.07% | Best Test: 48.88%
+chameleon 4 projected_sum {'backbone': 46.63}
+Epoch [50/250] | Loss: 1.2286 | Val: 42.48% | Test: 46.29% | Best Test: 46.52%
+Epoch [100/250] | Loss: 1.0866 | Val: 43.32% | Test: 42.70% | Best Test: 48.09%
+Epoch [150/250] | Loss: 0.9932 | Val: 40.37% | Test: 39.33% | Best Test: 48.09%
+Epoch [200/250] | Loss: 0.9359 | Val: 39.24% | Test: 38.20% | Best Test: 48.09%
+Epoch [250/250] | Loss: 0.8623 | Val: 39.80% | Test: 37.30% | Best Test: 48.09%
+squirrel 0 projected_sum {'backbone': 45.39}
+Epoch [50/250] | Loss: 1.2268 | Val: 44.02% | Test: 41.35% | Best Test: 45.62%
+Epoch [100/250] | Loss: 1.0483 | Val: 36.71% | Test: 41.57% | Best Test: 45.62%
+Epoch [150/250] | Loss: 1.0022 | Val: 35.44% | Test: 39.55% | Best Test: 45.62%
+Epoch [200/250] | Loss: 0.9905 | Val: 37.27% | Test: 38.65% | Best Test: 45.62%
+Epoch [250/250] | Loss: 0.8591 | Val: 36.01% | Test: 38.88% | Best Test: 45.62%
+squirrel 1 projected_sum {'backbone': 45.17}
+Epoch [50/250] | Loss: 1.2183 | Val: 44.87% | Test: 44.04% | Best Test: 45.39%
+Epoch [100/250] | Loss: 1.1277 | Val: 43.18% | Test: 45.39% | Best Test: 46.29%
+Epoch [150/250] | Loss: 1.0505 | Val: 40.23% | Test: 42.25% | Best Test: 46.29%
+Epoch [200/250] | Loss: 1.0237 | Val: 38.82% | Test: 41.57% | Best Test: 46.29%
+Epoch [250/250] | Loss: 0.9547 | Val: 39.24% | Test: 44.72% | Best Test: 46.29%
+squirrel 2 projected_sum {'backbone': 45.39}
+Epoch [50/250] | Loss: 1.2078 | Val: 42.48% | Test: 45.84% | Best Test: 46.29%
+Epoch [100/250] | Loss: 1.0618 | Val: 40.08% | Test: 41.80% | Best Test: 47.19%
+Epoch [150/250] | Loss: 1.0103 | Val: 41.63% | Test: 43.60% | Best Test: 47.19%
+Epoch [200/250] | Loss: 0.9664 | Val: 39.66% | Test: 42.02% | Best Test: 47.19%
+Epoch [250/250] | Loss: 0.8962 | Val: 39.80% | Test: 43.15% | Best Test: 47.19%
+squirrel 3 projected_sum {'backbone': 46.74}
+Epoch [50/250] | Loss: 1.2003 | Val: 43.88% | Test: 40.22% | Best Test: 41.12%
+Epoch [100/250] | Loss: 1.0399 | Val: 44.16% | Test: 37.53% | Best Test: 42.70%
+Epoch [150/250] | Loss: 0.9767 | Val: 39.38% | Test: 37.30% | Best Test: 42.70%
+Epoch [200/250] | Loss: 0.8993 | Val: 39.52% | Test: 38.43% | Best Test: 42.70%
+Epoch [250/250] | Loss: 0.8484 | Val: 40.51% | Test: 34.61% | Best Test: 42.70%
+squirrel 4 projected_sum {'backbone': 41.57}
+Epoch [50/250] | Loss: 1.5932 | Val: 26.19% | Test: 26.58% | Best Test: 29.34%
+Epoch [100/250] | Loss: 1.4853 | Val: 35.86% | Test: 37.11% | Best Test: 37.04%
+Epoch [150/250] | Loss: 1.3663 | Val: 36.84% | Test: 36.97% | Best Test: 38.95%
+Epoch [200/250] | Loss: 1.2883 | Val: 37.54% | Test: 37.24% | Best Test: 38.95%
+Epoch [250/250] | Loss: 1.2477 | Val: 37.29% | Test: 37.30% | Best Test: 38.95%
+actor 0 projected_sum {'backbone': 37.3}
+Epoch [50/250] | Loss: 1.5888 | Val: 26.23% | Test: 26.38% | Best Test: 28.03%
+Epoch [100/250] | Loss: 1.4919 | Val: 31.50% | Test: 32.43% | Best Test: 32.50%
+Epoch [150/250] | Loss: 1.3687 | Val: 33.59% | Test: 37.37% | Best Test: 37.50%
+Epoch [200/250] | Loss: 1.3000 | Val: 33.92% | Test: 36.12% | Best Test: 37.50%
+Epoch [250/250] | Loss: 1.2445 | Val: 33.76% | Test: 36.64% | Best Test: 37.50%
+actor 1 projected_sum {'backbone': 36.78}
+Epoch [50/250] | Loss: 1.5834 | Val: 26.27% | Test: 25.33% | Best Test: 25.59%
+Epoch [100/250] | Loss: 1.5103 | Val: 32.40% | Test: 33.55% | Best Test: 33.16%
+Epoch [150/250] | Loss: 1.3894 | Val: 36.39% | Test: 35.46% | Best Test: 35.59%
+Epoch [200/250] | Loss: 1.3024 | Val: 35.28% | Test: 35.20% | Best Test: 35.86%
+Epoch [250/250] | Loss: 1.2370 | Val: 34.83% | Test: 35.00% | Best Test: 35.86%
+actor 2 projected_sum {'backbone': 34.61}
+Epoch [50/250] | Loss: 1.5804 | Val: 26.07% | Test: 25.99% | Best Test: 25.99%
+Epoch [100/250] | Loss: 1.5186 | Val: 32.48% | Test: 31.51% | Best Test: 31.45%
+Epoch [150/250] | Loss: 1.3833 | Val: 35.28% | Test: 34.67% | Best Test: 35.66%
+Epoch [200/250] | Loss: 1.2844 | Val: 34.79% | Test: 35.13% | Best Test: 35.66%
+Epoch [250/250] | Loss: 1.2253 | Val: 35.90% | Test: 35.46% | Best Test: 35.72%
+actor 3 projected_sum {'backbone': 35.07}
+Epoch [50/250] | Loss: 1.5896 | Val: 25.90% | Test: 27.17% | Best Test: 28.95%
+Epoch [100/250] | Loss: 1.5417 | Val: 27.71% | Test: 29.28% | Best Test: 28.95%
+Epoch [150/250] | Loss: 1.4351 | Val: 36.06% | Test: 35.39% | Best Test: 35.53%
+Epoch [200/250] | Loss: 1.3387 | Val: 34.83% | Test: 35.13% | Best Test: 35.92%
+Epoch [250/250] | Loss: 1.2716 | Val: 35.12% | Test: 35.46% | Best Test: 36.32%
+actor 4 projected_sum {'backbone': 35.72}
+Epoch [50/250] | Loss: 0.3146 | Val: 87.91% | Test: 87.45% | Best Test: 88.08%
+Epoch [100/250] | Loss: 0.2493 | Val: 90.35% | Test: 89.25% | Best Test: 89.40%
+Epoch [150/250] | Loss: 0.2287 | Val: 89.97% | Test: 88.64% | Best Test: 89.83%
+Epoch [200/250] | Loss: 0.2082 | Val: 90.24% | Test: 89.53% | Best Test: 89.83%
+Epoch [250/250] | Loss: 0.1997 | Val: 90.17% | Test: 89.25% | Best Test: 89.83%
+pubmed 0 projected_sum {'backbone': 89.55}
+Epoch [50/250] | Loss: 0.3122 | Val: 88.30% | Test: 88.62% | Best Test: 89.22%
+Epoch [100/250] | Loss: 0.2622 | Val: 89.74% | Test: 90.14% | Best Test: 90.34%
+Epoch [150/250] | Loss: 0.2357 | Val: 89.89% | Test: 89.88% | Best Test: 90.72%
+Epoch [200/250] | Loss: 0.2176 | Val: 90.00% | Test: 90.19% | Best Test: 90.92%
+Epoch [250/250] | Loss: 0.2073 | Val: 90.27% | Test: 90.19% | Best Test: 90.97%
+pubmed 1 projected_sum {'backbone': 90.97}
+Epoch [50/250] | Loss: 0.3132 | Val: 88.97% | Test: 89.58% | Best Test: 89.81%
+Epoch [100/250] | Loss: 0.2686 | Val: 90.00% | Test: 90.11% | Best Test: 90.77%
+Epoch [150/250] | Loss: 0.2367 | Val: 89.81% | Test: 90.37% | Best Test: 90.77%
+Epoch [200/250] | Loss: 0.2530 | Val: 89.71% | Test: 90.06% | Best Test: 90.77%
+Epoch [250/250] | Loss: 0.1940 | Val: 90.33% | Test: 90.44% | Best Test: 90.77%
+pubmed 2 projected_sum {'backbone': 90.24}
+Epoch [50/250] | Loss: 0.3104 | Val: 89.38% | Test: 89.07% | Best Test: 89.12%
+Epoch [100/250] | Loss: 0.2820 | Val: 89.86% | Test: 89.45% | Best Test: 90.19%
+Epoch [150/250] | Loss: 0.2245 | Val: 89.98% | Test: 90.06% | Best Test: 90.26%
+Epoch [200/250] | Loss: 0.2085 | Val: 89.65% | Test: 90.11% | Best Test: 90.54%
+Epoch [250/250] | Loss: 0.1873 | Val: 90.33% | Test: 90.69% | Best Test: 90.82%
+pubmed 3 projected_sum {'backbone': 89.66}
+Epoch [50/250] | Loss: 0.3173 | Val: 89.51% | Test: 90.11% | Best Test: 90.09%
+Epoch [100/250] | Loss: 0.2982 | Val: 89.68% | Test: 90.31% | Best Test: 91.08%
+Epoch [150/250] | Loss: 0.2466 | Val: 90.74% | Test: 90.85% | Best Test: 91.15%
+Epoch [200/250] | Loss: 0.2294 | Val: 90.38% | Test: 90.82% | Best Test: 91.18%
+Epoch [250/250] | Loss: 0.2149 | Val: 90.52% | Test: 91.05% | Best Test: 91.18%
+pubmed 4 projected_sum {'backbone': 91.1}
+Epoch [50/250] | Loss: 1.4228 | Val: 36.84% | Test: 35.86% | Best Test: 35.86%
+Epoch [100/250] | Loss: 1.3826 | Val: 37.25% | Test: 37.44% | Best Test: 36.95%
+Epoch [150/250] | Loss: 1.3307 | Val: 41.41% | Test: 40.95% | Best Test: 40.85%
+Epoch [200/250] | Loss: 1.2986 | Val: 42.43% | Test: 41.99% | Best Test: 42.44%
+Epoch [250/250] | Loss: 1.2625 | Val: 43.32% | Test: 43.34% | Best Test: 43.62%
+amazon-ratings 0 projected_sum {'backbone': 42.46}
+Epoch [50/250] | Loss: 1.4233 | Val: 36.37% | Test: 35.76% | Best Test: 35.76%
+Epoch [100/250] | Loss: 1.3774 | Val: 37.58% | Test: 36.91% | Best Test: 38.03%
+Epoch [150/250] | Loss: 1.3262 | Val: 42.12% | Test: 41.23% | Best Test: 41.48%
+Epoch [200/250] | Loss: 1.2969 | Val: 43.40% | Test: 43.23% | Best Test: 43.17%
+Epoch [250/250] | Loss: 1.2704 | Val: 43.55% | Test: 44.03% | Best Test: 43.99%
+amazon-ratings 1 projected_sum {'backbone': 43.54}
+Epoch [50/250] | Loss: 1.4335 | Val: 36.28% | Test: 37.52% | Best Test: 37.54%
+Epoch [100/250] | Loss: 1.4176 | Val: 36.28% | Test: 37.52% | Best Test: 37.54%
+Epoch [150/250] | Loss: 1.3662 | Val: 39.28% | Test: 41.13% | Best Test: 40.03%
+Epoch [200/250] | Loss: 1.3212 | Val: 42.52% | Test: 43.74% | Best Test: 44.01%
+Epoch [250/250] | Loss: 1.2722 | Val: 44.19% | Test: 44.36% | Best Test: 45.07%
+amazon-ratings 2 projected_sum {'backbone': 44.83}
+Epoch [50/250] | Loss: 1.4283 | Val: 36.89% | Test: 36.95% | Best Test: 36.95%
+Epoch [100/250] | Loss: 1.3929 | Val: 36.89% | Test: 36.95% | Best Test: 36.95%
+Epoch [150/250] | Loss: 1.3482 | Val: 39.98% | Test: 40.17% | Best Test: 40.52%
+Epoch [200/250] | Loss: 1.3052 | Val: 42.10% | Test: 42.54% | Best Test: 42.80%
+Epoch [250/250] | Loss: 1.2712 | Val: 43.18% | Test: 43.93% | Best Test: 44.25%
+amazon-ratings 3 projected_sum {'backbone': 44.13}
+Epoch [50/250] | Loss: 1.4312 | Val: 36.94% | Test: 36.50% | Best Test: 36.50%
+Epoch [100/250] | Loss: 1.4024 | Val: 36.90% | Test: 36.48% | Best Test: 36.50%
+Epoch [150/250] | Loss: 1.3459 | Val: 41.75% | Test: 40.17% | Best Test: 40.17%
+Epoch [200/250] | Loss: 1.3113 | Val: 42.31% | Test: 41.52% | Best Test: 42.01%
+Epoch [250/250] | Loss: 1.2902 | Val: 43.77% | Test: 42.70% | Best Test: 42.80%
+amazon-ratings 4 projected_sum {'backbone': 42.46}
+Epoch [50/250] | Loss: 1.2361 | Val: 69.39% | Test: 68.43% | Best Test: 68.13%
+Epoch [100/250] | Loss: 0.8156 | Val: 81.57% | Test: 80.78% | Best Test: 80.99%
+Epoch [150/250] | Loss: 0.6416 | Val: 83.97% | Test: 82.53% | Best Test: 82.40%
+Epoch [200/250] | Loss: 0.5624 | Val: 85.04% | Test: 83.38% | Best Test: 83.51%
+Epoch [250/250] | Loss: 0.5369 | Val: 85.31% | Test: 84.02% | Best Test: 84.15%
+wikics 0 projected_sum {'backbone': 83.68}
+Epoch [50/250] | Loss: 1.1024 | Val: 71.90% | Test: 72.49% | Best Test: 72.49%
+Epoch [100/250] | Loss: 0.7323 | Val: 82.64% | Test: 82.91% | Best Test: 82.83%
+Epoch [150/250] | Loss: 0.6162 | Val: 83.76% | Test: 83.64% | Best Test: 84.19%
+Epoch [200/250] | Loss: 0.5549 | Val: 84.64% | Test: 84.41% | Best Test: 84.96%
+Epoch [250/250] | Loss: 0.5159 | Val: 84.99% | Test: 84.92% | Best Test: 85.48%
+wikics 1 projected_sum {'backbone': 85.01}
+Epoch [50/250] | Loss: 1.1257 | Val: 74.07% | Test: 73.90% | Best Test: 73.00%
+Epoch [100/250] | Loss: 0.7383 | Val: 82.29% | Test: 82.32% | Best Test: 82.19%
+Epoch [150/250] | Loss: 0.6128 | Val: 83.31% | Test: 84.11% | Best Test: 84.28%
+Epoch [200/250] | Loss: 0.5625 | Val: 83.84% | Test: 84.66% | Best Test: 84.84%
+Epoch [250/250] | Loss: 0.5107 | Val: 84.19% | Test: 85.22% | Best Test: 85.43%
+wikics 2 projected_sum {'backbone': 85.09}
+Epoch [50/250] | Loss: 1.1212 | Val: 73.50% | Test: 73.73% | Best Test: 73.99%
+Epoch [100/250] | Loss: 0.7245 | Val: 82.53% | Test: 81.93% | Best Test: 81.93%
+Epoch [150/250] | Loss: 0.6053 | Val: 83.71% | Test: 83.51% | Best Test: 83.51%
+Epoch [200/250] | Loss: 0.5398 | Val: 84.40% | Test: 83.51% | Best Test: 83.81%
+Epoch [250/250] | Loss: 0.5032 | Val: 84.62% | Test: 84.07% | Best Test: 84.15%
+wikics 3 projected_sum {'backbone': 84.11}
+Epoch [50/250] | Loss: 1.1410 | Val: 72.84% | Test: 72.87% | Best Test: 72.58%
+Epoch [100/250] | Loss: 0.7486 | Val: 82.43% | Test: 81.46% | Best Test: 81.46%
+Epoch [150/250] | Loss: 0.6168 | Val: 84.43% | Test: 82.66% | Best Test: 82.91%
+Epoch [200/250] | Loss: 0.5458 | Val: 85.15% | Test: 83.68% | Best Test: 83.90%
+Epoch [250/250] | Loss: 0.4990 | Val: 85.87% | Test: 84.28% | Best Test: 84.24%
+wikics 4 projected_sum {'backbone': 84.11}

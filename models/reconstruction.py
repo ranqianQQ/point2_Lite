@@ -5,6 +5,7 @@ from __future__ import annotations
 import numpy as np
 import torch
 from torch import nn
+from torch.nn import functional as F
 
 from .model import GraphFusionModel
 
@@ -115,3 +116,48 @@ class UndirectedEdgeReconstruction:
             self.bce(positive, torch.ones_like(positive))
             + self.bce(negative, torch.zeros_like(negative))
         )
+
+
+class AdjacencyMSE:
+    """Estimate full binary adjacency MSE by sampling each stratum."""
+
+    def __init__(self, edge_index: torch.Tensor, node_count: int, seed: int) -> None:
+        self.node_count = node_count
+        self.edges = torch.unique(edge_index[0] * node_count + edge_index[1])
+        self.nonedge_count = node_count**2 - self.edges.numel()
+        self.edge_fraction = self.edges.numel() / node_count**2
+        self.generator = torch.Generator(device=edge_index.device).manual_seed(seed)
+        # These offsets let searchsorted map a nonedge rank to a flat pair ID.
+        self.edge_offsets = self.edges - torch.arange(
+            self.edges.numel(), device=edge_index.device
+        )
+
+    def __call__(
+        self, topology: torch.Tensor, samples: int, *, balanced: bool = False
+    ) -> torch.Tensor:
+        edge_weight = self.edge_fraction
+        if balanced and self.edges.numel() and self.nonedge_count:
+            edge_weight = .5
+        loss = topology.new_zeros(())
+        if self.edges.numel():
+            ranks = self._sample(self.edges.numel(), samples)
+            predictions = self._decode(topology, self.edges[ranks])
+            loss = edge_weight * F.mse_loss(predictions, torch.ones_like(predictions))
+        if self.nonedge_count:
+            ranks = self._sample(self.nonedge_count, samples)
+            pairs = ranks + torch.searchsorted(self.edge_offsets, ranks, right=True)
+            predictions = self._decode(topology, pairs)
+            loss = loss + (1 - edge_weight) * predictions.square().mean()
+        return loss
+
+    def _sample(self, count: int, samples: int) -> torch.Tensor:
+        if count <= samples:
+            return torch.arange(count, device=self.edges.device)
+        return torch.randint(
+            count, (samples,), device=self.edges.device, generator=self.generator
+        )
+
+    def _decode(self, topology: torch.Tensor, pairs: torch.Tensor) -> torch.Tensor:
+        source = torch.div(pairs, self.node_count, rounding_mode="floor")
+        target = pairs % self.node_count
+        return (topology[source] * topology[target]).sum(dim=-1).sigmoid()

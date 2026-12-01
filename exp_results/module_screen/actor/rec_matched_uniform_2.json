@@ -1,0 +1,44 @@
+{
+  "dataset": "actor",
+  "split": 2,
+  "seed": 44,
+  "arm": "rec_matched_uniform",
+  "split_hash": "20a17014fe71268c1c4c184711d50b2ef0c63214108581482937e5209b36788c",
+  "config": {
+    "hidden_channels": 64,
+    "learning_rate": 0.001,
+    "spectral_learning_rate": 0.0005,
+    "gate_lr_multiplier": 0.25,
+    "weight_decay": 0.0,
+    "hops": 2,
+    "layers": 1,
+    "patience": 250,
+    "normalization": "layer",
+    "activation": "relu",
+    "pre_linear": true,
+    "cache_hops": false,
+    "input_dropout": 0.0,
+    "hidden_dropout": 0.8,
+    "classifier_dropout": 0.9,
+    "fusion": "projected",
+    "row_normalize_features": false
+  },
+  "epochs_limit": 250,
+  "options": {
+    "rec_weight": 0.1,
+    "rec_sampling": "matched_uniform"
+  },
+  "metrics": {
+    "best_epoch": 126,
+    "best_val_accuracy": 0.3684210479259491,
+    "epochs": 250,
+    "training_seconds": 16.539497799999936,
+    "best_test_accuracy": 0.3881579041481018,
+    "best_test_epoch": 112,
+    "test_accuracy": 0.3743421137332916,
+    "positive_edges": 26623,
+    "original_positive_edges": 26659,
+    "positive_coverage": 0.998649611763382,
+    "swapped_anchors": 1477
+  }
+}

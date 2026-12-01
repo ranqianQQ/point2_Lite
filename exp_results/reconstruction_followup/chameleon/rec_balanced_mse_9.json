@@ -1,0 +1,40 @@
+{
+  "dataset": "chameleon",
+  "split": 9,
+  "seed": 51,
+  "arm": "rec_balanced_mse",
+  "split_hash": "03d180d17f82be47cc9c2d1637ede1deda86ea6515d622ffd7dd880ee8f44f65",
+  "config": {
+    "hidden_channels": 64,
+    "learning_rate": 0.001,
+    "spectral_learning_rate": 0.0005,
+    "gate_lr_multiplier": 0.25,
+    "weight_decay": 0.0001,
+    "hops": 2,
+    "layers": 1,
+    "patience": 250,
+    "normalization": "none",
+    "activation": "none",
+    "pre_linear": true,
+    "cache_hops": false,
+    "input_dropout": 0.8,
+    "hidden_dropout": 0.3,
+    "classifier_dropout": 0.3,
+    "fusion": "projected",
+    "row_normalize_features": false
+  },
+  "epochs_limit": 250,
+  "options": {
+    "rec_weight": 0.1,
+    "rec_objective": "balanced_mse"
+  },
+  "metrics": {
+    "best_epoch": 153,
+    "best_val_accuracy": 0.4877192974090576,
+    "epochs": 250,
+    "training_seconds": 6.605182599999999,
+    "best_test_accuracy": 0.4269663095474243,
+    "best_test_epoch": 220,
+    "test_accuracy": 0.3764044940471649
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "dataset": "wikics",
+  "split": 2,
+  "seed": 44,
+  "arm": "semantic_context_rec",
+  "split_hash": "24358208acbae424abd66d174170bdd0d27964fcde4303ec1f7d484099c2a799",
+  "config": {
+    "hidden_channels": 64,
+    "learning_rate": 0.001,
+    "spectral_learning_rate": 0.001,
+    "gate_lr_multiplier": 1.0,
+    "weight_decay": 5e-05,
+    "hops": 2,
+    "layers": 1,
+    "patience": 250,
+    "normalization": "layer",
+    "activation": "relu",
+    "pre_linear": true,
+    "cache_hops": false,
+    "input_dropout": 0.2,
+    "hidden_dropout": 0.5,
+    "classifier_dropout": 0.6,
+    "fusion": "projected",
+    "row_normalize_features": false
+  },
+  "epochs_limit": 250,
+  "options": {
+    "semantic_weight": 0.1,
+    "context_weight": 0.2,
+    "rec_weight": 0.1,
+    "rec_objective": "balanced_mse"
+  },
+  "metrics": {
+    "best_epoch": 246,
+    "best_val_accuracy": 0.8333333730697632,
+    "epochs": 250,
+    "training_seconds": 25.35820960000001,
+    "best_test_accuracy": 0.8517727255821228,
+    "best_test_epoch": 226,
+    "semantic_weight": 0.1,
+    "context_weight": 0.2,
+    "context_folds": 5,
+    "semantic_residual_ratio_hop_1": 0.13469702005386353,
+    "semantic_residual_ratio_hop_2": 0.13727496564388275,
+    "test_accuracy": 0.8487825393676758
+  }
+}

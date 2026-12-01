@@ -376,4 +376,130 @@ Val-selected Test: 49.16% ± 4.54%
 Best Test: 53.71% ± 3.95%
 n=10
 
------调整语义超参数---改语义损失试试
+-----------------------
+Date: 2026-11-30 20:34:13
+Dataset: chameleon
+Variant: semantic_context
+Gradient Mode: isolated
+Best Val: 51.19% ± 2.97%
+Val-selected Test: 49.72% ± 3.79%
+Best Test: 53.31% ± 4.33%
+n=10
+
+Date: 2026-11-30 20:37:49
+Dataset: chameleon
+Variant: semantic_context
+Gradient Mode: anchored
+Best Val: 51.19% ± 2.64%
+Val-selected Test: 48.76% ± 3.19%
+Best Test: 53.71% ± 4.61%
+n=10
+
+Date: 2026-11-30 20:39:50
+Dataset: chameleon
+Variant: semantic_context
+Gradient Mode: joint
+Best Val: 51.19% ± 3.09%
+Val-selected Test: 49.55% ± 3.10%
+Best Test: 53.93% ± 4.01%
+n=10
+
+Date: 2026-11-30 20:50:07
+Dataset: squirrel
+Variant: plain
+Gradient Mode: isolated
+Best Val: 45.50% ± 1.73%
+Val-selected Test: 44.40% ± 2.38%
+Best Test: 46.88% ± 1.82%
+n=10
+
+Date: 2026-11-30 20:55:05
+Dataset: squirrel
+Variant: semantic_context
+Gradient Mode: isolated
+Best Val: 45.72% ± 1.62%
+Val-selected Test: 44.67% ± 1.51%
+Best Test: 47.03% ± 1.63%
+n=10
+
+Date: 2026-11-30 21:00:05
+Dataset: squirrel
+Variant: semantic_context
+Gradient Mode: anchored
+Best Val: 45.85% ± 1.94%
+Val-selected Test: 44.09% ± 2.27%
+Best Test: 46.99% ± 1.42%
+n=10
+
+Date: 2026-11-30 21:04:13
+Dataset: squirrel
+Variant: semantic_context
+Gradient Mode: joint
+Best Val: 44.53% ± 1.91%
+Val-selected Test: 43.96% ± 2.27%
+Best Test: 45.60% ± 2.36%
+n=10
+
+Date: 2026-11-30 21:07:03
+Dataset: actor
+Variant: plain
+Gradient Mode: isolated
+Best Val: 39.37% ± 1.06%
+Val-selected Test: 38.21% ± 1.37%
+Best Test: 39.44% ± 1.26%
+n=10
+
+Date: 2026-11-30 21:10:14
+Dataset: actor
+Variant: semantic_context
+Gradient Mode: isolated
+Best Val: 39.56% ± 0.97%
+Val-selected Test: 38.15% ± 1.39%
+Best Test: 39.61% ± 1.06%
+n=10
+
+Date: 2026-11-30 21:13:22
+Dataset: actor
+Variant: semantic_context
+Gradient Mode: anchored
+Best Val: 39.36% ± 1.20%
+Val-selected Test: 37.96% ± 0.98%
+Best Test: 39.28% ± 1.14%
+n=10
+
+Date: 2026-11-30 21:18:24
+Dataset: chameleon
+Variant: semantic_context
+Gradient Mode: isolated
+Best Val: 51.12% ± 2.64%
+Val-selected Test: 47.70% ± 3.02%
+Best Test: 53.43% ± 4.29%
+n=10
+
+Date: 2026-11-30 21:26:11
+Dataset: squirrel
+Variant: semantic_context
+Gradient Mode: isolated
+Best Val: 45.40% ± 1.89%
+Val-selected Test: 44.70% ± 2.31%
+Best Test: 46.79% ± 2.10%
+n=10
+
+Date: 2026-11-30 21:29:30
+Dataset: actor
+Variant: semantic_context
+Gradient Mode: isolated
+Best Val: 39.07% ± 1.05%
+Val-selected Test: 37.98% ± 1.72%
+Best Test: 38.99% ± 1.38%
+n=10
+
+Date: 2026-11-30 21:43:11
+Dataset: chameleon
+Variant: semantic_context
+Gradient Mode: joint
+Best Val: 51.19% ± 3.09%
+Val-selected Test: 49.55% ± 3.10%
+Best Test: 53.93% ± 4.01%
+n=10
+

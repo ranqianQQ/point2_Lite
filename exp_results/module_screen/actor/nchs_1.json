@@ -1,0 +1,40 @@
+{
+  "dataset": "actor",
+  "split": 1,
+  "seed": 43,
+  "arm": "nchs",
+  "split_hash": "b5f679fd53e82f78c93e053e6bd0905831ca0c2c305855b1c5f72a6a1969d109",
+  "config": {
+    "hidden_channels": 64,
+    "learning_rate": 0.001,
+    "spectral_learning_rate": 0.0005,
+    "gate_lr_multiplier": 0.25,
+    "weight_decay": 0.0,
+    "hops": 2,
+    "layers": 1,
+    "patience": 250,
+    "normalization": "layer",
+    "activation": "relu",
+    "pre_linear": true,
+    "cache_hops": false,
+    "input_dropout": 0.0,
+    "hidden_dropout": 0.8,
+    "classifier_dropout": 0.9,
+    "fusion": "projected",
+    "row_normalize_features": false
+  },
+  "epochs_limit": 250,
+  "options": {},
+  "metrics": {
+    "best_epoch": 249,
+    "best_val_accuracy": 0.34416118264198303,
+    "epochs": 250,
+    "training_seconds": 16.396583599999985,
+    "best_test_accuracy": 0.37631580233573914,
+    "best_test_epoch": 166,
+    "test_accuracy": 0.3592105507850647,
+    "attention_entropy": 0.03953691944479942,
+    "attention_node_variance": 0.10680882632732391,
+    "mean_abs_scale_minus_one": 0.07875809073448181
+  }
+}

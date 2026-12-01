@@ -1,0 +1,45 @@
+{
+  "dataset": "actor",
+  "split": 0,
+  "seed": 42,
+  "arm": "semantic_context",
+  "split_hash": "81701da1656303b0a3ce80eceb092eae57ca49bfd1514592459b8742e0fa327b",
+  "config": {
+    "hidden_channels": 64,
+    "learning_rate": 0.001,
+    "spectral_learning_rate": 0.0005,
+    "gate_lr_multiplier": 0.25,
+    "weight_decay": 0.0,
+    "hops": 2,
+    "layers": 1,
+    "patience": 250,
+    "normalization": "layer",
+    "activation": "relu",
+    "pre_linear": true,
+    "cache_hops": false,
+    "input_dropout": 0.0,
+    "hidden_dropout": 0.8,
+    "classifier_dropout": 0.9,
+    "fusion": "projected",
+    "row_normalize_features": false
+  },
+  "epochs_limit": 250,
+  "options": {
+    "semantic_weight": 0.1,
+    "context_weight": 0.2
+  },
+  "metrics": {
+    "best_epoch": 130,
+    "best_val_accuracy": 0.3865131735801697,
+    "epochs": 250,
+    "training_seconds": 15.566051399999992,
+    "best_test_accuracy": 0.39342108368873596,
+    "best_test_epoch": 148,
+    "semantic_weight": 0.1,
+    "context_weight": 0.2,
+    "context_folds": 5,
+    "semantic_residual_ratio_hop_1": 0.03832213580608368,
+    "semantic_residual_ratio_hop_2": 0.032311469316482544,
+    "test_accuracy": 0.3842105567455292
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "dataset": "wikics",
+  "split": 1,
+  "seed": 43,
+  "arm": "edge_random",
+  "split_hash": "8c7c7df759a201a6cf609dbb135cf2a85e9a4d2834ba83347bb56c6693d23801",
+  "config": {
+    "hidden_channels": 64,
+    "learning_rate": 0.001,
+    "spectral_learning_rate": 0.001,
+    "gate_lr_multiplier": 1.0,
+    "weight_decay": 5e-05,
+    "hops": 2,
+    "layers": 1,
+    "patience": 250,
+    "normalization": "layer",
+    "activation": "relu",
+    "pre_linear": true,
+    "cache_hops": false,
+    "input_dropout": 0.2,
+    "hidden_dropout": 0.5,
+    "classifier_dropout": 0.6,
+    "fusion": "projected",
+    "row_normalize_features": false
+  },
+  "epochs_limit": 250,
+  "options": {},
+  "metrics": {
+    "best_epoch": 245,
+    "best_val_accuracy": 0.8370726704597473,
+    "epochs": 250,
+    "training_seconds": 39.00530330000015,
+    "best_test_accuracy": 0.8470738530158997,
+    "best_test_epoch": 233,
+    "test_accuracy": 0.8449380397796631
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "dataset": "squirrel",
+  "split": 2,
+  "seed": 44,
+  "arm": "global_hop_scale",
+  "split_hash": "a3c281195365f78f46e000484ff9d0f12191aa48f0a099a9a95a6e24a72fc7eb",
+  "config": {
+    "hidden_channels": 64,
+    "learning_rate": 0.005,
+    "spectral_learning_rate": 0.0025,
+    "gate_lr_multiplier": 0.25,
+    "weight_decay": 0.0,
+    "hops": 2,
+    "layers": 1,
+    "patience": 250,
+    "normalization": "none",
+    "activation": "relu",
+    "pre_linear": true,
+    "cache_hops": false,
+    "input_dropout": 0.8,
+    "hidden_dropout": 0.2,
+    "classifier_dropout": 0.8,
+    "fusion": "raw",
+    "row_normalize_features": true
+  },
+  "epochs_limit": 250,
+  "options": {},
+  "metrics": {
+    "best_epoch": 47,
+    "best_val_accuracy": 0.39099857211112976,
+    "epochs": 250,
+    "training_seconds": 8.140740699999924,
+    "best_test_accuracy": 0.42022472620010376,
+    "best_test_epoch": 93,
+    "test_accuracy": 0.4089887738227844
+  }
+}

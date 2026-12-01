@@ -1,0 +1,65 @@
+{
+  "dataset": "wikics",
+  "split": 9,
+  "seed": 51,
+  "arm": "ncif_followup",
+  "split_hash": "50781e5c06aca593eb873247c653d7a002c809415eeafcf8796503da2486dd70",
+  "config": {
+    "hidden_channels": 64,
+    "learning_rate": 0.001,
+    "spectral_learning_rate": 0.001,
+    "gate_lr_multiplier": 1.0,
+    "weight_decay": 5e-05,
+    "hops": 2,
+    "layers": 1,
+    "patience": 250,
+    "normalization": "layer",
+    "activation": "relu",
+    "pre_linear": true,
+    "cache_hops": false,
+    "input_dropout": 0.2,
+    "hidden_dropout": 0.5,
+    "classifier_dropout": 0.6,
+    "fusion": "projected",
+    "row_normalize_features": false
+  },
+  "epochs_limit": 250,
+  "options": {},
+  "metrics": {
+    "best_epoch": 241,
+    "best_val_accuracy": 0.8464210033416748,
+    "epochs": 250,
+    "training_seconds": 16.09933369999999,
+    "best_test_accuracy": 0.8543357253074646,
+    "best_test_epoch": 247,
+    "test_accuracy": 0.8487825393676758,
+    "refit": {
+      "best_epoch": 2,
+      "best_val_accuracy": 0.8464210033416748,
+      "epochs": 32,
+      "training_seconds": 0.12710500000002867,
+      "strength": 0.10000000894069672,
+      "compatibility_diagnostics": {
+        "mean_confidence": 2.1639556884765625,
+        "mean_degree_weight": 0.5743205547332764,
+        "zero_confidence_nodes": 0.0
+      },
+      "compatibility_row_sum_max_error": 0.0,
+      "test_accuracy": 0.849209725856781
+    },
+    "corrected": {
+      "best_epoch": 14,
+      "best_val_accuracy": 0.8472222685813904,
+      "epochs": 44,
+      "training_seconds": 0.5255243000001428,
+      "strength": 0.08810335397720337,
+      "compatibility_diagnostics": {
+        "mean_confidence": 2.1639556884765625,
+        "mean_degree_weight": 0.5743205547332764,
+        "zero_confidence_nodes": 0.0
+      },
+      "compatibility_row_sum_max_error": 5.960464477539063e-08,
+      "test_accuracy": 0.8517727255821228
+    }
+  }
+}

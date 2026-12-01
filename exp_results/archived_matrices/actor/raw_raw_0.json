@@ -1,0 +1,19 @@
+{
+  "dataset": "actor",
+  "split": 0,
+  "variant": "cls",
+  "seed": 3000,
+  "validation_accuracy": 0.25822368264198303,
+  "test_accuracy": 0.2546052634716034,
+  "best_epoch": 1,
+  "epochs": 36,
+  "train_losses_at_best": {
+    "cls": 1.6136964559555054,
+    "kl": null,
+    "rec": null
+  },
+  "seconds": 12.748670600005426,
+  "arm": "raw_raw",
+  "device": "cpu",
+  "split_hash": "63bde75c2b56d482024ee57cbdd28aa4717d3cf949e6fbd21e407b32b12a799c"
+}

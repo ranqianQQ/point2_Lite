@@ -1,0 +1,19 @@
+{
+  "dataset": "chameleon",
+  "split": 3,
+  "variant": "cls",
+  "seed": 3003,
+  "validation_accuracy": 0.7215363383293152,
+  "test_accuracy": 0.6951754093170166,
+  "best_epoch": 73,
+  "epochs": 108,
+  "train_losses_at_best": {
+    "cls": 0.5184853076934814,
+    "kl": null,
+    "rec": null
+  },
+  "seconds": 24.283593200001633,
+  "arm": "dhgr_raw",
+  "device": "cpu",
+  "split_hash": "26bf1c4a92fd10115a15373323dd324bbb6a7873089386a7911ed18dd0d86451"
+}

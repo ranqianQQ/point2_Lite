@@ -1,0 +1,95 @@
+{
+  "dataset": "actor",
+  "split": 2,
+  "seed": 44,
+  "arm": "corrections",
+  "split_hash": "20a17014fe71268c1c4c184711d50b2ef0c63214108581482937e5209b36788c",
+  "config": {
+    "hidden_channels": 64,
+    "learning_rate": 0.001,
+    "spectral_learning_rate": 0.0005,
+    "gate_lr_multiplier": 0.25,
+    "weight_decay": 0.0,
+    "hops": 2,
+    "layers": 1,
+    "patience": 250,
+    "normalization": "layer",
+    "activation": "relu",
+    "pre_linear": true,
+    "cache_hops": false,
+    "input_dropout": 0.0,
+    "hidden_dropout": 0.8,
+    "classifier_dropout": 0.9,
+    "fusion": "projected",
+    "row_normalize_features": false
+  },
+  "epochs_limit": 250,
+  "options": {},
+  "metrics": {
+    "best_epoch": 132,
+    "best_val_accuracy": 0.3696545958518982,
+    "epochs": 250,
+    "training_seconds": 11.647464900000045,
+    "best_test_accuracy": 0.38223686814308167,
+    "best_test_epoch": 106,
+    "test_accuracy": 0.36447370052337646,
+    "matrix_ablations": {
+      "identity": {
+        "best_epoch": 18,
+        "best_val_accuracy": 0.3462170958518982,
+        "epochs": 48,
+        "training_seconds": 0.8238824999999679,
+        "strength": 0.08416572213172913,
+        "compatibility_diagnostics": {
+          "mean_confidence": 0.8301528692245483,
+          "mean_degree_weight": 0.34406575560569763,
+          "zero_confidence_nodes": 0.0
+        },
+        "compatibility_row_sum_max_error": 0.0,
+        "test_accuracy": 0.34276318550109863
+      },
+      "fixed": {
+        "best_epoch": 1,
+        "best_val_accuracy": 0.3671875,
+        "epochs": 31,
+        "training_seconds": 0.5422938000000386,
+        "strength": 0.10097941756248474,
+        "compatibility_diagnostics": {
+          "mean_confidence": 0.8301528692245483,
+          "mean_degree_weight": 0.34406575560569763,
+          "zero_confidence_nodes": 0.0
+        },
+        "compatibility_row_sum_max_error": 1.1920928955078125e-07,
+        "test_accuracy": 0.36315789818763733
+      },
+      "unseeded": {
+        "best_epoch": 16,
+        "best_val_accuracy": 0.36800986528396606,
+        "epochs": 46,
+        "training_seconds": 0.799878900000067,
+        "strength": 0.11421794444322586,
+        "compatibility_diagnostics": {
+          "mean_confidence": 0.11289188265800476,
+          "mean_degree_weight": 0.34406575560569763,
+          "zero_confidence_nodes": 0.0
+        },
+        "compatibility_row_sum_max_error": 1.1920928955078125e-07,
+        "test_accuracy": 0.3572368621826172
+      },
+      "learned": {
+        "best_epoch": 10,
+        "best_val_accuracy": 0.36883223056793213,
+        "epochs": 40,
+        "training_seconds": 0.7046414000000141,
+        "strength": 0.11028674989938736,
+        "compatibility_diagnostics": {
+          "mean_confidence": 0.8301528692245483,
+          "mean_degree_weight": 0.34406575560569763,
+          "zero_confidence_nodes": 0.0
+        },
+        "compatibility_row_sum_max_error": 5.960464477539063e-08,
+        "test_accuracy": 0.35855263471603394
+      }
+    }
+  }
+}

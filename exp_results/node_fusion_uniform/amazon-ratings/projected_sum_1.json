@@ -1,0 +1,39 @@
+{
+  "dataset": "amazon-ratings",
+  "variant": "projected_sum",
+  "seed": 43,
+  "split": 1,
+  "split_hash": "aba1bfcfa9e38879f6693a0301ffdcf943069678de0373413ab3e3623d33999b",
+  "config": {
+    "hidden_channels": 64,
+    "learning_rate": 0.005,
+    "spectral_learning_rate": 0.005,
+    "gate_lr_multiplier": 4.0,
+    "weight_decay": 1e-05,
+    "hops": 2,
+    "layers": 1,
+    "patience": 250,
+    "normalization": "layer",
+    "activation": "relu",
+    "pre_linear": true,
+    "cache_hops": false,
+    "input_dropout": 0.0,
+    "hidden_dropout": 0.8,
+    "classifier_dropout": 0.8,
+    "fusion": "raw",
+    "row_normalize_features": true
+  },
+  "max_epochs": 250,
+  "parameters": 45582,
+  "results": {
+    "backbone": {
+      "best_epoch": 248,
+      "best_val_accuracy": 0.44200587272644043,
+      "epochs": 250,
+      "training_seconds": 15.220581400000015,
+      "best_test_accuracy": 0.44029393792152405,
+      "best_test_epoch": 250,
+      "test_accuracy": 0.4353950023651123
+    }
+  }
+}
