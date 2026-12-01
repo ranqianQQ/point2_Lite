@@ -1,0 +1,73 @@
+Microsoft Visual C++ Redistributable is not installed, this may lead to the DLL load failure.
+                 It can be downloaded at https://aka.ms/vs/16/release/vc_redist.x64.exe
+Epoch [50/2000] | Loss: 1.0618 | Val: 36.84% | Test: 41.01% | Best Test: 41.01%
+Epoch [100/2000] | Loss: 0.4669 | Val: 38.95% | Test: 43.26% | Best Test: 45.51%
+Epoch [150/2000] | Loss: 0.2534 | Val: 38.25% | Test: 39.89% | Best Test: 45.51%
+Epoch [200/2000] | Loss: 0.1699 | Val: 39.65% | Test: 42.13% | Best Test: 46.63%
+Epoch [250/2000] | Loss: 0.0875 | Val: 38.25% | Test: 41.57% | Best Test: 47.19%
+Epoch [300/2000] | Loss: 0.1755 | Val: 39.30% | Test: 42.70% | Best Test: 47.19%
+chameleon 0 [变体名字：plainNodefuse_channel_TopoFuse] test=0.4045
+Epoch [50/2000] | Loss: 1.0925 | Val: 36.49% | Test: 41.57% | Best Test: 42.70%
+Epoch [100/2000] | Loss: 0.6494 | Val: 37.54% | Test: 39.33% | Best Test: 45.51%
+Epoch [150/2000] | Loss: 0.2941 | Val: 38.60% | Test: 39.33% | Best Test: 46.63%
+Epoch [200/2000] | Loss: 0.2544 | Val: 37.19% | Test: 44.38% | Best Test: 46.63%
+Epoch [250/2000] | Loss: 0.2015 | Val: 38.60% | Test: 40.45% | Best Test: 46.63%
+Epoch [300/2000] | Loss: 0.1128 | Val: 38.60% | Test: 41.57% | Best Test: 46.63%
+chameleon 1 [变体名字：plainNodefuse_channel_TopoFuse] test=0.4213
+Epoch [50/2000] | Loss: 1.0305 | Val: 43.86% | Test: 41.01% | Best Test: 41.01%
+Epoch [100/2000] | Loss: 0.6464 | Val: 39.30% | Test: 42.70% | Best Test: 46.07%
+Epoch [150/2000] | Loss: 0.3337 | Val: 42.81% | Test: 42.13% | Best Test: 46.07%
+Epoch [200/2000] | Loss: 0.2750 | Val: 39.30% | Test: 38.20% | Best Test: 46.07%
+chameleon 2 [变体名字：plainNodefuse_channel_TopoFuse] test=0.4157
+Epoch [50/2000] | Loss: 1.1149 | Val: 41.75% | Test: 37.08% | Best Test: 39.33%
+Epoch [100/2000] | Loss: 0.7348 | Val: 41.75% | Test: 35.96% | Best Test: 43.26%
+Epoch [150/2000] | Loss: 0.3716 | Val: 42.11% | Test: 41.57% | Best Test: 43.26%
+Epoch [200/2000] | Loss: 0.2558 | Val: 47.37% | Test: 40.45% | Best Test: 43.26%
+chameleon 3 [变体名字：plainNodefuse_channel_TopoFuse] test=0.4157
+Epoch [50/2000] | Loss: 0.9860 | Val: 37.89% | Test: 48.88% | Best Test: 48.88%
+Epoch [100/2000] | Loss: 0.7801 | Val: 39.30% | Test: 44.94% | Best Test: 48.88%
+Epoch [150/2000] | Loss: 0.4858 | Val: 36.14% | Test: 46.07% | Best Test: 48.88%
+Epoch [200/2000] | Loss: 0.2095 | Val: 38.25% | Test: 44.38% | Best Test: 49.44%
+chameleon 4 [变体名字：plainNodefuse_channel_TopoFuse] test=0.4551
+Epoch [50/2000] | Loss: 1.0780 | Val: 40.00% | Test: 39.89% | Best Test: 42.13%
+Epoch [100/2000] | Loss: 0.5994 | Val: 43.86% | Test: 40.45% | Best Test: 43.82%
+Epoch [150/2000] | Loss: 0.3072 | Val: 43.86% | Test: 42.70% | Best Test: 43.82%
+Epoch [200/2000] | Loss: 0.1856 | Val: 41.75% | Test: 38.20% | Best Test: 43.82%
+Epoch [250/2000] | Loss: 0.1778 | Val: 42.81% | Test: 38.20% | Best Test: 43.82%
+Epoch [300/2000] | Loss: 0.1071 | Val: 41.75% | Test: 42.13% | Best Test: 43.82%
+Epoch [350/2000] | Loss: 0.1287 | Val: 44.21% | Test: 38.76% | Best Test: 43.82%
+Epoch [400/2000] | Loss: 0.0683 | Val: 42.81% | Test: 35.96% | Best Test: 43.82%
+Epoch [450/2000] | Loss: 0.0966 | Val: 45.61% | Test: 42.13% | Best Test: 43.82%
+Epoch [500/2000] | Loss: 0.1053 | Val: 43.16% | Test: 39.33% | Best Test: 43.82%
+Epoch [550/2000] | Loss: 0.1134 | Val: 40.70% | Test: 41.01% | Best Test: 43.82%
+Epoch [600/2000] | Loss: 0.0738 | Val: 44.21% | Test: 38.76% | Best Test: 43.82%
+Epoch [650/2000] | Loss: 0.0878 | Val: 42.81% | Test: 38.76% | Best Test: 43.82%
+chameleon 5 [变体名字：plainNodefuse_channel_TopoFuse] test=0.3764
+Epoch [50/2000] | Loss: 1.1877 | Val: 37.54% | Test: 38.20% | Best Test: 44.38%
+Epoch [100/2000] | Loss: 0.6169 | Val: 39.65% | Test: 43.26% | Best Test: 47.75%
+Epoch [150/2000] | Loss: 0.2528 | Val: 42.11% | Test: 43.82% | Best Test: 47.75%
+Epoch [200/2000] | Loss: 0.1580 | Val: 35.44% | Test: 46.63% | Best Test: 49.44%
+Epoch [250/2000] | Loss: 0.1805 | Val: 38.25% | Test: 43.82% | Best Test: 51.12%
+chameleon 6 [变体名字：plainNodefuse_channel_TopoFuse] test=0.4270
+Epoch [50/2000] | Loss: 1.0929 | Val: 38.60% | Test: 33.15% | Best Test: 35.96%
+Epoch [100/2000] | Loss: 0.6199 | Val: 42.11% | Test: 39.33% | Best Test: 38.76%
+Epoch [150/2000] | Loss: 0.3354 | Val: 41.75% | Test: 38.20% | Best Test: 39.89%
+Epoch [200/2000] | Loss: 0.2487 | Val: 41.75% | Test: 34.83% | Best Test: 41.01%
+Epoch [250/2000] | Loss: 0.1846 | Val: 41.75% | Test: 35.96% | Best Test: 41.01%
+Epoch [300/2000] | Loss: 0.1679 | Val: 41.75% | Test: 36.52% | Best Test: 41.01%
+Epoch [350/2000] | Loss: 0.1372 | Val: 41.05% | Test: 35.96% | Best Test: 41.01%
+chameleon 7 [变体名字：plainNodefuse_channel_TopoFuse] test=0.3539
+Epoch [50/2000] | Loss: 0.9999 | Val: 41.75% | Test: 51.69% | Best Test: 51.12%
+Epoch [100/2000] | Loss: 0.5593 | Val: 39.65% | Test: 44.38% | Best Test: 51.69%
+Epoch [150/2000] | Loss: 0.3319 | Val: 40.00% | Test: 37.08% | Best Test: 51.69%
+Epoch [200/2000] | Loss: 0.1963 | Val: 37.19% | Test: 37.64% | Best Test: 51.69%
+chameleon 8 [变体名字：plainNodefuse_channel_TopoFuse] test=0.4270
+Epoch [50/2000] | Loss: 1.1565 | Val: 42.46% | Test: 37.64% | Best Test: 36.52%
+Epoch [100/2000] | Loss: 0.7453 | Val: 40.35% | Test: 39.89% | Best Test: 44.38%
+Epoch [150/2000] | Loss: 0.4218 | Val: 39.65% | Test: 38.76% | Best Test: 44.38%
+Epoch [200/2000] | Loss: 0.2517 | Val: 43.51% | Test: 35.96% | Best Test: 44.38%
+Epoch [250/2000] | Loss: 0.2214 | Val: 39.30% | Test: 37.08% | Best Test: 44.38%
+Epoch [300/2000] | Loss: 0.2043 | Val: 41.75% | Test: 35.96% | Best Test: 44.38%
+Epoch [350/2000] | Loss: 0.0934 | Val: 39.30% | Test: 39.89% | Best Test: 44.38%
+chameleon 9 [变体名字：plainNodefuse_channel_TopoFuse] test=0.3539
+chameleon 汇总结果已保存到 backbone.txt

@@ -1,0 +1,82 @@
+Date: 2026-12-01 14:06:05
+Dataset: squirrel
+Variant: plainNodefuse_channel_reconstruction
+Val-selected Test: 41.10% ± 2.89%
+Best Test: 44.76% ± 2.25%
+n=10
+
+Date: 2026-12-01 14:08:44
+Dataset: actor
+Variant: plainNodefuse_channel_reconstruction
+Val-selected Test: 37.89% ± 1.46%
+Best Test: 38.59% ± 1.41%
+n=10
+
+Date: 2026-12-01 14:22:04
+Dataset: squirrel
+Variant: plainNodefuse_channel
+Val-selected Test: 43.10% ± 2.54%
+Best Test: 45.03% ± 2.04%
+n=10
+
+Date: 2026-12-01 14:24:29
+Dataset: actor
+Variant: plainNodefuse_channel
+Val-selected Test: 37.89% ± 1.52%
+Best Test: 38.65% ± 1.32%
+n=10
+
+Date: 2026-12-01 15:15:52
+Dataset: squirrel
+Variant: plainNodefuse_channel_reconstruction
+Sampling: uniform
+Rec Weight: 0.5
+Val-selected Test: 41.15% ± 2.93%
+Val-selected Test Macro-F1: 30.28% ± 4.08%
+n=10 --rec-weight 0.5
+
+Date: 2026-12-01 15:42:55
+Dataset: squirrel
+Variant: plainNodefuse_channel_reconstruction
+Sampling: uniform
+Rec Weight: 10
+Val-selected Test: 39.60% ± 3.64%
+Val-selected Test Macro-F1: 30.02% ± 5.50%
+n=10 --rec-weight 10
+
+Date: 2026-12-01 16:00:49
+Dataset: squirrel
+Variant: plainNodefuse_channel_reconstruction
+Sampling: uniform
+Rec Weight: 0.5
+Val-selected Test: 39.44% ± 2.13%
+Val-selected Test Macro-F1: 26.96% ± 2.87%
+n=10
+
+Date: 2026-12-01 16:12:23
+Dataset: squirrel
+Variant: plainNodefuse_channel_reconstruction
+Sampling: uniform
+Rec Weight: 100
+Val-selected Test: 38.61% ± 3.26%
+Val-selected Test Macro-F1: 23.90% ± 6.35%
+n=10
+
+Date: 2026-12-01 16:19:57
+Dataset: squirrel
+Variant: plainNodefuse_channel_reconstruction
+Sampling: uniform
+Rec Weight: 0.1
+Val-selected Test: 42.13% ± 2.46%
+Val-selected Test Macro-F1: 35.14% ± 2.56%
+n=10
+
+Date: 2026-12-01 16:35:00
+Dataset: squirrel
+Variant: plainNodefuse_channel_reconstruction
+Sampling: uniform
+Rec Weight: 0.002
+Val-selected Test: 42.29% ± 2.58%
+Val-selected Test Macro-F1: 34.36% ± 4.56%
+n=10
+

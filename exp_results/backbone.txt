@@ -192,3 +192,17 @@ Val-selected Test: 37.89% ± 1.52%
 Best Test: 38.65% ± 1.32%
 n=10
 
+Date: 2026-12-01 13:42:55
+Dataset: chameleon
+Variant: plainNodefuse_channel
+Val-selected Test: 47.87% ± 4.04%
+Best Test: 52.98% ± 3.25%
+n=10
+
+Date: 2026-12-01 13:50:27
+Dataset: chameleon
+Variant: plainNodefuse_channel_reconstruction
+Val-selected Test: 48.48% ± 4.95%
+Best Test: 53.03% ± 3.94%
+n=10
+

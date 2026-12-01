@@ -13,19 +13,21 @@ from typing import Dict, Tuple
 import torch
 import torch.nn.functional as F
 import json
-import math
 from datetime import datetime
 
 from config import DATASETS, MODEL_SETTINGS  
 from data import GraphData, load_graph, load_split  
-from models import GraphFusionModel, copy_shared_parameters  
+from models import GraphFusionModel, PlainTopoPosModel, copy_shared_parameters
 from models.reconstruction import (  
     PlainReconstructionModel,
     UndirectedEdgeReconstruction,
 )
+from models.topology import POSITION_NOISE, TopologyData, load_topology
 from utils import (  
     accuracy,
     choose_device,
+    macro_f1,
+    mean_and_sample_std,
     seed_everything,
     split_fingerprint,
     write_json,
@@ -42,14 +44,20 @@ RECONSTRUCTION_FUSIONS = {
     "plain_reconstruction": "plain",
     "plainNodefuse_channel_reconstruction": "plainNodefuse_channel",
 }
+GRAPH_PAE_VARIANT = "plainNodefuse_channel_GraphPAE"
+TOPOLOGY_FUSION_VARIANT = "plainNodefuse_channel_TopoFuse"
+TOPOLOGY_POSITION_VARIANTS = (TOPOLOGY_FUSION_VARIANT, GRAPH_PAE_VARIANT)
+# Mask ratio and position loss weight, respectively.
+GRAPH_PAE_SETTINGS = {"chameleon": (0.25, 0.01), "actor": (0.25, 0.01), "squirrel": (0.5, 0.001)}
 VARIANTS = (
     "plain",
     "plainNodefuse",
     "plain_reconstruction",
     "plainNodefuse_channel",
     "plainNodefuse_channel_reconstruction",
-) + STRUCTURE_VARIANTS
+) + TOPOLOGY_POSITION_VARIANTS + STRUCTURE_VARIANTS
 PROJECT_ROOT = Path(__file__).resolve().parent
+TOPOLOGY_CACHE = PROJECT_ROOT / "topology_cache"
 
 
 def fit(
@@ -70,6 +78,13 @@ def fit(
     if isinstance(model, PlainReconstructionModel):
         edge_reconstruction = UndirectedEdgeReconstruction(data.edge_index, data.num_nodes, seed, rec_sampling)
     rec_loss_sum = 0.0
+    position_model = model if isinstance(model, PlainTopoPosModel) else None
+    position_generator = None
+    position_loss_sum = 0.0
+    if position_model is not None and position_model.position_decoder is not None:
+        position_mask_ratio, position_weight = GRAPH_PAE_SETTINGS.get(data.name, (0.25, 0.01))
+        # Keep the denoising RNG separate from backbone dropout for the fusion-only control.
+        position_generator = torch.Generator(device=position_model.u.device).manual_seed(seed)
     best_value, best_epoch, best_state = -1., -1, None
     started = time.perf_counter()
     epoch = -1
@@ -92,6 +107,13 @@ def fit(
             rec_loss = edge_reconstruction(model.reconstruction_projection(hidden))
             rec_loss_sum += rec_loss.detach().item()
             loss = loss + rec_weight * rec_loss
+        position_loss = None
+        if position_generator is not None:
+            position_loss = position_model.position_reconstruction_loss(
+                position_mask_ratio, position_generator,
+            )
+            position_loss_sum += position_loss.detach().item()
+            loss = loss + position_weight * position_loss
         if reconstruction is not None:
             topology_loss = reconstruction(
                 topology, TOPOLOGY_SAMPLES, balanced=model.degree_features
@@ -116,6 +138,8 @@ def fit(
                     f" | Rec: {rec_loss.item():.4f}"
                     if rec_loss is not None else ""
                 )
+                if position_loss is not None:
+                    rec_info += f" | Pos: {position_loss.item():.4f}"
                 print(
                     f"Epoch [{epoch + 1}/{max_epochs}] | "
                     f"Loss: {loss.item():.4f}"
@@ -151,13 +175,14 @@ def fit(
     }
     if evaluate_test:
         with torch.no_grad():
-            metrics["test_accuracy"] = accuracy(
-                model.logits(data.edge_index, data.x), data.y, masks[2]
-            )
+            test_logits = model.logits(data.edge_index, data.x)
+            metrics["test_accuracy"] = accuracy(test_logits, data.y, masks[2])
+            metrics["test_macro_f1"] = macro_f1(test_logits, data.y, masks[2])
     if edge_reconstruction is not None:
         metrics.update(
             reconstruction_loss_mean=rec_loss_sum / (epoch + 1),
             reconstruction_weight=rec_weight,
+            reconstruction_sampling=rec_sampling,
             positive_edges=edge_reconstruction.positive_count,
             original_positive_edges=edge_reconstruction.original_positive_count,
             negative_edges_per_epoch=edge_reconstruction.positive_count,
@@ -168,6 +193,15 @@ def fit(
                 / edge_reconstruction.original_positive_count
             )
             metrics["swapped_anchors"] = edge_reconstruction.swapped_count
+    if position_model is not None:
+        metrics["topology_pe_dim"] = position_model.u.shape[1]
+    if position_generator is not None:
+        metrics.update(
+            position_loss_mean=position_loss_sum / (epoch + 1),
+            position_loss_weight=position_weight,
+            position_mask_ratio=position_mask_ratio,
+            position_noise=POSITION_NOISE,
+        )
     if reconstruction is not None:
         metrics.update(
             topology_layers=len(model.topology_layers),
@@ -192,9 +226,19 @@ def fit(
     return metrics
 
 
-def build_variant(name, data, device, variant, *, config=None):
+def build_variant(
+    name, data, device, variant, *, config=None, topology_data: TopologyData | None = None,
+):
     if config is None:
         config = MODEL_SETTINGS[name]
+
+    if variant in TOPOLOGY_POSITION_VARIANTS:
+        if topology_data is None:
+            topology_data = load_topology(name, data.edge_index, data.num_nodes, TOPOLOGY_CACHE)
+        return PlainTopoPosModel(
+            data.num_features, data.num_classes, config, topology_data,
+            reconstruct_positions=variant == GRAPH_PAE_VARIANT, cache_name=name,
+        ).to(device)
 
     if variant in STRUCTURE_RANKS:
         rank = STRUCTURE_RANKS[variant]
@@ -313,7 +357,13 @@ def main() -> None:
         output_path = experiment_dir / f"backbone{run_time}.json"
         dataset_result = {"records": []}
 
-        data = load_graph(name).to(device)
+        data = load_graph(name)
+        topology_data = None
+        if args.variant in TOPOLOGY_POSITION_VARIANTS:
+            topology_data = load_topology(
+                name, data.edge_index, data.num_nodes, TOPOLOGY_CACHE,
+            ).to(device)
+        data = data.to(device)
         config = configs[name]
 
         for split in range(0, 10):
@@ -326,7 +376,7 @@ def main() -> None:
             seed_everything(seed)
 
             model = build_variant(
-                name, data, device, args.variant, config=config
+                name, data, device, args.variant, config=config, topology_data=topology_data,
             )
 
             record = fit(
@@ -365,20 +415,20 @@ def main() -> None:
             )
 
     # 计算平均准确率和样本标准差----汇总实验结果
-        scores = [r["test_accuracy"] for r in dataset_result["records"]]
-        best_scores = [r["best_test_accuracy"] for r in dataset_result["records"]]
+        records = dataset_result["records"]
+        mean, std = mean_and_sample_std(r["test_accuracy"] for r in records)
+        f1_mean, f1_std = mean_and_sample_std(r["test_macro_f1"] for r in records)
+        sampling = records[0].get("reconstruction_sampling", "none")
+        weight = records[0].get("reconstruction_weight", 0.0)
+        position_summary = ""
+        if args.variant == GRAPH_PAE_VARIANT:
+            position_mean, _ = mean_and_sample_std(r["position_loss_mean"] for r in records)
+            position_summary = (
+                f"Position Loss Weight: {records[0]['position_loss_weight']:g}\n"
+                f"Mean Position Loss: {position_mean:.6f}\n"
+            )
 
-        mean = sum(scores) / len(scores)
-        std = math.sqrt(
-            sum((x - mean) ** 2 for x in scores) / (len(scores) - 1)
-        ) if len(scores) > 1 else 0.
-
-        best_mean = sum(best_scores) / len(best_scores)
-        best_std = math.sqrt(
-            sum((x - best_mean) ** 2 for x in best_scores) / (len(best_scores) - 1)
-        ) if len(best_scores) > 1 else 0.
-
-        summary_path = PROJECT_ROOT / "exp_results" / "backbone.txt"
+        summary_path = results_dir / "backbone.txt"
         summary_path.parent.mkdir(parents=True, exist_ok=True)
 
         with summary_path.open("a", encoding="utf-8") as f:
@@ -386,9 +436,12 @@ def main() -> None:
                 f"Date: {datetime.now():%Y-%m-%d %H:%M:%S}\n"
                 f"Dataset: {name}\n"
                 f"Variant: {args.variant}\n"
+                f"Sampling: {sampling}\n"
+                f"Rec Weight: {weight:g}\n"
+                f"{position_summary}"
                 f"Val-selected Test: {mean:.2%} ± {std:.2%}\n"
-                f"Best Test: {best_mean:.2%} ± {best_std:.2%}\n"
-                f"n={len(scores)}\n\n"
+                f"Val-selected Test Macro-F1: {f1_mean:.2%} ± {f1_std:.2%}\n"
+                f"n={len(records)}\n\n"
             )
 
         print(f"{name} 汇总结果已保存到 backbone.txt", flush=True)

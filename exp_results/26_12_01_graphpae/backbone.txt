@@ -1,0 +1,87 @@
+Date: 2026-12-01 17:01:21
+Dataset: chameleon
+Variant: plainNodefuse_channel
+Sampling: none
+Rec Weight: 0
+Val-selected Test: 47.87% ± 4.04%
+Val-selected Test Macro-F1: 42.89% ± 3.25%
+n=10
+
+Date: 2026-12-01 17:05:15
+Dataset: chameleon
+Variant: plainNodefuse_channel_TopoFuse
+Sampling: none
+Rec Weight: 0
+Val-selected Test: 40.51% ± 3.33%
+Val-selected Test Macro-F1: 37.00% ± 2.92%
+n=10
+
+Date: 2026-12-01 17:09:23
+Dataset: chameleon
+Variant: plainNodefuse_channel_GraphPAE
+Sampling: none
+Rec Weight: 0
+Position Loss Weight: 0.01
+Mean Position Loss: 0.001786
+Val-selected Test: 40.79% ± 2.23%
+Val-selected Test Macro-F1: 37.15% ± 2.30%
+n=10
+
+Date: 2026-12-01 17:11:52
+Dataset: actor
+Variant: plainNodefuse_channel
+Sampling: none
+Rec Weight: 0
+Val-selected Test: 37.89% ± 1.52%
+Val-selected Test Macro-F1: 34.94% ± 1.83%
+n=10
+
+Date: 2026-12-01 17:15:18
+Dataset: actor
+Variant: plainNodefuse_channel_TopoFuse
+Sampling: none
+Rec Weight: 0
+Val-selected Test: 38.07% ± 1.29%
+Val-selected Test Macro-F1: 35.38% ± 1.40%
+n=10
+
+Date: 2026-12-01 17:18:58
+Dataset: actor
+Variant: plainNodefuse_channel_GraphPAE
+Sampling: none
+Rec Weight: 0
+Position Loss Weight: 0.01
+Mean Position Loss: 0.002544
+Val-selected Test: 37.97% ± 1.32%
+Val-selected Test Macro-F1: 35.23% ± 1.41%
+n=10
+
+Date: 2026-12-01 17:23:09
+Dataset: squirrel
+Variant: plainNodefuse_channel
+Sampling: none
+Rec Weight: 0
+Val-selected Test: 43.10% ± 2.54%
+Val-selected Test Macro-F1: 35.35% ± 4.01%
+n=10
+
+Date: 2026-12-01 17:29:18
+Dataset: squirrel
+Variant: plainNodefuse_channel_TopoFuse
+Sampling: none
+Rec Weight: 0
+Val-selected Test: 43.30% ± 1.29%
+Val-selected Test Macro-F1: 36.58% ± 1.82%
+n=10
+
+Date: 2026-12-01 17:36:03
+Dataset: squirrel
+Variant: plainNodefuse_channel_GraphPAE
+Sampling: none
+Rec Weight: 0
+Position Loss Weight: 0.001
+Mean Position Loss: 0.002262
+Val-selected Test: 43.44% ± 2.34%
+Val-selected Test Macro-F1: 35.67% ± 2.36%
+n=10
+

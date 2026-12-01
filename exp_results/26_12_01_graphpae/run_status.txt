@@ -1,0 +1,19 @@
+START chameleon plainNodefuse_channel
+DONE chameleon plainNodefuse_channel
+START chameleon plainNodefuse_channel_TopoFuse
+DONE chameleon plainNodefuse_channel_TopoFuse
+START chameleon plainNodefuse_channel_GraphPAE
+DONE chameleon plainNodefuse_channel_GraphPAE
+START actor plainNodefuse_channel
+DONE actor plainNodefuse_channel
+START actor plainNodefuse_channel_TopoFuse
+DONE actor plainNodefuse_channel_TopoFuse
+START actor plainNodefuse_channel_GraphPAE
+DONE actor plainNodefuse_channel_GraphPAE
+START squirrel plainNodefuse_channel
+DONE squirrel plainNodefuse_channel
+START squirrel plainNodefuse_channel_TopoFuse
+DONE squirrel plainNodefuse_channel_TopoFuse
+START squirrel plainNodefuse_channel_GraphPAE
+DONE squirrel plainNodefuse_channel_GraphPAE
+COMPLETE

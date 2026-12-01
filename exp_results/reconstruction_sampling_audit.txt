@@ -1,0 +1,18 @@
+Seeds 42-51, 3 draws per seed and mode.
+Degree-pair match compares corresponding positive and negative rows.
+
+squirrel: 2223 nodes, 46998 undirected edges
+  uniform: positives=46998, coverage=100.00%, degree-pair match=0.02%, negative unique ratio=99.03% [98.95%, 99.09%], mean endpoint degree (pos/neg)=175.27/39.72, positive overlap=0/1409940, self loops=0
+  matched_uniform: positives=23183, coverage=49.33%, degree-pair match=0.03%, negative unique ratio=99.52% [99.43%, 99.61%], mean endpoint degree (pos/neg)=122.27/39.68, positive overlap=0/695490, self loops=0
+  degree_matched: positives=23183, coverage=49.33%, degree-pair match=100.00%, negative unique ratio=83.75% [83.63%, 83.85%], mean endpoint degree (pos/neg)=122.27/122.27, positive overlap=0/695490, self loops=0
+  Uniform covers all positives: True
+  Matched positive sets equal: True
+
+actor: 7600 nodes, 26659 undirected edges
+  uniform: positives=26659, coverage=100.00%, degree-pair match=0.27%, negative unique ratio=99.95% [99.92%, 99.98%], mean endpoint degree (pos/neg)=52.04/6.97, positive overlap=0/799770, self loops=0
+  matched_uniform: positives=26623, coverage=99.86%, degree-pair match=0.27%, negative unique ratio=99.95% [99.92%, 99.98%], mean endpoint degree (pos/neg)=51.95/6.97, positive overlap=0/798690, self loops=0
+  degree_matched: positives=26623, coverage=99.86%, degree-pair match=100.00%, negative unique ratio=99.05% [98.98%, 99.16%], mean endpoint degree (pos/neg)=51.95/51.95, positive overlap=0/798690, self loops=0
+  Uniform covers all positives: True
+  Matched positive sets equal: True
+
+Sampling invariants passed.

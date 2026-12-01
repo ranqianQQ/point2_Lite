@@ -34,6 +34,21 @@ def accuracy(logits: torch.Tensor, labels: torch.Tensor, mask: torch.Tensor) -> 
     return float((predicted == labels[mask]).float().mean())
 
 
+def macro_f1(logits: torch.Tensor, labels: torch.Tensor, mask: torch.Tensor) -> float:
+    targets = labels[mask]
+    if targets.numel() == 0:
+        raise ValueError("Cannot evaluate an empty split.")
+    class_count = logits.shape[-1]
+    predicted = logits[mask].argmax(dim=-1)
+    correct = predicted == targets
+    true_positives = torch.bincount(targets[correct], minlength=class_count)
+    totals = (
+        torch.bincount(predicted, minlength=class_count)
+        + torch.bincount(targets, minlength=class_count)
+    )
+    return float((2.0 * true_positives / totals.clamp_min(1)).mean())
+
+
 def split_fingerprint(masks: Iterable[torch.Tensor]) -> str:
     payload = b"".join(mask.detach().cpu().numpy().tobytes() for mask in masks)
     return hashlib.sha256(payload).hexdigest()

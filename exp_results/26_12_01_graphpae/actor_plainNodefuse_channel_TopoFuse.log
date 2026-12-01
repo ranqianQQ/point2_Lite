@@ -1,0 +1,33 @@
+Microsoft Visual C++ Redistributable is not installed, this may lead to the DLL load failure.
+                 It can be downloaded at https://aka.ms/vs/16/release/vc_redist.x64.exe
+Epoch [50/2000] | Loss: 0.3007 | Val: 35.32% | Test: 36.97% | Best Test: 40.13%
+Epoch [100/2000] | Loss: 0.0154 | Val: 34.91% | Test: 33.88% | Best Test: 40.13%
+actor 0 [变体名字：plainNodefuse_channel_TopoFuse] test=0.3954
+Epoch [50/2000] | Loss: 0.2874 | Val: 35.24% | Test: 36.78% | Best Test: 39.80%
+Epoch [100/2000] | Loss: 0.0115 | Val: 32.89% | Test: 36.45% | Best Test: 39.80%
+actor 1 [变体名字：plainNodefuse_channel_TopoFuse] test=0.3901
+Epoch [50/2000] | Loss: 0.3556 | Val: 35.32% | Test: 35.13% | Best Test: 39.80%
+Epoch [100/2000] | Loss: 0.0105 | Val: 34.29% | Test: 35.99% | Best Test: 39.80%
+actor 2 [变体名字：plainNodefuse_channel_TopoFuse] test=0.3934
+Epoch [50/2000] | Loss: 0.2693 | Val: 34.66% | Test: 35.07% | Best Test: 36.91%
+Epoch [100/2000] | Loss: 0.0056 | Val: 34.29% | Test: 32.83% | Best Test: 36.91%
+actor 3 [变体名字：plainNodefuse_channel_TopoFuse] test=0.3671
+Epoch [50/2000] | Loss: 0.3465 | Val: 34.91% | Test: 36.84% | Best Test: 39.08%
+Epoch [100/2000] | Loss: 0.0124 | Val: 32.69% | Test: 35.99% | Best Test: 39.08%
+actor 4 [变体名字：plainNodefuse_channel_TopoFuse] test=0.3829
+Epoch [50/2000] | Loss: 0.2259 | Val: 34.66% | Test: 33.36% | Best Test: 38.29%
+Epoch [100/2000] | Loss: 0.0101 | Val: 35.57% | Test: 32.37% | Best Test: 38.29%
+actor 5 [变体名字：plainNodefuse_channel_TopoFuse] test=0.3789
+Epoch [50/2000] | Loss: 0.2869 | Val: 36.10% | Test: 35.79% | Best Test: 38.75%
+Epoch [100/2000] | Loss: 0.0096 | Val: 33.96% | Test: 34.61% | Best Test: 38.75%
+actor 6 [变体名字：plainNodefuse_channel_TopoFuse] test=0.3875
+Epoch [50/2000] | Loss: 0.2459 | Val: 36.14% | Test: 33.88% | Best Test: 36.18%
+Epoch [100/2000] | Loss: 0.0136 | Val: 34.09% | Test: 34.21% | Best Test: 36.18%
+actor 7 [变体名字：plainNodefuse_channel_TopoFuse] test=0.3526
+Epoch [50/2000] | Loss: 0.3203 | Val: 34.33% | Test: 36.38% | Best Test: 37.83%
+Epoch [100/2000] | Loss: 0.0112 | Val: 32.57% | Test: 35.66% | Best Test: 37.83%
+actor 8 [变体名字：plainNodefuse_channel_TopoFuse] test=0.3783
+Epoch [50/2000] | Loss: 0.2722 | Val: 34.42% | Test: 35.20% | Best Test: 39.67%
+Epoch [100/2000] | Loss: 0.0110 | Val: 35.36% | Test: 34.14% | Best Test: 39.67%
+actor 9 [变体名字：plainNodefuse_channel_TopoFuse] test=0.3803
+actor 汇总结果已保存到 backbone.txt

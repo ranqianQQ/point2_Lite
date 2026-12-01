@@ -92,7 +92,7 @@ class UndirectedEdgeReconstruction:
             if sampling == "degree_matched":
                 self.matched = matcher
         self.positive_count = pairs.shape[1]
-        if self.positive_count == 0 or (self.matched is None and self.negative_count < self.positive_count):
+        if self.positive_count == 0 or self.negative_count <= 0:
             raise ValueError("Balanced reconstruction requires a nonempty eligible edge and nonedge set.")
         self.positive_pairs = torch.as_tensor(pairs, device=self.device)
         self.rng = np.random.default_rng(seed)
@@ -106,7 +106,7 @@ class UndirectedEdgeReconstruction:
     def sample_negative_pairs(self) -> torch.Tensor:
         if self.matched is not None:
             return torch.as_tensor(self.matched.sample(self.rng), device=self.device)
-        ranks = self.rng.choice(self.negative_count, self.positive_count, replace=False)
+        ranks = self.rng.choice(self.negative_count, self.positive_count, replace=True)
         ranks += np.searchsorted(self.positive_offsets, ranks, side="right")
         return torch.as_tensor(self._decode(ranks), device=self.device)
 

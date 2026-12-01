@@ -91,7 +91,7 @@ MODEL_SETTINGS: Dict[str, ModelConfig] = {
         hidden_dropout=.2, classifier_dropout=.4, fusion="raw"),
     "squirrel": _setting(
         hidden_channels=128, learning_rate=.005, spectral_learning_rate=.0025,
-        gate_lr_multiplier=.25, weight_decay=0., hops=3, layers=3,
+        gate_lr_multiplier=.25, weight_decay=0., hops=1, layers=3,
         patience=200, normalization="none", activation="relu",
         pre_linear=False, cache_hops=False, input_dropout=.8,
         hidden_dropout=.2, classifier_dropout=.8, fusion="raw",
