@@ -38,8 +38,16 @@ TOPOLOGY_SETTINGS = {"chameleon": (5, .31), "actor": (1, .62)}
 BALANCED_TOPOLOGY_WEIGHT = .1
 STRUCTURE_RANKS = {"plain_structure_balanced": 0, "plain_structure_positional": 32}
 STRUCTURE_VARIANTS = ("plain_structure", *STRUCTURE_RANKS)
+RECONSTRUCTION_FUSIONS = {
+    "plain_reconstruction": "plain",
+    "plainNodefuse_channel_reconstruction": "plainNodefuse_channel",
+}
 VARIANTS = (
-    "plain", "plainNodefuse", "plain_reconstruction","plainNodefuse_channel",
+    "plain",
+    "plainNodefuse",
+    "plain_reconstruction",
+    "plainNodefuse_channel",
+    "plainNodefuse_channel_reconstruction",
 ) + STRUCTURE_VARIANTS
 PROJECT_ROOT = Path(__file__).resolve().parent
 
@@ -61,6 +69,7 @@ def fit(
     edge_reconstruction = None
     if isinstance(model, PlainReconstructionModel):
         edge_reconstruction = UndirectedEdgeReconstruction(data.edge_index, data.num_nodes, seed, rec_sampling)
+    rec_loss_sum = 0.0
     best_value, best_epoch, best_state = -1., -1, None
     started = time.perf_counter()
     epoch = -1
@@ -78,8 +87,11 @@ def fit(
             fused, topology = model.embeddings(data.edge_index, data.x)
             logits = model.classifier(fused)
         loss = F.cross_entropy(logits[masks[0]], data.y[masks[0]])
+        rec_loss = None
         if edge_reconstruction is not None:
-            loss = loss + rec_weight * edge_reconstruction(model.reconstruction_projection(hidden))
+            rec_loss = edge_reconstruction(model.reconstruction_projection(hidden))
+            rec_loss_sum += rec_loss.detach().item()
+            loss = loss + rec_weight * rec_loss
         if reconstruction is not None:
             topology_loss = reconstruction(
                 topology, TOPOLOGY_SAMPLES, balanced=model.degree_features
@@ -100,7 +112,19 @@ def fit(
                 model.logits(data.edge_index, data.x), data.y, masks[2]
             )
             if (epoch + 1) % 50 == 0:
-                print(f"Epoch [{epoch + 1}/{max_epochs}] | "f"Loss: {loss.item():.4f} | "f"Val: {validation:.2%} | "f"Test: {test:.2%} | "f"Best Test: {best_test_value:.2%}",flush=True)
+                rec_info = (
+                    f" | Rec: {rec_loss.item():.4f}"
+                    if rec_loss is not None else ""
+                )
+                print(
+                    f"Epoch [{epoch + 1}/{max_epochs}] | "
+                    f"Loss: {loss.item():.4f}"
+                    f"{rec_info} | "
+                    f"Val: {validation:.2%} | "
+                    f"Test: {test:.2%} | "
+                    f"Best Test: {best_test_value:.2%}",
+                    flush=True,
+                )
             if test > best_test_value:
                 best_test_value = test
                 best_test_epoch = epoch + 1
@@ -131,10 +155,18 @@ def fit(
                 model.logits(data.edge_index, data.x), data.y, masks[2]
             )
     if edge_reconstruction is not None:
-        metrics["positive_edges"] = edge_reconstruction.positive_count
+        metrics.update(
+            reconstruction_loss_mean=rec_loss_sum / (epoch + 1),
+            reconstruction_weight=rec_weight,
+            positive_edges=edge_reconstruction.positive_count,
+            original_positive_edges=edge_reconstruction.original_positive_count,
+            negative_edges_per_epoch=edge_reconstruction.positive_count,
+        )
         if rec_sampling != "uniform":
-            metrics["original_positive_edges"] = edge_reconstruction.original_positive_count
-            metrics["positive_coverage"] = edge_reconstruction.positive_count / edge_reconstruction.original_positive_count
+            metrics["positive_coverage"] = (
+                edge_reconstruction.positive_count
+                / edge_reconstruction.original_positive_count
+            )
             metrics["swapped_anchors"] = edge_reconstruction.swapped_count
     if reconstruction is not None:
         metrics.update(
@@ -179,6 +211,15 @@ def build_variant(name, data, device, variant, *, config=None):
             TOPOLOGY_CHANNELS, topology_layers,
         ).to(device)
 
+    if variant in RECONSTRUCTION_FUSIONS:
+        return PlainReconstructionModel(
+            data.num_features,
+            data.num_classes,
+            config,
+            cache_name=name,
+            fusion_mode=RECONSTRUCTION_FUSIONS[variant],
+        ).to(device)
+
     if variant in ("plain", "plainNodefuse", "plainNodefuse_channel"):
         return GraphFusionModel(
             data.num_features, data.num_classes, config,
@@ -221,6 +262,12 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--device", default="cuda:0")
     parser.add_argument("--max-epochs", type=int, default=2000)
+    parser.add_argument("--rec-weight", type=float, default=0.05)
+    parser.add_argument(
+        "--rec-sampling",
+        choices=("uniform", "matched_uniform", "degree_matched"),
+        default="uniform",
+    )
     parser.add_argument("--hops", type=int, help="Override propagation hops per block.")
     parser.add_argument("--layers", type=int, help="Override the number of graph fusion blocks.")
     parser.add_argument(
@@ -239,6 +286,8 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> None:
     args = parse_args()
+    if args.variant in RECONSTRUCTION_FUSIONS and args.rec_weight <= 0:
+        raise ValueError("Reconstruction variants require rec-weight > 0.")
 
     run_time = datetime.now().strftime("%H-%M-%S")
     results_dir = args.output.parent
@@ -281,7 +330,13 @@ def main() -> None:
             )
 
             record = fit(
-                model, data, masks, seed, args.max_epochs
+                model,
+                data,
+                masks,
+                seed,
+                args.max_epochs,
+                rec_weight=args.rec_weight,
+                rec_sampling=args.rec_sampling,
             )  # record 就是一次实验的结果记录[一次split]
 
             record.update(

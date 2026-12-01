@@ -10,9 +10,13 @@ from .model import GraphFusionModel
 
 
 class PlainReconstructionModel(GraphFusionModel):
-    def __init__(self, in_channels, class_count, config, cache_name="default"):
-        super().__init__(in_channels, class_count, config, spectral=False,
-                         fusion_mode="plain", cache_name=cache_name)
+    def __init__(
+        self, in_channels, class_count, config, cache_name="default", fusion_mode="plain",
+    ):
+        super().__init__(
+            in_channels, class_count, config, spectral=False,
+            fusion_mode=fusion_mode, cache_name=cache_name,
+        )
         self.reconstruction_projection = nn.Linear(self.classifier[-1].in_features, 32)
 
 
