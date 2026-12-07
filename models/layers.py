@@ -250,6 +250,7 @@ class NodeLevelFusionChannel(nn.Module):
 
         self.width = width
         self.orbit_bias = None
+        self.orbit_aux = None
         self.token_count = hops + 1
 
         # 1. 每个 Hop 独立的特征投影矩阵
@@ -347,6 +348,8 @@ class NodeLevelFusionChannel(nn.Module):
             weights.unsqueeze(-1) * projected
         ).sum(dim=1)
 
+        if self.orbit_aux is not None:
+            mixed = self.orbit_aux(mixed, projected[:, 0, :])
         return mixed
 
 class HopMixer(nn.Module):
