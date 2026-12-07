@@ -1,0 +1,222 @@
+[
+  {
+    "best_epoch": 38,
+    "best_val_accuracy": 0.38445723056793213,
+    "epochs": 138,
+    "training_seconds": 12.494459099999972,
+    "test_accuracy": 0.38947370648384094,
+    "test_macro_f1": 0.3709363639354706,
+    "orbit_gate": {
+      "mean_absolute_hop_shift": 0.05852314829826355,
+      "mean_signed_hop_shift": -0.05852314829826355
+    },
+    "dataset": "actor",
+    "variant": "plainNodefuse_channel_OrbitGate",
+    "split": 0,
+    "seed": 42,
+    "split_hash": "81701da1656303b0a3ce80eceb092eae57ca49bfd1514592459b8742e0fa327b",
+    "config": "ModelConfig(hidden_channels=512, learning_rate=0.001, spectral_learning_rate=0.0005, gate_lr_multiplier=0.25, weight_decay=0.0, hops=1, layers=1, patience=100, normalization='layer', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.0, hidden_dropout=0.8, classifier_dropout=0.9, fusion='projected', row_normalize_features=False)",
+    "structure_width": 140,
+    "parameters": 1492879,
+    "scaling": "train_zscore_match_attribute_rms",
+    "max_epochs": 2000
+  },
+  {
+    "best_epoch": 19,
+    "best_val_accuracy": 0.3659539520740509,
+    "epochs": 119,
+    "training_seconds": 10.734273499999972,
+    "test_accuracy": 0.38289475440979004,
+    "test_macro_f1": 0.34934207797050476,
+    "orbit_gate": {
+      "mean_absolute_hop_shift": 0.011999158188700676,
+      "mean_signed_hop_shift": -0.011999158188700676
+    },
+    "dataset": "actor",
+    "variant": "plainNodefuse_channel_OrbitGate",
+    "split": 1,
+    "seed": 43,
+    "split_hash": "b5f679fd53e82f78c93e053e6bd0905831ca0c2c305855b1c5f72a6a1969d109",
+    "config": "ModelConfig(hidden_channels=512, learning_rate=0.001, spectral_learning_rate=0.0005, gate_lr_multiplier=0.25, weight_decay=0.0, hops=1, layers=1, patience=100, normalization='layer', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.0, hidden_dropout=0.8, classifier_dropout=0.9, fusion='projected', row_normalize_features=False)",
+    "structure_width": 140,
+    "parameters": 1492879,
+    "scaling": "train_zscore_match_attribute_rms",
+    "max_epochs": 2000
+  },
+  {
+    "best_epoch": 23,
+    "best_val_accuracy": 0.38322368264198303,
+    "epochs": 123,
+    "training_seconds": 11.10026479999999,
+    "test_accuracy": 0.3927631676197052,
+    "test_macro_f1": 0.3546038568019867,
+    "orbit_gate": {
+      "mean_absolute_hop_shift": 0.03734596446156502,
+      "mean_signed_hop_shift": -0.03734596446156502
+    },
+    "dataset": "actor",
+    "variant": "plainNodefuse_channel_OrbitGate",
+    "split": 2,
+    "seed": 44,
+    "split_hash": "20a17014fe71268c1c4c184711d50b2ef0c63214108581482937e5209b36788c",
+    "config": "ModelConfig(hidden_channels=512, learning_rate=0.001, spectral_learning_rate=0.0005, gate_lr_multiplier=0.25, weight_decay=0.0, hops=1, layers=1, patience=100, normalization='layer', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.0, hidden_dropout=0.8, classifier_dropout=0.9, fusion='projected', row_normalize_features=False)",
+    "structure_width": 140,
+    "parameters": 1492879,
+    "scaling": "train_zscore_match_attribute_rms",
+    "max_epochs": 2000
+  },
+  {
+    "best_epoch": 22,
+    "best_val_accuracy": 0.3778782784938812,
+    "epochs": 122,
+    "training_seconds": 11.014636799999948,
+    "test_accuracy": 0.35328948497772217,
+    "test_macro_f1": 0.3183573782444,
+    "orbit_gate": {
+      "mean_absolute_hop_shift": 0.014636863023042679,
+      "mean_signed_hop_shift": -0.014636863023042679
+    },
+    "dataset": "actor",
+    "variant": "plainNodefuse_channel_OrbitGate",
+    "split": 3,
+    "seed": 45,
+    "split_hash": "78c8c378ea33736a835dbbf880219a34d816eed40784a7f754ccc4b67163a86a",
+    "config": "ModelConfig(hidden_channels=512, learning_rate=0.001, spectral_learning_rate=0.0005, gate_lr_multiplier=0.25, weight_decay=0.0, hops=1, layers=1, patience=100, normalization='layer', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.0, hidden_dropout=0.8, classifier_dropout=0.9, fusion='projected', row_normalize_features=False)",
+    "structure_width": 140,
+    "parameters": 1492879,
+    "scaling": "train_zscore_match_attribute_rms",
+    "max_epochs": 2000
+  },
+  {
+    "best_epoch": 21,
+    "best_val_accuracy": 0.39144736528396606,
+    "epochs": 121,
+    "training_seconds": 10.938870400000042,
+    "test_accuracy": 0.38289475440979004,
+    "test_macro_f1": 0.3594907224178314,
+    "orbit_gate": {
+      "mean_absolute_hop_shift": 0.024626435711979866,
+      "mean_signed_hop_shift": -0.024626435711979866
+    },
+    "dataset": "actor",
+    "variant": "plainNodefuse_channel_OrbitGate",
+    "split": 4,
+    "seed": 46,
+    "split_hash": "0dcd61cc68b45bfd5ce49b829fe129497fdbbdad1d6c2fd98b0318240d668ffc",
+    "config": "ModelConfig(hidden_channels=512, learning_rate=0.001, spectral_learning_rate=0.0005, gate_lr_multiplier=0.25, weight_decay=0.0, hops=1, layers=1, patience=100, normalization='layer', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.0, hidden_dropout=0.8, classifier_dropout=0.9, fusion='projected', row_normalize_features=False)",
+    "structure_width": 140,
+    "parameters": 1492879,
+    "scaling": "train_zscore_match_attribute_rms",
+    "max_epochs": 2000
+  },
+  {
+    "best_epoch": 23,
+    "best_val_accuracy": 0.38898026943206787,
+    "epochs": 123,
+    "training_seconds": 11.070628000000056,
+    "test_accuracy": 0.37763160467147827,
+    "test_macro_f1": 0.3548212945461273,
+    "orbit_gate": {
+      "mean_absolute_hop_shift": 0.015175065957009792,
+      "mean_signed_hop_shift": -0.015175065957009792
+    },
+    "dataset": "actor",
+    "variant": "plainNodefuse_channel_OrbitGate",
+    "split": 5,
+    "seed": 47,
+    "split_hash": "b544fb2279d1aa17f3ce3ce4a42add256f805074712cd2152a37ce1cd5c9b6ee",
+    "config": "ModelConfig(hidden_channels=512, learning_rate=0.001, spectral_learning_rate=0.0005, gate_lr_multiplier=0.25, weight_decay=0.0, hops=1, layers=1, patience=100, normalization='layer', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.0, hidden_dropout=0.8, classifier_dropout=0.9, fusion='projected', row_normalize_features=False)",
+    "structure_width": 140,
+    "parameters": 1492879,
+    "scaling": "train_zscore_match_attribute_rms",
+    "max_epochs": 2000
+  },
+  {
+    "best_epoch": 20,
+    "best_val_accuracy": 0.3893914520740509,
+    "epochs": 120,
+    "training_seconds": 10.798113599999965,
+    "test_accuracy": 0.378947377204895,
+    "test_macro_f1": 0.3396126925945282,
+    "orbit_gate": {
+      "mean_absolute_hop_shift": 0.029971187934279442,
+      "mean_signed_hop_shift": -0.029971187934279442
+    },
+    "dataset": "actor",
+    "variant": "plainNodefuse_channel_OrbitGate",
+    "split": 6,
+    "seed": 48,
+    "split_hash": "a3be404e9f405a659c59c875f3726bb67d33b52822103c9605b00841925ecec0",
+    "config": "ModelConfig(hidden_channels=512, learning_rate=0.001, spectral_learning_rate=0.0005, gate_lr_multiplier=0.25, weight_decay=0.0, hops=1, layers=1, patience=100, normalization='layer', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.0, hidden_dropout=0.8, classifier_dropout=0.9, fusion='projected', row_normalize_features=False)",
+    "structure_width": 140,
+    "parameters": 1492879,
+    "scaling": "train_zscore_match_attribute_rms",
+    "max_epochs": 2000
+  },
+  {
+    "best_epoch": 18,
+    "best_val_accuracy": 0.39638158679008484,
+    "epochs": 118,
+    "training_seconds": 10.644446599999924,
+    "test_accuracy": 0.35855263471603394,
+    "test_macro_f1": 0.3259553015232086,
+    "orbit_gate": {
+      "mean_absolute_hop_shift": 0.02510925568640232,
+      "mean_signed_hop_shift": -0.02510925568640232
+    },
+    "dataset": "actor",
+    "variant": "plainNodefuse_channel_OrbitGate",
+    "split": 7,
+    "seed": 49,
+    "split_hash": "c0e390237d4f2ddb960701f38fde44329f92ce0b676ff556fac3d19b8ece1bee",
+    "config": "ModelConfig(hidden_channels=512, learning_rate=0.001, spectral_learning_rate=0.0005, gate_lr_multiplier=0.25, weight_decay=0.0, hops=1, layers=1, patience=100, normalization='layer', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.0, hidden_dropout=0.8, classifier_dropout=0.9, fusion='projected', row_normalize_features=False)",
+    "structure_width": 140,
+    "parameters": 1492879,
+    "scaling": "train_zscore_match_attribute_rms",
+    "max_epochs": 2000
+  },
+  {
+    "best_epoch": 20,
+    "best_val_accuracy": 0.37335526943206787,
+    "epochs": 120,
+    "training_seconds": 10.798341800000003,
+    "test_accuracy": 0.38289475440979004,
+    "test_macro_f1": 0.35560342669487,
+    "orbit_gate": {
+      "mean_absolute_hop_shift": 0.023726316168904305,
+      "mean_signed_hop_shift": -0.023726316168904305
+    },
+    "dataset": "actor",
+    "variant": "plainNodefuse_channel_OrbitGate",
+    "split": 8,
+    "seed": 50,
+    "split_hash": "13f934ccc393fe88e1b4613a586a7baba67e7e1a68e43790b02185448efb8db7",
+    "config": "ModelConfig(hidden_channels=512, learning_rate=0.001, spectral_learning_rate=0.0005, gate_lr_multiplier=0.25, weight_decay=0.0, hops=1, layers=1, patience=100, normalization='layer', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.0, hidden_dropout=0.8, classifier_dropout=0.9, fusion='projected', row_normalize_features=False)",
+    "structure_width": 140,
+    "parameters": 1492879,
+    "scaling": "train_zscore_match_attribute_rms",
+    "max_epochs": 2000
+  },
+  {
+    "best_epoch": 21,
+    "best_val_accuracy": 0.39021381735801697,
+    "epochs": 121,
+    "training_seconds": 10.898367399999984,
+    "test_accuracy": 0.3861842155456543,
+    "test_macro_f1": 0.3591974973678589,
+    "orbit_gate": {
+      "mean_absolute_hop_shift": 0.03511235862970352,
+      "mean_signed_hop_shift": -0.03511235862970352
+    },
+    "dataset": "actor",
+    "variant": "plainNodefuse_channel_OrbitGate",
+    "split": 9,
+    "seed": 51,
+    "split_hash": "cc82ebeb42606dda6b4089f38819876d1d5153bd7a0d8538a6585d9e76daf0b4",
+    "config": "ModelConfig(hidden_channels=512, learning_rate=0.001, spectral_learning_rate=0.0005, gate_lr_multiplier=0.25, weight_decay=0.0, hops=1, layers=1, patience=100, normalization='layer', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.0, hidden_dropout=0.8, classifier_dropout=0.9, fusion='projected', row_normalize_features=False)",
+    "structure_width": 140,
+    "parameters": 1492879,
+    "scaling": "train_zscore_match_attribute_rms",
+    "max_epochs": 2000
+  }
+]
