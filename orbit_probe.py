@@ -1,4 +1,5 @@
-"""Fixed-split structural probes and selection using frozen backbone representations."""
+"""Fixed-split structural probes, plus per-class Orbit SVM and interaction probes."""
+import argparse
 
 import numpy as np
 import scipy.sparse as sp
@@ -104,5 +105,19 @@ def probe(name):
 
 
 if __name__ == "__main__":
-    for graph in GRAPHS:
-        probe(graph)
+    from orbit_ovr import DATASETS, svm_study
+    from orbit_interaction import study
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--ovr", action="store_true", help="Per-class balanced SVM and frozen fusion study")
+    parser.add_argument("--datasets", nargs="+", choices=GRAPHS)
+    args = parser.parse_args()
+    graphs = args.datasets or (DATASETS if args.ovr else GRAPHS)
+    if args.ovr and not set(graphs).issubset(DATASETS):
+        parser.error("The OVR study supports only Actor and Chameleon.")
+    for graph in graphs:
+        if args.ovr:
+            svm_study(graph)
+            study(graph)
+        else:
+            probe(graph)
