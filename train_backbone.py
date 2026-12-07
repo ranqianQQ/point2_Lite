@@ -26,6 +26,8 @@ from models.reconstruction import (
 )
 from models.topology import TopologyData, load_topology
 from models.orbit import FourCycleBias, FourCycleCounts
+from models.orbit_edges import EDGE_VARIANTS, load_edge_features
+from models.layers import OrbitEdgeGate
 from utils import (  
     accuracy,
     choose_device,
@@ -64,7 +66,7 @@ VARIANTS = (
     "plain_reconstruction",
     "plainNodefuse_channel",
     "plainNodefuse_channel_reconstruction",
-) + TOPOLOGY_POSITION_VARIANTS + STRUCTURE_VARIANTS + tuple(ORBIT_VARIANTS)
+) + TOPOLOGY_POSITION_VARIANTS + STRUCTURE_VARIANTS + tuple(ORBIT_VARIANTS) + tuple(EDGE_VARIANTS)
 PROJECT_ROOT = Path(__file__).resolve().parent
 TOPOLOGY_CACHE = PROJECT_ROOT / "topology_cache"
 
@@ -262,8 +264,11 @@ def fit(
         "training_seconds": time.perf_counter() - started,
     }
     orbit_bias = getattr(model.blocks[-1].mixer.base, "orbit_bias", None)
-    if evaluate_test or position_model is not None or orbit_bias is not None:
+    edge_gate = getattr(model, "edge_gate", None)
+    if evaluate_test or position_model is not None or orbit_bias is not None or edge_gate is not None:
         best_logits = _evaluation_logits(model, data, fusion_ratios, "best_validation")
+    if edge_gate is not None:
+        metrics["edge_gate"] = edge_gate.diagnostics()
     if orbit_bias is not None:
         metrics["four_cycle"] = orbit_bias.diagnostics()
     if evaluate_test:
@@ -333,10 +338,22 @@ def fit(
 
 def build_variant(
     name, data, device, variant, *, config=None, topology_data: TopologyData | None = None,
-    orbit_counts=None, seed=42, c4_limit=0.2, shuffle_seed=None,
+    orbit_counts=None, seed=42, c4_limit=0.2, shuffle_seed=None, edge_features=None,
 ):
     if config is None:
         config = MODEL_SETTINGS[name]
+
+    if variant in EDGE_VARIANTS:
+        if config.cache_hops or config.hops != 1:
+            raise ValueError("OrbitEdge requires one-hop blocks without cached propagation.")
+        mode = EDGE_VARIANTS[variant]
+        if edge_features is None:
+            edge_features = load_edge_features(data, TOPOLOGY_CACHE, mode == "AttrEdge")
+        model = GraphFusionModel(data.num_features, data.num_classes, config, spectral=False,
+                                 fusion_mode="plainNodefuse_channel", cache_name=name)
+        descriptors = edge_features.select(mode, seed + 10000)
+        model.edge_gate = OrbitEdgeGate(data.num_features, edge_features.index, descriptors)
+        return model.to(device)
 
     if variant in ORBIT_VARIANTS:
         if config.hops != 1 or config.layers < 1:
@@ -540,6 +557,8 @@ def main() -> None:
         dataset_result = {"records": []}
 
         data = load_graph(name)
+        edge_features = (load_edge_features(data, TOPOLOGY_CACHE, EDGE_VARIANTS[args.variant] == "AttrEdge")
+                         if args.variant in EDGE_VARIANTS else None)
         orbit_counts = (FourCycleCounts.from_edges(data.edge_index, data.num_nodes)
                         if args.variant in ORBIT_VARIANTS else None)
         topology_data = None
@@ -564,7 +583,7 @@ def main() -> None:
 
             model = build_variant(
                 name, data, device, args.variant, config=config, topology_data=topology_data,
-                orbit_counts=orbit_counts, seed=seed,
+                orbit_counts=orbit_counts, seed=seed, edge_features=edge_features,
                 c4_limit=args.c4_limit, shuffle_seed=seed + args.c4_shuffle_offset,
             )
 

@@ -55,6 +55,7 @@ class GraphFusionModel(nn.Module):
         )
         self._adjacency_key = None
         self._cached_adjacency = None
+        self.edge_gate = None
 
     def _adjacency(
         self,
@@ -74,6 +75,8 @@ class GraphFusionModel(nn.Module):
         adjacency = self._adjacency(
             edge_index, int(features.shape[0]), features.dtype
         )
+        if self.edge_gate is not None:
+            adjacency = self.edge_gate(adjacency, features)
         hidden = features
         for block in self.blocks:
             hidden = block(hidden, adjacency)

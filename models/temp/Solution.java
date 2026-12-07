@@ -1,19 +1,17 @@
 class Solution {
-    public int minSubArrayLen(int target, int[] nums) {
-        int ans = Integer.MAX_VALUE;
-        int sum = 0;
-
-        int l=0, r=0;
-        int n=nums.length;
-        for (;r<n;r++) { // 探
-            sum += nums[r];
-            while (sum >=target) {  // r停止 l探
-                ans = Math.min(r-l+1, ans);
-                sum -= nums[l];
-                l++;
-            }          
+    public int findPeakElement(int[] nums) {
+        int n = nums.length;
+        int l=0,r=n-1;
+        while (l<r) {
+            int mid = (l+r)/2;
+            if (nums[mid]<nums[mid+1]) {
+                // 右为负无穷 至少mid+1为峰值
+                l=mid+1;
+            } else if (nums[mid]>nums[mid+1]) {
+                // 左为负无穷 至少mid为峰值
+                r=mid;
+            }
         }
-        return ans == Integer.MAX_VALUE ? 0 : ans;
+        return l;
     }
 }
-// 对于r的for 每次都要扩充窗口 不仅仅 sum<target需要 r++后第一件事就是扩充窗口

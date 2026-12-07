@@ -110,6 +110,55 @@ def feature_transform(
     )
 
 
+class OrbitEdgeGate(nn.Module):
+    """Compute a single row-mass-preserving adjacency from raw attributes and orbit roles."""
+
+    def __init__(self, channels, index, descriptors):
+        super().__init__()
+        self.norm = nn.LayerNorm(channels)
+        self.query = nn.Linear(channels, 32, bias=False)
+        self.key = nn.Linear(channels, 32, bias=False)
+        self.score = nn.Sequential(nn.Linear(64 + descriptors.size(1), 32), nn.ReLU(),
+                                   nn.Linear(32, 1))
+        nn.init.zeros_(self.score[-1].weight)
+        nn.init.zeros_(self.score[-1].bias)
+        self.register_buffer("index", index, persistent=False)
+        self.register_buffer("edges", torch.where(index[0] != index[1])[0], persistent=False)
+        self.register_buffer("structure", descriptors, persistent=False)
+        self._checked = None
+
+    def forward(self, adjacency, features):
+        if self._checked is not adjacency:
+            if not torch.equal(adjacency.indices(), self.index):
+                raise ValueError("Orbit edge features and normalized adjacency are not aligned")
+            self._checked = adjacency
+        row, col = self.index
+        x = self.norm(features)
+        q = self.query(x).index_select(0, row[self.edges])
+        k = self.key(x).index_select(0, col[self.edges])
+        scores = self.score(torch.cat((q, k, self.structure), dim=1)).flatten()
+        base = adjacency.values()
+        # Self loops have zero correction. Sum only changes to guarantee exact
+        # identity at initialization, even with parallel index_add reductions.
+        delta = torch.zeros_like(base).index_copy(0, self.edges, .5 * scores.tanh())
+        mass = base.new_zeros(features.size(0)).index_add_(0, row, base)
+        shift = torch.zeros_like(mass).index_add_(0, row, base * delta)
+        ratio = (1. + delta) / (1. + shift / mass)[row]
+        weights = base * ratio
+        if not self.training:
+            self._last = (delta.detach(), ratio.detach(), weights.detach(), mass)
+        return torch.sparse_coo_tensor(self.index, weights, adjacency.shape).coalesce()
+
+    @torch.no_grad()
+    def diagnostics(self):
+        delta, ratio, weights, mass = self._last
+        total = torch.zeros_like(mass).index_add_(0, self.index[0], weights)
+        return dict(structure_dim=self.structure.size(1), directed_edges=self.edges.numel(),
+                    mean_abs_raw_change=delta[self.edges].abs().mean().item(),
+                    mean_abs_weight_change=(ratio[self.edges]-1).abs().mean().item(),
+                    max_relative_row_error=((total-mass).abs()/mass).max().item())
+
+
 class SparsePropagation(nn.Module):
     """Normalized propagation with the same learnable hop bias as the full model."""
 
