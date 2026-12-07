@@ -1,0 +1,292 @@
+[
+  {
+    "best_epoch": 35,
+    "best_val_accuracy": 0.38363486528396606,
+    "epochs": 135,
+    "training_seconds": 15.13138580000009,
+    "orbit_operator": {
+      "weights": {
+        "A^1": 0.3933939039707184,
+        "A^2": 0.3042711615562439,
+        "A^3": 0.30233487486839294
+      },
+      "covered": 7600,
+      "mean_active": 2.999999761581421,
+      "mean_gate": 0.5859584808349609,
+      "mean_tv_from_uniform": 0.060083504766225815,
+      "correction_norm_ratio": 0.046022891998291016
+    },
+    "test_accuracy": 0.38750001788139343,
+    "test_macro_f1": 0.3697648048400879,
+    "dataset": "actor",
+    "variant": "plainNodefuse_channel_HopOperator",
+    "split": 0,
+    "split_hash": "81701da1656303b0a3ce80eceb092eae57ca49bfd1514592459b8742e0fa327b",
+    "seed": 42,
+    "config": "ModelConfig(hidden_channels=512, learning_rate=0.001, spectral_learning_rate=0.0005, gate_lr_multiplier=0.25, weight_decay=0.0, hops=1, layers=1, patience=100, normalization='layer', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.0, hidden_dropout=0.8, classifier_dropout=0.9, fusion='projected', row_normalize_features=False)",
+    "max_epochs": 2000,
+    "aux_parameters": 327619,
+    "shuffle_seed": null
+  },
+  {
+    "best_epoch": 19,
+    "best_val_accuracy": 0.3643092215061188,
+    "epochs": 119,
+    "training_seconds": 13.23142699999994,
+    "orbit_operator": {
+      "weights": {
+        "A^1": 0.3646240234375,
+        "A^2": 0.31733694672584534,
+        "A^3": 0.31803902983665466
+      },
+      "covered": 7600,
+      "mean_active": 2.999999761581421,
+      "mean_gate": 0.49015095829963684,
+      "mean_tv_from_uniform": 0.031290702521800995,
+      "correction_norm_ratio": 0.002081154612824321
+    },
+    "test_accuracy": 0.3861842155456543,
+    "test_macro_f1": 0.353440523147583,
+    "dataset": "actor",
+    "variant": "plainNodefuse_channel_HopOperator",
+    "split": 1,
+    "split_hash": "b5f679fd53e82f78c93e053e6bd0905831ca0c2c305855b1c5f72a6a1969d109",
+    "seed": 43,
+    "config": "ModelConfig(hidden_channels=512, learning_rate=0.001, spectral_learning_rate=0.0005, gate_lr_multiplier=0.25, weight_decay=0.0, hops=1, layers=1, patience=100, normalization='layer', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.0, hidden_dropout=0.8, classifier_dropout=0.9, fusion='projected', row_normalize_features=False)",
+    "max_epochs": 2000,
+    "aux_parameters": 327619,
+    "shuffle_seed": null
+  },
+  {
+    "best_epoch": 23,
+    "best_val_accuracy": 0.3815789520740509,
+    "epochs": 123,
+    "training_seconds": 13.664216899999929,
+    "orbit_operator": {
+      "weights": {
+        "A^1": 0.37671175599098206,
+        "A^2": 0.31143397092819214,
+        "A^3": 0.3118542432785034
+      },
+      "covered": 7600,
+      "mean_active": 2.999999761581421,
+      "mean_gate": 0.5595147609710693,
+      "mean_tv_from_uniform": 0.04337843134999275,
+      "correction_norm_ratio": 0.0057141524739563465
+    },
+    "test_accuracy": 0.39342108368873596,
+    "test_macro_f1": 0.3535095453262329,
+    "dataset": "actor",
+    "variant": "plainNodefuse_channel_HopOperator",
+    "split": 2,
+    "split_hash": "20a17014fe71268c1c4c184711d50b2ef0c63214108581482937e5209b36788c",
+    "seed": 44,
+    "config": "ModelConfig(hidden_channels=512, learning_rate=0.001, spectral_learning_rate=0.0005, gate_lr_multiplier=0.25, weight_decay=0.0, hops=1, layers=1, patience=100, normalization='layer', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.0, hidden_dropout=0.8, classifier_dropout=0.9, fusion='projected', row_normalize_features=False)",
+    "max_epochs": 2000,
+    "aux_parameters": 327619,
+    "shuffle_seed": null
+  },
+  {
+    "best_epoch": 24,
+    "best_val_accuracy": 0.3799342215061188,
+    "epochs": 124,
+    "training_seconds": 13.789799299999913,
+    "orbit_operator": {
+      "weights": {
+        "A^1": 0.3813018500804901,
+        "A^2": 0.3089750409126282,
+        "A^3": 0.3097231388092041
+      },
+      "covered": 7600,
+      "mean_active": 2.999999761581421,
+      "mean_gate": 0.5266008377075195,
+      "mean_tv_from_uniform": 0.04796851426362991,
+      "correction_norm_ratio": 0.011044647544622421
+    },
+    "test_accuracy": 0.3611842393875122,
+    "test_macro_f1": 0.33383360505104065,
+    "dataset": "actor",
+    "variant": "plainNodefuse_channel_HopOperator",
+    "split": 3,
+    "split_hash": "78c8c378ea33736a835dbbf880219a34d816eed40784a7f754ccc4b67163a86a",
+    "seed": 45,
+    "config": "ModelConfig(hidden_channels=512, learning_rate=0.001, spectral_learning_rate=0.0005, gate_lr_multiplier=0.25, weight_decay=0.0, hops=1, layers=1, patience=100, normalization='layer', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.0, hidden_dropout=0.8, classifier_dropout=0.9, fusion='projected', row_normalize_features=False)",
+    "max_epochs": 2000,
+    "aux_parameters": 327619,
+    "shuffle_seed": null
+  },
+  {
+    "best_epoch": 20,
+    "best_val_accuracy": 0.39391449093818665,
+    "epochs": 120,
+    "training_seconds": 13.36749009999994,
+    "orbit_operator": {
+      "weights": {
+        "A^1": 0.360188752412796,
+        "A^2": 0.32046207785606384,
+        "A^3": 0.31934916973114014
+      },
+      "covered": 7600,
+      "mean_active": 2.999999761581421,
+      "mean_gate": 0.5197588801383972,
+      "mean_tv_from_uniform": 0.02685541845858097,
+      "correction_norm_ratio": 0.002971768146380782
+    },
+    "test_accuracy": 0.3855263292789459,
+    "test_macro_f1": 0.3632003962993622,
+    "dataset": "actor",
+    "variant": "plainNodefuse_channel_HopOperator",
+    "split": 4,
+    "split_hash": "0dcd61cc68b45bfd5ce49b829fe129497fdbbdad1d6c2fd98b0318240d668ffc",
+    "seed": 46,
+    "config": "ModelConfig(hidden_channels=512, learning_rate=0.001, spectral_learning_rate=0.0005, gate_lr_multiplier=0.25, weight_decay=0.0, hops=1, layers=1, patience=100, normalization='layer', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.0, hidden_dropout=0.8, classifier_dropout=0.9, fusion='projected', row_normalize_features=False)",
+    "max_epochs": 2000,
+    "aux_parameters": 327619,
+    "shuffle_seed": null
+  },
+  {
+    "best_epoch": 22,
+    "best_val_accuracy": 0.38856908679008484,
+    "epochs": 122,
+    "training_seconds": 13.778051300000016,
+    "orbit_operator": {
+      "weights": {
+        "A^1": 0.3700205683708191,
+        "A^2": 0.31489643454551697,
+        "A^3": 0.31508299708366394
+      },
+      "covered": 7600,
+      "mean_active": 2.999999761581421,
+      "mean_gate": 0.5504856705665588,
+      "mean_tv_from_uniform": 0.03668744117021561,
+      "correction_norm_ratio": 0.022246956825256348
+    },
+    "test_accuracy": 0.3750000298023224,
+    "test_macro_f1": 0.35219070315361023,
+    "dataset": "actor",
+    "variant": "plainNodefuse_channel_HopOperator",
+    "split": 5,
+    "split_hash": "b544fb2279d1aa17f3ce3ce4a42add256f805074712cd2152a37ce1cd5c9b6ee",
+    "seed": 47,
+    "config": "ModelConfig(hidden_channels=512, learning_rate=0.001, spectral_learning_rate=0.0005, gate_lr_multiplier=0.25, weight_decay=0.0, hops=1, layers=1, patience=100, normalization='layer', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.0, hidden_dropout=0.8, classifier_dropout=0.9, fusion='projected', row_normalize_features=False)",
+    "max_epochs": 2000,
+    "aux_parameters": 327619,
+    "shuffle_seed": null
+  },
+  {
+    "best_epoch": 20,
+    "best_val_accuracy": 0.38898026943206787,
+    "epochs": 120,
+    "training_seconds": 13.496962100000019,
+    "orbit_operator": {
+      "weights": {
+        "A^1": 0.3674733340740204,
+        "A^2": 0.31602388620376587,
+        "A^3": 0.31650277972221375
+      },
+      "covered": 7600,
+      "mean_active": 2.999999761581421,
+      "mean_gate": 0.5157520771026611,
+      "mean_tv_from_uniform": 0.03414001315832138,
+      "correction_norm_ratio": 0.005084705539047718
+    },
+    "test_accuracy": 0.3815789520740509,
+    "test_macro_f1": 0.3428204655647278,
+    "dataset": "actor",
+    "variant": "plainNodefuse_channel_HopOperator",
+    "split": 6,
+    "split_hash": "a3be404e9f405a659c59c875f3726bb67d33b52822103c9605b00841925ecec0",
+    "seed": 48,
+    "config": "ModelConfig(hidden_channels=512, learning_rate=0.001, spectral_learning_rate=0.0005, gate_lr_multiplier=0.25, weight_decay=0.0, hops=1, layers=1, patience=100, normalization='layer', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.0, hidden_dropout=0.8, classifier_dropout=0.9, fusion='projected', row_normalize_features=False)",
+    "max_epochs": 2000,
+    "aux_parameters": 327619,
+    "shuffle_seed": null
+  },
+  {
+    "best_epoch": 20,
+    "best_val_accuracy": 0.3996710479259491,
+    "epochs": 120,
+    "training_seconds": 13.38277549999998,
+    "orbit_operator": {
+      "weights": {
+        "A^1": 0.3660135865211487,
+        "A^2": 0.3181779384613037,
+        "A^3": 0.31580850481987
+      },
+      "covered": 7600,
+      "mean_active": 2.999999761581421,
+      "mean_gate": 0.5165404081344604,
+      "mean_tv_from_uniform": 0.032680265605449677,
+      "correction_norm_ratio": 0.006376007106155157
+    },
+    "test_accuracy": 0.3572368621826172,
+    "test_macro_f1": 0.3312039375305176,
+    "dataset": "actor",
+    "variant": "plainNodefuse_channel_HopOperator",
+    "split": 7,
+    "split_hash": "c0e390237d4f2ddb960701f38fde44329f92ce0b676ff556fac3d19b8ece1bee",
+    "seed": 49,
+    "config": "ModelConfig(hidden_channels=512, learning_rate=0.001, spectral_learning_rate=0.0005, gate_lr_multiplier=0.25, weight_decay=0.0, hops=1, layers=1, patience=100, normalization='layer', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.0, hidden_dropout=0.8, classifier_dropout=0.9, fusion='projected', row_normalize_features=False)",
+    "max_epochs": 2000,
+    "aux_parameters": 327619,
+    "shuffle_seed": null
+  },
+  {
+    "best_epoch": 20,
+    "best_val_accuracy": 0.37458881735801697,
+    "epochs": 120,
+    "training_seconds": 13.387070799999947,
+    "orbit_operator": {
+      "weights": {
+        "A^1": 0.36892345547676086,
+        "A^2": 0.3154239058494568,
+        "A^3": 0.31565263867378235
+      },
+      "covered": 7600,
+      "mean_active": 2.999999761581421,
+      "mean_gate": 0.5134029388427734,
+      "mean_tv_from_uniform": 0.03559013083577156,
+      "correction_norm_ratio": 0.005770167801529169
+    },
+    "test_accuracy": 0.38223686814308167,
+    "test_macro_f1": 0.3550037741661072,
+    "dataset": "actor",
+    "variant": "plainNodefuse_channel_HopOperator",
+    "split": 8,
+    "split_hash": "13f934ccc393fe88e1b4613a586a7baba67e7e1a68e43790b02185448efb8db7",
+    "seed": 50,
+    "config": "ModelConfig(hidden_channels=512, learning_rate=0.001, spectral_learning_rate=0.0005, gate_lr_multiplier=0.25, weight_decay=0.0, hops=1, layers=1, patience=100, normalization='layer', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.0, hidden_dropout=0.8, classifier_dropout=0.9, fusion='projected', row_normalize_features=False)",
+    "max_epochs": 2000,
+    "aux_parameters": 327619,
+    "shuffle_seed": null
+  },
+  {
+    "best_epoch": 20,
+    "best_val_accuracy": 0.3856907784938812,
+    "epochs": 120,
+    "training_seconds": 13.770732500000008,
+    "orbit_operator": {
+      "weights": {
+        "A^1": 0.36891311407089233,
+        "A^2": 0.3155723810195923,
+        "A^3": 0.3155145049095154
+      },
+      "covered": 7600,
+      "mean_active": 2.999999761581421,
+      "mean_gate": 0.5376554131507874,
+      "mean_tv_from_uniform": 0.035579804331064224,
+      "correction_norm_ratio": 0.005634726025164127
+    },
+    "test_accuracy": 0.38223686814308167,
+    "test_macro_f1": 0.35686829686164856,
+    "dataset": "actor",
+    "variant": "plainNodefuse_channel_HopOperator",
+    "split": 9,
+    "split_hash": "cc82ebeb42606dda6b4089f38819876d1d5153bd7a0d8538a6585d9e76daf0b4",
+    "seed": 51,
+    "config": "ModelConfig(hidden_channels=512, learning_rate=0.001, spectral_learning_rate=0.0005, gate_lr_multiplier=0.25, weight_decay=0.0, hops=1, layers=1, patience=100, normalization='layer', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.0, hidden_dropout=0.8, classifier_dropout=0.9, fusion='projected', row_normalize_features=False)",
+    "max_epochs": 2000,
+    "aux_parameters": 327619,
+    "shuffle_seed": null
+  }
+]
