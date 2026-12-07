@@ -25,6 +25,7 @@ from models.reconstruction import (
     UndirectedEdgeReconstruction,
 )
 from models.topology import TopologyData, load_topology
+from models.orbit import FourCycleBias, FourCycleCounts
 from utils import (  
     accuracy,
     choose_device,
@@ -52,13 +53,18 @@ TOPOLOGY_POSITION_VARIANTS = (TOPOLOGY_FUSION_VARIANT, GRAPH_PAE_VARIANT)
 # Mask ratio and reference weight for the gradient calibration pilot.
 GRAPH_PAE_SETTINGS = {"chameleon": (0.25, 0.01), "actor": (0.25, 0.01), "squirrel": (0.5, 0.001)}
 TOPOLOGY_VERSION = "distance_rbf_scaled_residual_v2"
+ORBIT_VARIANTS = {
+    "plainNodefuse_channel_C4Count": "count",
+    "plainNodefuse_channel_C4Orbit": "orbit",
+    "plainNodefuse_channel_C4Shuffle": "shuffle",
+}
 VARIANTS = (
     "plain",
     "plainNodefuse",
     "plain_reconstruction",
     "plainNodefuse_channel",
     "plainNodefuse_channel_reconstruction",
-) + TOPOLOGY_POSITION_VARIANTS + STRUCTURE_VARIANTS
+) + TOPOLOGY_POSITION_VARIANTS + STRUCTURE_VARIANTS + tuple(ORBIT_VARIANTS)
 PROJECT_ROOT = Path(__file__).resolve().parent
 TOPOLOGY_CACHE = PROJECT_ROOT / "topology_cache"
 
@@ -125,6 +131,7 @@ def fit(
     rec_weight: float = 0.,
     rec_sampling: str = "uniform",
     evaluate_test: bool = True,
+    final_test_only: bool = False,
     position_weight: float | None = None,
     noise_eta: float = 0.25,
     huber_beta: float = 0.1,
@@ -134,6 +141,7 @@ def fit(
 ) -> Dict[str, object]:
     seed_everything(seed)
     evaluate_test = evaluate_test and not mechanism_check
+    monitor_test = evaluate_test and not final_test_only
     optimizer = model.make_optimizer()
     reconstruction = None
     edge_reconstruction = None
@@ -213,7 +221,7 @@ def fit(
             stage = f"epoch_{epoch + 1}" if epoch + 1 in (1, 10, 50) else None
             eval_logits = _evaluation_logits(model, data, fusion_ratios, stage)
             validation = accuracy(eval_logits, data.y, masks[1])
-            if evaluate_test:
+            if monitor_test:
                 test = accuracy(eval_logits, data.y, masks[2])
                 if test > best_test_value:
                     best_test_value = test
@@ -225,7 +233,7 @@ def fit(
                 )
                 if position_loss is not None:
                     rec_info += f" | Pos: {position_loss.item():.4f}"
-                test_info = f" | Test: {test:.2%} | Best Test: {best_test_value:.2%}" if evaluate_test else ""
+                test_info = f" | Test: {test:.2%} | Best Test: {best_test_value:.2%}" if monitor_test else ""
                 print(
                     f"Epoch [{epoch + 1}/{max_epochs}] | "
                     f"Loss: {loss.item():.4f}"
@@ -253,12 +261,16 @@ def fit(
         "epochs": epoch + 1,
         "training_seconds": time.perf_counter() - started,
     }
-    if evaluate_test or position_model is not None:
+    orbit_bias = getattr(model.blocks[-1].mixer.base, "orbit_bias", None)
+    if evaluate_test or position_model is not None or orbit_bias is not None:
         best_logits = _evaluation_logits(model, data, fusion_ratios, "best_validation")
+    if orbit_bias is not None:
+        metrics["four_cycle"] = orbit_bias.diagnostics()
     if evaluate_test:
         with torch.no_grad():
-            metrics["best_test_accuracy"] = best_test_value
-            metrics["best_test_epoch"] = best_test_epoch
+            if monitor_test:
+                metrics["best_test_accuracy"] = best_test_value
+                metrics["best_test_epoch"] = best_test_epoch
             metrics["test_accuracy"] = accuracy(best_logits, data.y, masks[2])
             metrics["test_macro_f1"] = macro_f1(best_logits, data.y, masks[2])
     if edge_reconstruction is not None:
@@ -321,9 +333,21 @@ def fit(
 
 def build_variant(
     name, data, device, variant, *, config=None, topology_data: TopologyData | None = None,
+    orbit_counts=None, seed=42, c4_limit=0.2, shuffle_seed=None,
 ):
     if config is None:
         config = MODEL_SETTINGS[name]
+
+    if variant in ORBIT_VARIANTS:
+        if config.hops != 1 or config.layers < 1:
+            raise ValueError("C4 fusion requires zero-hop and one-hop inputs and at least one block.")
+        if orbit_counts is None:
+            orbit_counts = FourCycleCounts.from_edges(data.edge_index, data.num_nodes)
+        features, metadata = orbit_counts.inputs(ORBIT_VARIANTS[variant], seed if shuffle_seed is None else shuffle_seed)
+        model = GraphFusionModel(data.num_features, data.num_classes, config, spectral=False,
+                                 fusion_mode="plainNodefuse_channel", cache_name=name)
+        model.blocks[-1].mixer.base.orbit_bias = FourCycleBias(features, metadata, c4_limit)
+        return model.to(device)
 
     if variant in TOPOLOGY_POSITION_VARIANTS:
         if topology_data is None:
@@ -396,6 +420,10 @@ def parse_args(argv=None) -> argparse.Namespace:
         "--datasets", nargs="+", choices=("toy",) + DATASETS, default=["chameleon"]
     )
     parser.add_argument("--device", default="cuda:0")
+    parser.add_argument("--c4-limit", type=float, default=0.2, help="C4 one-hop logit bias limit.")
+    parser.add_argument("--c4-shuffle-offset", type=int, default=0, help="Add to the split seed for the C4 permutation only.")
+    parser.add_argument("--final-test-only", action="store_true",
+                        help="Evaluate test metrics only at the validation-selected checkpoint.")
     parser.add_argument("--max-epochs", type=int, help="Default: 50 for a mechanism check, otherwise 2000.")
     parser.add_argument("--splits", type=int, nargs="+", choices=range(10),
                         help="Fixed split indices. Default: 0 for a mechanism check, otherwise 0 through 9.")
@@ -512,6 +540,8 @@ def main() -> None:
         dataset_result = {"records": []}
 
         data = load_graph(name)
+        orbit_counts = (FourCycleCounts.from_edges(data.edge_index, data.num_nodes)
+                        if args.variant in ORBIT_VARIANTS else None)
         topology_data = None
         if args.variant in TOPOLOGY_POSITION_VARIANTS:
             topology_data = load_topology(
@@ -534,6 +564,8 @@ def main() -> None:
 
             model = build_variant(
                 name, data, device, args.variant, config=config, topology_data=topology_data,
+                orbit_counts=orbit_counts, seed=seed,
+                c4_limit=args.c4_limit, shuffle_seed=seed + args.c4_shuffle_offset,
             )
 
             record = fit(
@@ -551,6 +583,7 @@ def main() -> None:
                 gradient_target=args.gradient_target,
                 mechanism_check=args.mechanism_check,
                 evaluate_test=not args.mechanism_check,
+                final_test_only=args.final_test_only,
             )  # record 就是一次实验的结果记录[一次split]
 
             record.update(

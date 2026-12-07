@@ -1,0 +1,23 @@
+{
+  "chameleon": {
+    "undirected_four_cycles_with_or_without_chords": 5624499,
+    "induced_diamonds": 919098,
+    "four_cliques": 1547142,
+    "induced_cycles": 63975,
+    "degree_count_spearman": 0.73601412418942
+  },
+  "actor": {
+    "undirected_four_cycles_with_or_without_chords": 69397,
+    "induced_diamonds": 19250,
+    "four_cliques": 847,
+    "induced_cycles": 47606,
+    "degree_count_spearman": 0.8343501487393631
+  },
+  "squirrel": {
+    "undirected_four_cycles_with_or_without_chords": 247050205,
+    "induced_diamonds": 44485205,
+    "four_cliques": 67050280,
+    "induced_cycles": 1414160,
+    "degree_count_spearman": 0.9096293346158636
+  }
+}

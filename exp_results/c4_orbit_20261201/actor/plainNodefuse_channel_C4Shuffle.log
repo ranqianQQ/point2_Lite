@@ -1,0 +1,33 @@
+Microsoft Visual C++ Redistributable is not installed, this may lead to the DLL load failure.
+                 It can be downloaded at https://aka.ms/vs/16/release/vc_redist.x64.exe
+Epoch [50/2000] | Loss: 0.4604 | Val: 36.10%
+Epoch [100/2000] | Loss: 0.0427 | Val: 34.17%
+actor 0 [变体名字：plainNodefuse_channel_C4Shuffle] test=0.3875
+Epoch [50/2000] | Loss: 0.4960 | Val: 34.38%
+Epoch [100/2000] | Loss: 0.0423 | Val: 33.06%
+actor 1 [变体名字：plainNodefuse_channel_C4Shuffle] test=0.3868
+Epoch [50/2000] | Loss: 0.4889 | Val: 36.18%
+Epoch [100/2000] | Loss: 0.0441 | Val: 34.50%
+actor 2 [变体名字：plainNodefuse_channel_C4Shuffle] test=0.3941
+Epoch [50/2000] | Loss: 0.4529 | Val: 36.35%
+Epoch [100/2000] | Loss: 0.0349 | Val: 33.92%
+actor 3 [变体名字：plainNodefuse_channel_C4Shuffle] test=0.3520
+Epoch [50/2000] | Loss: 0.4651 | Val: 34.17%
+Epoch [100/2000] | Loss: 0.0412 | Val: 33.59%
+actor 4 [变体名字：plainNodefuse_channel_C4Shuffle] test=0.3842
+Epoch [50/2000] | Loss: 0.4210 | Val: 36.27%
+Epoch [100/2000] | Loss: 0.0363 | Val: 35.28%
+actor 5 [变体名字：plainNodefuse_channel_C4Shuffle] test=0.3763
+Epoch [50/2000] | Loss: 0.4869 | Val: 36.68%
+Epoch [100/2000] | Loss: 0.0478 | Val: 34.58%
+actor 6 [变体名字：plainNodefuse_channel_C4Shuffle] test=0.3803
+Epoch [50/2000] | Loss: 0.4306 | Val: 36.18%
+Epoch [100/2000] | Loss: 0.0375 | Val: 34.99%
+actor 7 [变体名字：plainNodefuse_channel_C4Shuffle] test=0.3632
+Epoch [50/2000] | Loss: 0.4858 | Val: 34.21%
+Epoch [100/2000] | Loss: 0.0436 | Val: 33.59%
+actor 8 [变体名字：plainNodefuse_channel_C4Shuffle] test=0.3822
+Epoch [50/2000] | Loss: 0.4926 | Val: 36.06%
+Epoch [100/2000] | Loss: 0.0432 | Val: 35.20%
+actor 9 [变体名字：plainNodefuse_channel_C4Shuffle] test=0.3803
+actor 汇总结果已保存到 backbone.txt

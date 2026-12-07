@@ -1,0 +1,41 @@
+[
+  {
+    "best_epoch": 89,
+    "best_val_accuracy": 0.875,
+    "epochs": 189,
+    "training_seconds": 9.63176820000001,
+    "dataset": "wisconsin",
+    "split": 0,
+    "seed": 42,
+    "split_hash": "235f6c5e8cc608eb0d3bb47979feff607545c5d35e9871ab5717b0f0f3bf4dbd",
+    "config": "ModelConfig(hidden_channels=32, learning_rate=0.01, spectral_learning_rate=0.01, gate_lr_multiplier=1.0, weight_decay=0.0005, hops=1, layers=1, patience=100, normalization='none', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.41, hidden_dropout=0.41, classifier_dropout=0.41, fusion='projected', row_normalize_features=False)",
+    "limit": 0.2,
+    "mode": "base"
+  },
+  {
+    "best_epoch": 234,
+    "best_val_accuracy": 0.8125,
+    "epochs": 334,
+    "training_seconds": 16.797618299999954,
+    "dataset": "wisconsin",
+    "split": 1,
+    "seed": 43,
+    "split_hash": "e58e4578c3dde54b82e376832f125686ea033853192f364b157324328fb2ee50",
+    "config": "ModelConfig(hidden_channels=32, learning_rate=0.01, spectral_learning_rate=0.01, gate_lr_multiplier=1.0, weight_decay=0.0005, hops=1, layers=1, patience=100, normalization='none', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.41, hidden_dropout=0.41, classifier_dropout=0.41, fusion='projected', row_normalize_features=False)",
+    "limit": 0.2,
+    "mode": "base"
+  },
+  {
+    "best_epoch": 266,
+    "best_val_accuracy": 0.887499988079071,
+    "epochs": 366,
+    "training_seconds": 19.440585499999997,
+    "dataset": "wisconsin",
+    "split": 2,
+    "seed": 44,
+    "split_hash": "f940e697fbc0ddfbdad6e97a7ef17ebaaf597d3de2d25adb3f060617f319abc4",
+    "config": "ModelConfig(hidden_channels=32, learning_rate=0.01, spectral_learning_rate=0.01, gate_lr_multiplier=1.0, weight_decay=0.0005, hops=1, layers=1, patience=100, normalization='none', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.41, hidden_dropout=0.41, classifier_dropout=0.41, fusion='projected', row_normalize_features=False)",
+    "limit": 0.2,
+    "mode": "base"
+  }
+]

@@ -1,0 +1,91 @@
+Microsoft Visual C++ Redistributable is not installed, this may lead to the DLL load failure.
+                 It can be downloaded at https://aka.ms/vs/16/release/vc_redist.x64.exe
+Epoch [50/2000] | Loss: 1.3681 | Val: 37.89%
+Epoch [100/2000] | Loss: 1.1718 | Val: 39.65%
+Epoch [150/2000] | Loss: 1.0980 | Val: 40.00%
+Epoch [200/2000] | Loss: 1.0183 | Val: 43.51%
+Epoch [250/2000] | Loss: 0.8913 | Val: 44.91%
+Epoch [300/2000] | Loss: 0.9239 | Val: 41.75%
+Epoch [350/2000] | Loss: 0.8034 | Val: 44.21%
+Epoch [400/2000] | Loss: 0.8119 | Val: 46.32%
+Epoch [450/2000] | Loss: 0.8437 | Val: 42.46%
+Epoch [500/2000] | Loss: 0.7486 | Val: 46.32%
+Epoch [550/2000] | Loss: 0.7059 | Val: 43.16%
+chameleon test_count_shuffle_1042_0.2 0
+Epoch [50/2000] | Loss: 1.3883 | Val: 35.44%
+Epoch [100/2000] | Loss: 1.2807 | Val: 42.46%
+Epoch [150/2000] | Loss: 1.1526 | Val: 44.91%
+Epoch [200/2000] | Loss: 1.0628 | Val: 46.32%
+Epoch [250/2000] | Loss: 0.9670 | Val: 45.96%
+Epoch [300/2000] | Loss: 1.0407 | Val: 49.12%
+Epoch [350/2000] | Loss: 0.9498 | Val: 48.42%
+Epoch [400/2000] | Loss: 0.8855 | Val: 48.42%
+Epoch [450/2000] | Loss: 0.8407 | Val: 47.02%
+Epoch [500/2000] | Loss: 0.9026 | Val: 47.02%
+chameleon test_count_shuffle_1042_0.2 1
+Epoch [50/2000] | Loss: 1.4096 | Val: 37.54%
+Epoch [100/2000] | Loss: 1.2304 | Val: 52.28%
+Epoch [150/2000] | Loss: 1.1164 | Val: 50.18%
+Epoch [200/2000] | Loss: 1.0231 | Val: 48.42%
+Epoch [250/2000] | Loss: 1.0358 | Val: 45.96%
+chameleon test_count_shuffle_1042_0.2 2
+Epoch [50/2000] | Loss: 1.3900 | Val: 38.25%
+Epoch [100/2000] | Loss: 1.3990 | Val: 36.84%
+Epoch [150/2000] | Loss: 1.3744 | Val: 37.19%
+Epoch [200/2000] | Loss: 1.3486 | Val: 40.35%
+Epoch [250/2000] | Loss: 1.3420 | Val: 38.60%
+Epoch [300/2000] | Loss: 1.3939 | Val: 40.00%
+Epoch [350/2000] | Loss: 1.3201 | Val: 38.60%
+chameleon test_count_shuffle_1042_0.2 3
+Epoch [50/2000] | Loss: 1.4256 | Val: 39.30%
+Epoch [100/2000] | Loss: 1.4031 | Val: 36.49%
+Epoch [150/2000] | Loss: 1.1918 | Val: 46.32%
+Epoch [200/2000] | Loss: 1.1380 | Val: 44.56%
+Epoch [250/2000] | Loss: 1.1126 | Val: 41.40%
+Epoch [300/2000] | Loss: 1.0336 | Val: 43.16%
+chameleon test_count_shuffle_1042_0.2 4
+Epoch [50/2000] | Loss: 1.3939 | Val: 40.70%
+Epoch [100/2000] | Loss: 1.2594 | Val: 41.75%
+Epoch [150/2000] | Loss: 1.1299 | Val: 44.91%
+Epoch [200/2000] | Loss: 1.0960 | Val: 43.16%
+Epoch [250/2000] | Loss: 1.0169 | Val: 42.11%
+Epoch [300/2000] | Loss: 0.9940 | Val: 40.35%
+chameleon test_count_shuffle_1042_0.2 5
+Epoch [50/2000] | Loss: 1.3576 | Val: 40.00%
+Epoch [100/2000] | Loss: 1.1736 | Val: 38.95%
+Epoch [150/2000] | Loss: 1.1208 | Val: 47.72%
+Epoch [200/2000] | Loss: 1.0652 | Val: 47.37%
+Epoch [250/2000] | Loss: 0.9847 | Val: 47.37%
+Epoch [300/2000] | Loss: 0.9964 | Val: 47.72%
+Epoch [350/2000] | Loss: 0.9055 | Val: 47.02%
+Epoch [400/2000] | Loss: 0.9072 | Val: 45.96%
+chameleon test_count_shuffle_1042_0.2 6
+Epoch [50/2000] | Loss: 1.4170 | Val: 40.70%
+Epoch [100/2000] | Loss: 1.3017 | Val: 46.67%
+Epoch [150/2000] | Loss: 1.1630 | Val: 47.72%
+Epoch [200/2000] | Loss: 1.0745 | Val: 48.07%
+Epoch [250/2000] | Loss: 0.9997 | Val: 50.88%
+Epoch [300/2000] | Loss: 0.9453 | Val: 52.63%
+Epoch [350/2000] | Loss: 0.8812 | Val: 50.88%
+Epoch [400/2000] | Loss: 0.8884 | Val: 48.42%
+Epoch [450/2000] | Loss: 0.8870 | Val: 51.23%
+chameleon test_count_shuffle_1042_0.2 7
+Epoch [50/2000] | Loss: 1.4025 | Val: 41.05%
+Epoch [100/2000] | Loss: 1.3838 | Val: 38.25%
+Epoch [150/2000] | Loss: 1.2084 | Val: 44.91%
+Epoch [200/2000] | Loss: 1.2061 | Val: 48.77%
+Epoch [250/2000] | Loss: 1.0782 | Val: 47.02%
+Epoch [300/2000] | Loss: 0.9776 | Val: 52.28%
+Epoch [350/2000] | Loss: 0.9505 | Val: 50.18%
+Epoch [400/2000] | Loss: 0.8886 | Val: 49.82%
+Epoch [450/2000] | Loss: 0.8931 | Val: 51.23%
+chameleon test_count_shuffle_1042_0.2 8
+Epoch [50/2000] | Loss: 1.3745 | Val: 37.54%
+Epoch [100/2000] | Loss: 1.2743 | Val: 43.51%
+Epoch [150/2000] | Loss: 1.1346 | Val: 41.05%
+Epoch [200/2000] | Loss: 1.0589 | Val: 42.81%
+Epoch [250/2000] | Loss: 1.0503 | Val: 47.37%
+Epoch [300/2000] | Loss: 0.9399 | Val: 41.75%
+Epoch [350/2000] | Loss: 0.8710 | Val: 41.75%
+Epoch [400/2000] | Loss: 0.8261 | Val: 41.05%
+chameleon test_count_shuffle_1042_0.2 9

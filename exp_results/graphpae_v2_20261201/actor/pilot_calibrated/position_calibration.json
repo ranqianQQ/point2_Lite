@@ -1,0 +1,16 @@
+{
+  "topology_version": "distance_rbf_scaled_residual_v2",
+  "datasets": {
+    "actor": {
+      "position_weight": 0.022630963483965108,
+      "noise_eta": 0.25,
+      "huber_beta": 0.1,
+      "config": "ModelConfig(hidden_channels=512, learning_rate=0.001, spectral_learning_rate=0.0005, gate_lr_multiplier=0.25, weight_decay=0.0, hops=1, layers=1, patience=100, normalization='layer', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.0, hidden_dropout=0.8, classifier_dropout=0.9, fusion='projected', row_normalize_features=False)",
+      "splits": [
+        0
+      ],
+      "gradient_target": 0.2,
+      "diagnostics": "actor_plainNodefuse_channel_GraphPAE/backbone18-54-24.json"
+    }
+  }
+}

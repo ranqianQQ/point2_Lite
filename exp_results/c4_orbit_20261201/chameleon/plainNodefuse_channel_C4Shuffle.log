@@ -1,0 +1,86 @@
+Microsoft Visual C++ Redistributable is not installed, this may lead to the DLL load failure.
+                 It can be downloaded at https://aka.ms/vs/16/release/vc_redist.x64.exe
+Epoch [50/2000] | Loss: 1.4032 | Val: 37.54%
+Epoch [100/2000] | Loss: 1.3391 | Val: 37.89%
+Epoch [150/2000] | Loss: 1.2186 | Val: 40.00%
+Epoch [200/2000] | Loss: 1.0992 | Val: 41.05%
+Epoch [250/2000] | Loss: 0.9925 | Val: 46.32%
+Epoch [300/2000] | Loss: 0.9380 | Val: 43.16%
+Epoch [350/2000] | Loss: 0.9521 | Val: 44.21%
+Epoch [400/2000] | Loss: 0.8585 | Val: 45.61%
+chameleon 0 [变体名字：plainNodefuse_channel_C4Shuffle] test=0.5393
+Epoch [50/2000] | Loss: 1.4126 | Val: 34.04%
+Epoch [100/2000] | Loss: 1.3487 | Val: 35.44%
+Epoch [150/2000] | Loss: 1.2205 | Val: 43.51%
+Epoch [200/2000] | Loss: 1.1287 | Val: 44.56%
+Epoch [250/2000] | Loss: 1.0889 | Val: 46.67%
+Epoch [300/2000] | Loss: 1.0069 | Val: 43.86%
+Epoch [350/2000] | Loss: 0.9491 | Val: 44.21%
+chameleon 1 [变体名字：plainNodefuse_channel_C4Shuffle] test=0.5112
+Epoch [50/2000] | Loss: 1.4186 | Val: 42.81%
+Epoch [100/2000] | Loss: 1.3754 | Val: 40.70%
+Epoch [150/2000] | Loss: 1.3530 | Val: 43.86%
+Epoch [200/2000] | Loss: 1.3653 | Val: 38.25%
+Epoch [250/2000] | Loss: 1.2605 | Val: 43.16%
+Epoch [300/2000] | Loss: 1.1814 | Val: 51.58%
+Epoch [350/2000] | Loss: 1.0950 | Val: 48.07%
+Epoch [400/2000] | Loss: 1.0757 | Val: 48.07%
+chameleon 2 [变体名字：plainNodefuse_channel_C4Shuffle] test=0.4944
+Epoch [50/2000] | Loss: 1.3983 | Val: 38.60%
+Epoch [100/2000] | Loss: 1.3807 | Val: 37.54%
+Epoch [150/2000] | Loss: 1.2589 | Val: 43.86%
+Epoch [200/2000] | Loss: 1.1298 | Val: 45.26%
+Epoch [250/2000] | Loss: 1.1232 | Val: 44.21%
+chameleon 3 [变体名字：plainNodefuse_channel_C4Shuffle] test=0.4270
+Epoch [50/2000] | Loss: 1.4251 | Val: 39.30%
+Epoch [100/2000] | Loss: 1.2948 | Val: 41.05%
+Epoch [150/2000] | Loss: 1.1727 | Val: 46.67%
+Epoch [200/2000] | Loss: 1.0800 | Val: 45.61%
+Epoch [250/2000] | Loss: 1.0347 | Val: 45.96%
+Epoch [300/2000] | Loss: 0.9227 | Val: 43.86%
+chameleon 4 [变体名字：plainNodefuse_channel_C4Shuffle] test=0.5449
+Epoch [50/2000] | Loss: 1.4192 | Val: 38.60%
+Epoch [100/2000] | Loss: 1.2262 | Val: 44.56%
+Epoch [150/2000] | Loss: 1.1312 | Val: 44.91%
+Epoch [200/2000] | Loss: 1.0659 | Val: 45.61%
+Epoch [250/2000] | Loss: 1.0346 | Val: 47.72%
+Epoch [300/2000] | Loss: 0.9061 | Val: 47.72%
+chameleon 5 [变体名字：plainNodefuse_channel_C4Shuffle] test=0.4663
+Epoch [50/2000] | Loss: 1.4171 | Val: 36.84%
+Epoch [100/2000] | Loss: 1.2099 | Val: 44.56%
+Epoch [150/2000] | Loss: 1.1134 | Val: 47.02%
+Epoch [200/2000] | Loss: 1.0596 | Val: 45.96%
+Epoch [250/2000] | Loss: 1.0115 | Val: 49.82%
+Epoch [300/2000] | Loss: 0.9377 | Val: 48.42%
+Epoch [350/2000] | Loss: 0.9605 | Val: 49.12%
+Epoch [400/2000] | Loss: 0.9158 | Val: 45.61%
+chameleon 6 [变体名字：plainNodefuse_channel_C4Shuffle] test=0.5618
+Epoch [50/2000] | Loss: 1.4187 | Val: 44.21%
+Epoch [100/2000] | Loss: 1.3220 | Val: 44.56%
+Epoch [150/2000] | Loss: 1.2190 | Val: 48.07%
+Epoch [200/2000] | Loss: 1.1191 | Val: 49.47%
+Epoch [250/2000] | Loss: 1.0179 | Val: 50.88%
+Epoch [300/2000] | Loss: 1.0048 | Val: 50.88%
+Epoch [350/2000] | Loss: 0.9404 | Val: 52.28%
+Epoch [400/2000] | Loss: 0.8987 | Val: 51.23%
+Epoch [450/2000] | Loss: 0.9291 | Val: 50.53%
+chameleon 7 [变体名字：plainNodefuse_channel_C4Shuffle] test=0.4213
+Epoch [50/2000] | Loss: 1.4162 | Val: 40.70%
+Epoch [100/2000] | Loss: 1.2950 | Val: 37.89%
+Epoch [150/2000] | Loss: 1.2069 | Val: 42.46%
+Epoch [200/2000] | Loss: 1.0779 | Val: 46.32%
+Epoch [250/2000] | Loss: 1.0066 | Val: 48.42%
+Epoch [300/2000] | Loss: 0.9318 | Val: 50.53%
+Epoch [350/2000] | Loss: 0.9486 | Val: 50.18%
+Epoch [400/2000] | Loss: 0.8623 | Val: 44.21%
+Epoch [450/2000] | Loss: 0.8223 | Val: 48.77%
+chameleon 8 [变体名字：plainNodefuse_channel_C4Shuffle] test=0.4719
+Epoch [50/2000] | Loss: 1.3735 | Val: 37.19%
+Epoch [100/2000] | Loss: 1.2105 | Val: 43.51%
+Epoch [150/2000] | Loss: 1.0972 | Val: 44.21%
+Epoch [200/2000] | Loss: 1.0126 | Val: 42.81%
+Epoch [250/2000] | Loss: 0.9945 | Val: 42.81%
+Epoch [300/2000] | Loss: 0.9561 | Val: 40.35%
+Epoch [350/2000] | Loss: 0.9200 | Val: 36.14%
+chameleon 9 [变体名字：plainNodefuse_channel_C4Shuffle] test=0.4663
+chameleon 汇总结果已保存到 backbone.txt

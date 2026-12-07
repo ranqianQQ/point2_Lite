@@ -1,0 +1,90 @@
+Microsoft Visual C++ Redistributable is not installed, this may lead to the DLL load failure.
+                 It can be downloaded at https://aka.ms/vs/16/release/vc_redist.x64.exe
+Epoch [50/2000] | Loss: 1.4081 | Val: 37.89%
+Epoch [100/2000] | Loss: 1.3569 | Val: 38.60%
+Epoch [150/2000] | Loss: 1.1985 | Val: 37.89%
+Epoch [200/2000] | Loss: 1.0694 | Val: 40.00%
+Epoch [250/2000] | Loss: 0.9913 | Val: 41.75%
+Epoch [300/2000] | Loss: 0.9361 | Val: 43.86%
+Epoch [350/2000] | Loss: 0.9405 | Val: 42.81%
+Epoch [400/2000] | Loss: 0.8517 | Val: 45.26%
+Epoch [450/2000] | Loss: 0.8325 | Val: 42.11%
+Epoch [500/2000] | Loss: 0.7830 | Val: 45.61%
+Epoch [550/2000] | Loss: 0.8517 | Val: 42.11%
+Epoch [600/2000] | Loss: 0.8034 | Val: 42.81%
+Epoch [650/2000] | Loss: 0.7374 | Val: 42.46%
+chameleon 0 [变体名字：plainNodefuse_channel_C4Count] test=0.5112
+Epoch [50/2000] | Loss: 1.4174 | Val: 33.68%
+Epoch [100/2000] | Loss: 1.3279 | Val: 37.19%
+Epoch [150/2000] | Loss: 1.1963 | Val: 41.40%
+Epoch [200/2000] | Loss: 1.1752 | Val: 44.56%
+Epoch [250/2000] | Loss: 1.1102 | Val: 45.61%
+Epoch [300/2000] | Loss: 1.0622 | Val: 44.21%
+Epoch [350/2000] | Loss: 0.9894 | Val: 44.56%
+chameleon 1 [变体名字：plainNodefuse_channel_C4Count] test=0.5281
+Epoch [50/2000] | Loss: 1.4204 | Val: 42.81%
+Epoch [100/2000] | Loss: 1.3741 | Val: 38.95%
+Epoch [150/2000] | Loss: 1.3315 | Val: 41.75%
+Epoch [200/2000] | Loss: 1.2484 | Val: 48.07%
+Epoch [250/2000] | Loss: 1.0628 | Val: 42.81%
+Epoch [300/2000] | Loss: 1.1028 | Val: 48.77%
+chameleon 2 [变体名字：plainNodefuse_channel_C4Count] test=0.4326
+Epoch [50/2000] | Loss: 1.3986 | Val: 38.25%
+Epoch [100/2000] | Loss: 1.3114 | Val: 44.21%
+Epoch [150/2000] | Loss: 1.1233 | Val: 45.61%
+Epoch [200/2000] | Loss: 1.0941 | Val: 44.91%
+Epoch [250/2000] | Loss: 1.1128 | Val: 44.91%
+Epoch [300/2000] | Loss: 1.0136 | Val: 44.91%
+Epoch [350/2000] | Loss: 0.9554 | Val: 44.91%
+Epoch [400/2000] | Loss: 0.9404 | Val: 45.61%
+Epoch [450/2000] | Loss: 0.8857 | Val: 45.96%
+chameleon 3 [变体名字：plainNodefuse_channel_C4Count] test=0.4663
+Epoch [50/2000] | Loss: 1.4251 | Val: 39.30%
+Epoch [100/2000] | Loss: 1.2559 | Val: 41.40%
+Epoch [150/2000] | Loss: 1.1426 | Val: 47.37%
+Epoch [200/2000] | Loss: 1.0453 | Val: 44.56%
+Epoch [250/2000] | Loss: 0.9674 | Val: 45.26%
+Epoch [300/2000] | Loss: 0.9282 | Val: 42.11%
+chameleon 4 [变体名字：plainNodefuse_channel_C4Count] test=0.5225
+Epoch [50/2000] | Loss: 1.4173 | Val: 38.25%
+Epoch [100/2000] | Loss: 1.2538 | Val: 42.11%
+Epoch [150/2000] | Loss: 1.1581 | Val: 45.61%
+Epoch [200/2000] | Loss: 1.0144 | Val: 42.46%
+Epoch [250/2000] | Loss: 0.9825 | Val: 44.91%
+chameleon 5 [变体名字：plainNodefuse_channel_C4Count] test=0.5056
+Epoch [50/2000] | Loss: 1.4209 | Val: 37.19%
+Epoch [100/2000] | Loss: 1.1953 | Val: 47.02%
+Epoch [150/2000] | Loss: 1.0901 | Val: 47.02%
+Epoch [200/2000] | Loss: 1.0001 | Val: 48.42%
+Epoch [250/2000] | Loss: 1.0095 | Val: 50.18%
+Epoch [300/2000] | Loss: 0.9284 | Val: 45.96%
+Epoch [350/2000] | Loss: 0.9292 | Val: 45.26%
+Epoch [400/2000] | Loss: 0.9148 | Val: 45.26%
+chameleon 6 [变体名字：plainNodefuse_channel_C4Count] test=0.5112
+Epoch [50/2000] | Loss: 1.4209 | Val: 44.21%
+Epoch [100/2000] | Loss: 1.2950 | Val: 40.00%
+Epoch [150/2000] | Loss: 1.1798 | Val: 47.72%
+Epoch [200/2000] | Loss: 1.1185 | Val: 47.37%
+Epoch [250/2000] | Loss: 1.0512 | Val: 49.47%
+Epoch [300/2000] | Loss: 0.9707 | Val: 47.72%
+Epoch [350/2000] | Loss: 0.9734 | Val: 52.28%
+chameleon 7 [变体名字：plainNodefuse_channel_C4Count] test=0.4494
+Epoch [50/2000] | Loss: 1.4181 | Val: 41.05%
+Epoch [100/2000] | Loss: 1.3597 | Val: 36.84%
+Epoch [150/2000] | Loss: 1.1409 | Val: 44.21%
+Epoch [200/2000] | Loss: 1.0709 | Val: 49.82%
+Epoch [250/2000] | Loss: 1.0137 | Val: 48.77%
+Epoch [300/2000] | Loss: 0.9168 | Val: 47.72%
+Epoch [350/2000] | Loss: 0.9021 | Val: 47.37%
+Epoch [400/2000] | Loss: 0.9102 | Val: 45.26%
+Epoch [450/2000] | Loss: 0.7643 | Val: 49.12%
+chameleon 8 [变体名字：plainNodefuse_channel_C4Count] test=0.4607
+Epoch [50/2000] | Loss: 1.3735 | Val: 36.84%
+Epoch [100/2000] | Loss: 1.2478 | Val: 42.81%
+Epoch [150/2000] | Loss: 1.1112 | Val: 42.46%
+Epoch [200/2000] | Loss: 1.0310 | Val: 42.46%
+Epoch [250/2000] | Loss: 0.9546 | Val: 42.11%
+Epoch [300/2000] | Loss: 0.9165 | Val: 43.86%
+Epoch [350/2000] | Loss: 0.8490 | Val: 44.21%
+chameleon 9 [变体名字：plainNodefuse_channel_C4Count] test=0.4157
+chameleon 汇总结果已保存到 backbone.txt

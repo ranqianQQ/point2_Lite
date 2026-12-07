@@ -1,0 +1,7 @@
+{
+  "nodes": 7600,
+  "edges": 26659,
+  "cycles": 47606,
+  "covered": 4065,
+  "config": "ModelConfig(hidden_channels=512, learning_rate=0.001, spectral_learning_rate=0.0005, gate_lr_multiplier=0.25, weight_decay=0.0, hops=1, layers=1, patience=100, normalization='layer', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.0, hidden_dropout=0.8, classifier_dropout=0.9, fusion='projected', row_normalize_features=False)"
+}

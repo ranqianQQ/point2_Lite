@@ -1,0 +1,104 @@
+Microsoft Visual C++ Redistributable is not installed, this may lead to the DLL load failure.
+                 It can be downloaded at https://aka.ms/vs/16/release/vc_redist.x64.exe
+Epoch [50/2000] | Loss: 1.4070 | Val: 36.84% | Test: 37.08% | Best Test: 39.89%
+Epoch [100/2000] | Loss: 1.3549 | Val: 37.19% | Test: 40.45% | Best Test: 40.45%
+Epoch [150/2000] | Loss: 1.2086 | Val: 38.95% | Test: 45.51% | Best Test: 47.19%
+Epoch [200/2000] | Loss: 1.1153 | Val: 41.05% | Test: 50.56% | Best Test: 54.49%
+Epoch [250/2000] | Loss: 1.0381 | Val: 44.91% | Test: 53.93% | Best Test: 55.62%
+Epoch [300/2000] | Loss: 0.9318 | Val: 41.75% | Test: 51.12% | Best Test: 56.18%
+Epoch [350/2000] | Loss: 0.9731 | Val: 43.16% | Test: 48.88% | Best Test: 56.18%
+Epoch [400/2000] | Loss: 0.8328 | Val: 45.61% | Test: 48.31% | Best Test: 56.18%
+Epoch [450/2000] | Loss: 0.8163 | Val: 41.75% | Test: 47.75% | Best Test: 56.18%
+Epoch [500/2000] | Loss: 0.8021 | Val: 44.56% | Test: 48.31% | Best Test: 56.18%
+Epoch [550/2000] | Loss: 0.8030 | Val: 41.40% | Test: 54.49% | Best Test: 56.18%
+Epoch [600/2000] | Loss: 0.7597 | Val: 41.75% | Test: 50.56% | Best Test: 56.18%
+chameleon 0 [变体名字：plainNodefuse_channel] test=0.4719
+Epoch [50/2000] | Loss: 1.4178 | Val: 34.39% | Test: 46.07% | Best Test: 47.75%
+Epoch [100/2000] | Loss: 1.3563 | Val: 35.44% | Test: 45.51% | Best Test: 50.56%
+Epoch [150/2000] | Loss: 1.2808 | Val: 39.65% | Test: 45.51% | Best Test: 51.12%
+Epoch [200/2000] | Loss: 1.1904 | Val: 46.67% | Test: 52.81% | Best Test: 55.06%
+Epoch [250/2000] | Loss: 1.1090 | Val: 47.37% | Test: 53.37% | Best Test: 55.62%
+Epoch [300/2000] | Loss: 1.0126 | Val: 44.91% | Test: 51.12% | Best Test: 55.62%
+Epoch [350/2000] | Loss: 0.9752 | Val: 45.26% | Test: 52.25% | Best Test: 55.62%
+chameleon 1 [变体名字：plainNodefuse_channel] test=0.5281
+Epoch [50/2000] | Loss: 1.4231 | Val: 43.86% | Test: 33.71% | Best Test: 34.83%
+Epoch [100/2000] | Loss: 1.3790 | Val: 44.91% | Test: 35.39% | Best Test: 35.96%
+Epoch [150/2000] | Loss: 1.2580 | Val: 47.72% | Test: 39.89% | Best Test: 39.89%
+Epoch [200/2000] | Loss: 1.1484 | Val: 44.91% | Test: 44.38% | Best Test: 46.07%
+Epoch [250/2000] | Loss: 1.0655 | Val: 47.37% | Test: 47.75% | Best Test: 47.75%
+Epoch [300/2000] | Loss: 1.0847 | Val: 48.07% | Test: 47.75% | Best Test: 50.56%
+Epoch [350/2000] | Loss: 1.0444 | Val: 46.67% | Test: 48.31% | Best Test: 50.56%
+chameleon 2 [变体名字：plainNodefuse_channel] test=0.4551
+Epoch [50/2000] | Loss: 1.3974 | Val: 38.25% | Test: 43.26% | Best Test: 43.26%
+Epoch [100/2000] | Loss: 1.3879 | Val: 39.65% | Test: 41.01% | Best Test: 43.26%
+Epoch [150/2000] | Loss: 1.2042 | Val: 42.11% | Test: 41.01% | Best Test: 46.07%
+Epoch [200/2000] | Loss: 1.0697 | Val: 45.61% | Test: 42.70% | Best Test: 46.07%
+Epoch [250/2000] | Loss: 1.0696 | Val: 47.37% | Test: 46.63% | Best Test: 47.75%
+Epoch [300/2000] | Loss: 1.0438 | Val: 46.67% | Test: 42.70% | Best Test: 49.44%
+Epoch [350/2000] | Loss: 0.9420 | Val: 45.26% | Test: 43.82% | Best Test: 49.44%
+Epoch [400/2000] | Loss: 0.9655 | Val: 48.42% | Test: 43.26% | Best Test: 49.44%
+Epoch [450/2000] | Loss: 0.9161 | Val: 46.67% | Test: 41.57% | Best Test: 49.44%
+Epoch [500/2000] | Loss: 0.9168 | Val: 47.72% | Test: 44.38% | Best Test: 49.44%
+Epoch [550/2000] | Loss: 0.8367 | Val: 47.72% | Test: 43.82% | Best Test: 49.44%
+chameleon 3 [变体名字：plainNodefuse_channel] test=0.4831
+Epoch [50/2000] | Loss: 1.4257 | Val: 40.00% | Test: 39.33% | Best Test: 40.45%
+Epoch [100/2000] | Loss: 1.2686 | Val: 43.51% | Test: 47.19% | Best Test: 49.44%
+Epoch [150/2000] | Loss: 1.1535 | Val: 47.02% | Test: 50.00% | Best Test: 53.93%
+Epoch [200/2000] | Loss: 1.0445 | Val: 42.81% | Test: 54.49% | Best Test: 56.18%
+Epoch [250/2000] | Loss: 0.9831 | Val: 43.86% | Test: 50.56% | Best Test: 56.18%
+chameleon 4 [变体名字：plainNodefuse_channel] test=0.5056
+Epoch [50/2000] | Loss: 1.4158 | Val: 39.30% | Test: 35.39% | Best Test: 39.89%
+Epoch [100/2000] | Loss: 1.2692 | Val: 42.81% | Test: 45.51% | Best Test: 46.63%
+Epoch [150/2000] | Loss: 1.1151 | Val: 45.26% | Test: 49.44% | Best Test: 52.81%
+Epoch [200/2000] | Loss: 1.0668 | Val: 45.26% | Test: 44.38% | Best Test: 52.81%
+Epoch [250/2000] | Loss: 1.0035 | Val: 46.67% | Test: 46.63% | Best Test: 52.81%
+Epoch [300/2000] | Loss: 0.9721 | Val: 45.26% | Test: 48.88% | Best Test: 52.81%
+Epoch [350/2000] | Loss: 0.9207 | Val: 47.72% | Test: 45.51% | Best Test: 52.81%
+Epoch [400/2000] | Loss: 0.8450 | Val: 45.26% | Test: 42.70% | Best Test: 52.81%
+Epoch [450/2000] | Loss: 0.8151 | Val: 45.26% | Test: 45.51% | Best Test: 52.81%
+Epoch [500/2000] | Loss: 0.8380 | Val: 46.67% | Test: 48.31% | Best Test: 52.81%
+Epoch [550/2000] | Loss: 0.8609 | Val: 49.47% | Test: 43.26% | Best Test: 52.81%
+Epoch [600/2000] | Loss: 0.8071 | Val: 48.07% | Test: 41.01% | Best Test: 52.81%
+chameleon 5 [变体名字：plainNodefuse_channel] test=0.4382
+Epoch [50/2000] | Loss: 1.4202 | Val: 36.49% | Test: 39.33% | Best Test: 43.26%
+Epoch [100/2000] | Loss: 1.1892 | Val: 45.26% | Test: 48.88% | Best Test: 52.81%
+Epoch [150/2000] | Loss: 1.0950 | Val: 47.72% | Test: 53.93% | Best Test: 56.74%
+Epoch [200/2000] | Loss: 1.0358 | Val: 45.96% | Test: 48.88% | Best Test: 56.74%
+Epoch [250/2000] | Loss: 1.0013 | Val: 48.07% | Test: 51.12% | Best Test: 56.74%
+Epoch [300/2000] | Loss: 0.9748 | Val: 51.23% | Test: 54.49% | Best Test: 57.30%
+chameleon 6 [变体名字：plainNodefuse_channel] test=0.5449
+Epoch [50/2000] | Loss: 1.4142 | Val: 43.16% | Test: 32.02% | Best Test: 34.27%
+Epoch [100/2000] | Loss: 1.3732 | Val: 45.96% | Test: 32.58% | Best Test: 34.27%
+Epoch [150/2000] | Loss: 1.2103 | Val: 49.12% | Test: 43.26% | Best Test: 44.94%
+Epoch [200/2000] | Loss: 1.1181 | Val: 44.91% | Test: 39.89% | Best Test: 47.75%
+Epoch [250/2000] | Loss: 1.0449 | Val: 51.23% | Test: 42.13% | Best Test: 47.75%
+Epoch [300/2000] | Loss: 1.0101 | Val: 50.18% | Test: 44.94% | Best Test: 47.75%
+Epoch [350/2000] | Loss: 0.9697 | Val: 49.82% | Test: 40.45% | Best Test: 47.75%
+Epoch [400/2000] | Loss: 0.9442 | Val: 50.53% | Test: 43.26% | Best Test: 47.75%
+Epoch [450/2000] | Loss: 0.9098 | Val: 53.33% | Test: 41.57% | Best Test: 47.75%
+Epoch [500/2000] | Loss: 0.8611 | Val: 51.58% | Test: 41.57% | Best Test: 47.75%
+Epoch [550/2000] | Loss: 0.8365 | Val: 52.98% | Test: 39.33% | Best Test: 47.75%
+Epoch [600/2000] | Loss: 0.8710 | Val: 53.68% | Test: 38.20% | Best Test: 47.75%
+Epoch [650/2000] | Loss: 0.8632 | Val: 50.18% | Test: 38.76% | Best Test: 47.75%
+Epoch [700/2000] | Loss: 0.8283 | Val: 51.93% | Test: 38.20% | Best Test: 47.75%
+Epoch [750/2000] | Loss: 0.7872 | Val: 51.23% | Test: 39.89% | Best Test: 47.75%
+chameleon 7 [变体名字：plainNodefuse_channel] test=0.4101
+Epoch [50/2000] | Loss: 1.4154 | Val: 41.40% | Test: 42.13% | Best Test: 43.26%
+Epoch [100/2000] | Loss: 1.3476 | Val: 38.25% | Test: 43.26% | Best Test: 44.94%
+Epoch [150/2000] | Loss: 1.1616 | Val: 47.02% | Test: 47.75% | Best Test: 48.88%
+Epoch [200/2000] | Loss: 1.0605 | Val: 48.77% | Test: 46.07% | Best Test: 50.00%
+Epoch [250/2000] | Loss: 1.0262 | Val: 45.96% | Test: 49.44% | Best Test: 52.81%
+Epoch [300/2000] | Loss: 0.9552 | Val: 50.53% | Test: 47.19% | Best Test: 52.81%
+Epoch [350/2000] | Loss: 0.8894 | Val: 48.77% | Test: 44.94% | Best Test: 52.81%
+Epoch [400/2000] | Loss: 0.8963 | Val: 44.91% | Test: 48.88% | Best Test: 52.81%
+Epoch [450/2000] | Loss: 0.8240 | Val: 48.77% | Test: 49.44% | Best Test: 52.81%
+chameleon 8 [变体名字：plainNodefuse_channel] test=0.4831
+Epoch [50/2000] | Loss: 1.3722 | Val: 36.14% | Test: 37.64% | Best Test: 38.76%
+Epoch [100/2000] | Loss: 1.2786 | Val: 42.11% | Test: 43.26% | Best Test: 44.38%
+Epoch [150/2000] | Loss: 1.1128 | Val: 40.00% | Test: 47.75% | Best Test: 49.44%
+Epoch [200/2000] | Loss: 1.0448 | Val: 43.16% | Test: 44.94% | Best Test: 50.56%
+Epoch [250/2000] | Loss: 0.9375 | Val: 47.37% | Test: 45.51% | Best Test: 51.12%
+Epoch [300/2000] | Loss: 0.9193 | Val: 42.81% | Test: 39.89% | Best Test: 51.12%
+Epoch [350/2000] | Loss: 0.8975 | Val: 44.91% | Test: 46.07% | Best Test: 51.12%
+chameleon 9 [变体名字：plainNodefuse_channel] test=0.4663
+chameleon 汇总结果已保存到 backbone.txt

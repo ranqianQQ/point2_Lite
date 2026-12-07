@@ -1,0 +1,102 @@
+Microsoft Visual C++ Redistributable is not installed, this may lead to the DLL load failure.
+                 It can be downloaded at https://aka.ms/vs/16/release/vc_redist.x64.exe
+Epoch [50/2000] | Loss: 0.0566 | Val: 83.79%
+Epoch [50/2000] | Loss: 0.0429 | Val: 84.67%
+Epoch [100/2000] | Loss: 0.0450 | Val: 84.92%
+Epoch [50/2000] | Loss: 0.0706 | Val: 85.18%
+Epoch [100/2000] | Loss: 0.0486 | Val: 86.06%
+cora validation_orbit_0.2_0 0.86809
+Epoch [50/2000] | Loss: 0.0573 | Val: 84.05%
+Epoch [50/2000] | Loss: 0.0432 | Val: 84.67%
+Epoch [50/2000] | Loss: 0.0718 | Val: 84.80%
+Epoch [100/2000] | Loss: 0.0459 | Val: 85.68%
+cora validation_orbit_0.1_0 0.86767
+Epoch [50/2000] | Loss: 0.0572 | Val: 84.30%
+Epoch [50/2000] | Loss: 0.0435 | Val: 84.30%
+Epoch [100/2000] | Loss: 0.0441 | Val: 85.68%
+Epoch [150/2000] | Loss: 0.0336 | Val: 85.68%
+Epoch [50/2000] | Loss: 0.0699 | Val: 84.92%
+cora validation_orbit_0.4_0 0.86851
+Epoch [50/2000] | Loss: 0.0566 | Val: 83.92%
+Epoch [50/2000] | Loss: 0.0435 | Val: 84.67%
+Epoch [100/2000] | Loss: 0.0442 | Val: 85.55%
+Epoch [150/2000] | Loss: 0.0372 | Val: 86.06%
+Epoch [50/2000] | Loss: 0.0723 | Val: 85.55%
+Epoch [50/2000] | Loss: 0.0439 | Val: 85.05%
+Epoch [50/2000] | Loss: 0.0666 | Val: 85.43%
+Epoch [50/2000] | Loss: 0.0498 | Val: 86.06%
+Epoch [50/2000] | Loss: 0.0522 | Val: 87.19%
+Epoch [50/2000] | Loss: 0.0730 | Val: 86.06%
+Epoch [50/2000] | Loss: 0.0564 | Val: 84.80%
+Epoch [100/2000] | Loss: 0.0399 | Val: 85.18%
+Epoch [50/2000] | Loss: 0.0567 | Val: 84.42%
+cora final_base_0.2_0 0.86734
+Epoch [50/2000] | Loss: 0.0572 | Val: 84.05%
+Epoch [50/2000] | Loss: 0.0438 | Val: 84.67%
+Epoch [100/2000] | Loss: 0.0428 | Val: 85.68%
+Epoch [50/2000] | Loss: 0.0704 | Val: 85.30%
+Epoch [50/2000] | Loss: 0.0438 | Val: 85.43%
+Epoch [50/2000] | Loss: 0.0666 | Val: 85.55%
+Epoch [100/2000] | Loss: 0.0386 | Val: 85.30%
+Epoch [50/2000] | Loss: 0.0506 | Val: 85.93%
+Epoch [50/2000] | Loss: 0.0552 | Val: 87.06%
+Epoch [50/2000] | Loss: 0.0701 | Val: 86.31%
+Epoch [100/2000] | Loss: 0.0387 | Val: 86.56%
+Epoch [150/2000] | Loss: 0.0297 | Val: 84.92%
+Epoch [50/2000] | Loss: 0.0538 | Val: 84.80%
+Epoch [50/2000] | Loss: 0.0586 | Val: 84.05%
+cora final_count_0.4_0 0.86847
+Epoch [50/2000] | Loss: 0.0572 | Val: 84.30%
+Epoch [50/2000] | Loss: 0.0435 | Val: 84.30%
+Epoch [100/2000] | Loss: 0.0441 | Val: 85.68%
+Epoch [150/2000] | Loss: 0.0336 | Val: 85.68%
+Epoch [50/2000] | Loss: 0.0699 | Val: 84.92%
+Epoch [50/2000] | Loss: 0.0468 | Val: 85.30%
+Epoch [50/2000] | Loss: 0.0665 | Val: 85.30%
+Epoch [100/2000] | Loss: 0.0376 | Val: 85.30%
+Epoch [150/2000] | Loss: 0.0325 | Val: 84.30%
+Epoch [50/2000] | Loss: 0.0504 | Val: 85.68%
+Epoch [50/2000] | Loss: 0.0528 | Val: 86.68%
+Epoch [50/2000] | Loss: 0.0677 | Val: 86.68%
+Epoch [100/2000] | Loss: 0.0368 | Val: 86.06%
+Epoch [150/2000] | Loss: 0.0285 | Val: 84.67%
+Epoch [50/2000] | Loss: 0.0561 | Val: 84.92%
+Epoch [50/2000] | Loss: 0.0605 | Val: 84.05%
+cora final_orbit_0.4_0 0.86822
+Epoch [50/2000] | Loss: 0.0557 | Val: 84.55%
+Epoch [50/2000] | Loss: 0.0432 | Val: 84.42%
+Epoch [100/2000] | Loss: 0.0464 | Val: 86.06%
+Epoch [50/2000] | Loss: 0.0712 | Val: 84.55%
+Epoch [100/2000] | Loss: 0.0442 | Val: 85.80%
+Epoch [50/2000] | Loss: 0.0465 | Val: 85.55%
+Epoch [50/2000] | Loss: 0.0653 | Val: 85.05%
+Epoch [100/2000] | Loss: 0.0459 | Val: 84.92%
+Epoch [150/2000] | Loss: 0.0327 | Val: 84.05%
+Epoch [50/2000] | Loss: 0.0516 | Val: 85.55%
+Epoch [50/2000] | Loss: 0.0538 | Val: 86.81%
+Epoch [50/2000] | Loss: 0.0674 | Val: 86.56%
+Epoch [100/2000] | Loss: 0.0400 | Val: 86.43%
+Epoch [150/2000] | Loss: 0.0277 | Val: 85.55%
+Epoch [50/2000] | Loss: 0.0583 | Val: 85.30%
+Epoch [50/2000] | Loss: 0.0600 | Val: 84.30%
+cora final_shuffle_0.4_0 0.86847
+Epoch [50/2000] | Loss: 0.0566 | Val: 83.79%
+Epoch [50/2000] | Loss: 0.0429 | Val: 84.67%
+Epoch [100/2000] | Loss: 0.0450 | Val: 84.92%
+Epoch [50/2000] | Loss: 0.0706 | Val: 85.18%
+Epoch [100/2000] | Loss: 0.0486 | Val: 86.06%
+Epoch [50/2000] | Loss: 0.0441 | Val: 85.43%
+Epoch [50/2000] | Loss: 0.0645 | Val: 85.43%
+Epoch [100/2000] | Loss: 0.0413 | Val: 85.43%
+Epoch [150/2000] | Loss: 0.0281 | Val: 84.30%
+Epoch [200/2000] | Loss: 0.0349 | Val: 84.42%
+Epoch [50/2000] | Loss: 0.0518 | Val: 85.68%
+Epoch [50/2000] | Loss: 0.0525 | Val: 86.68%
+Epoch [50/2000] | Loss: 0.0701 | Val: 86.18%
+Epoch [100/2000] | Loss: 0.0396 | Val: 86.56%
+Epoch [150/2000] | Loss: 0.0307 | Val: 84.67%
+Epoch [50/2000] | Loss: 0.0534 | Val: 84.67%
+Epoch [100/2000] | Loss: 0.0433 | Val: 85.43%
+Epoch [50/2000] | Loss: 0.0564 | Val: 84.42%
+cora final_orbit_0.2_0 0.86859
+DONE cora

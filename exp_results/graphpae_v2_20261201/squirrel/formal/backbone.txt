@@ -1,0 +1,9 @@
+Date: 2026-12-01 19:06:39
+Dataset: squirrel
+Variant: plainNodefuse_channel
+Sampling: none
+Rec Weight: 0
+Val-selected Test: 43.10% ± 2.54%
+Val-selected Test Macro-F1: 35.35% ± 4.01%
+n=10
+

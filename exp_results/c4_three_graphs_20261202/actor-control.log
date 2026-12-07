@@ -1,0 +1,32 @@
+Microsoft Visual C++ Redistributable is not installed, this may lead to the DLL load failure.
+                 It can be downloaded at https://aka.ms/vs/16/release/vc_redist.x64.exe
+Epoch [50/2000] | Loss: 0.5015 | Val: 36.27%
+Epoch [100/2000] | Loss: 0.0478 | Val: 35.12%
+actor test_count_shuffle_1042_0.2 0
+Epoch [50/2000] | Loss: 0.5091 | Val: 35.03%
+Epoch [100/2000] | Loss: 0.0487 | Val: 32.61%
+actor test_count_shuffle_1042_0.2 1
+Epoch [50/2000] | Loss: 0.4233 | Val: 36.31%
+Epoch [100/2000] | Loss: 0.0334 | Val: 34.95%
+actor test_count_shuffle_1042_0.2 2
+Epoch [50/2000] | Loss: 0.4925 | Val: 36.39%
+Epoch [100/2000] | Loss: 0.0331 | Val: 33.31%
+actor test_count_shuffle_1042_0.2 3
+Epoch [50/2000] | Loss: 0.4040 | Val: 33.92%
+Epoch [100/2000] | Loss: 0.0358 | Val: 33.31%
+actor test_count_shuffle_1042_0.2 4
+Epoch [50/2000] | Loss: 0.5128 | Val: 36.27%
+Epoch [100/2000] | Loss: 0.0479 | Val: 35.98%
+actor test_count_shuffle_1042_0.2 5
+Epoch [50/2000] | Loss: 0.5059 | Val: 35.65%
+Epoch [100/2000] | Loss: 0.0434 | Val: 34.70%
+actor test_count_shuffle_1042_0.2 6
+Epoch [50/2000] | Loss: 0.5005 | Val: 35.65%
+Epoch [100/2000] | Loss: 0.0448 | Val: 34.38%
+actor test_count_shuffle_1042_0.2 7
+Epoch [50/2000] | Loss: 0.5234 | Val: 34.70%
+Epoch [100/2000] | Loss: 0.0494 | Val: 33.10%
+actor test_count_shuffle_1042_0.2 8
+Epoch [50/2000] | Loss: 0.5175 | Val: 36.14%
+Epoch [100/2000] | Loss: 0.0551 | Val: 35.40%
+actor test_count_shuffle_1042_0.2 9

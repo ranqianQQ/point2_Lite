@@ -1,0 +1,28 @@
+{
+  "dataset": "cora",
+  "device": "cuda:0",
+  "config": "ModelConfig(hidden_channels=64, learning_rate=0.005, spectral_learning_rate=0.005, gate_lr_multiplier=1.0, weight_decay=0.0005, hops=1, layers=1, patience=60, normalization='layer', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.5, hidden_dropout=0.5, classifier_dropout=0.5, fusion='projected', row_normalize_features=False)",
+  "grid": {
+    "0.2": 0.8680904507637024,
+    "0.1": 0.8676716685295105,
+    "0.4": 0.8685092131296793
+  },
+  "selected": 0.4,
+  "pilot_splits": [
+    0,
+    1,
+    2
+  ],
+  "tie_order": [
+    0.2,
+    0.1,
+    0.4
+  ],
+  "nodes": 2708,
+  "edges": 5278,
+  "chordless_cycles": 1536,
+  "covered_nodes": 1125,
+  "shuffle_seed": 42,
+  "eligible_nodes": 593,
+  "changed_nodes": 303
+}

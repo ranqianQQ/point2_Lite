@@ -1,0 +1,559 @@
+Microsoft Visual C++ Redistributable is not installed, this may lead to the DLL load failure.
+                 It can be downloaded at https://aka.ms/vs/16/release/vc_redist.x64.exe
+Epoch [50/2000] | Loss: 1.2533 | Val: 34.18%
+Epoch [100/2000] | Loss: 1.1903 | Val: 38.54%
+Epoch [150/2000] | Loss: 1.1197 | Val: 38.68%
+Epoch [200/2000] | Loss: 1.0505 | Val: 38.82%
+Epoch [250/2000] | Loss: 1.0667 | Val: 37.13%
+Epoch [300/2000] | Loss: 0.9761 | Val: 34.46%
+squirrel test_base_42_0.2 0
+Epoch [50/2000] | Loss: 1.2304 | Val: 42.62%
+Epoch [100/2000] | Loss: 1.1668 | Val: 43.74%
+Epoch [150/2000] | Loss: 1.0835 | Val: 35.16%
+Epoch [200/2000] | Loss: 1.0378 | Val: 31.36%
+Epoch [250/2000] | Loss: 1.0104 | Val: 30.24%
+squirrel test_base_42_0.2 1
+Epoch [50/2000] | Loss: 1.2037 | Val: 39.94%
+Epoch [100/2000] | Loss: 1.1771 | Val: 41.49%
+Epoch [150/2000] | Loss: 1.0735 | Val: 41.77%
+Epoch [200/2000] | Loss: 1.0415 | Val: 40.65%
+Epoch [250/2000] | Loss: 1.0203 | Val: 37.27%
+Epoch [300/2000] | Loss: 1.0152 | Val: 36.15%
+squirrel test_base_42_0.2 2
+Epoch [50/2000] | Loss: 1.2649 | Val: 42.90%
+Epoch [100/2000] | Loss: 1.1652 | Val: 39.80%
+Epoch [150/2000] | Loss: 1.1233 | Val: 37.69%
+Epoch [200/2000] | Loss: 1.0455 | Val: 33.33%
+Epoch [250/2000] | Loss: 1.0169 | Val: 32.77%
+squirrel test_base_42_0.2 3
+Epoch [50/2000] | Loss: 1.2035 | Val: 42.33%
+Epoch [100/2000] | Loss: 1.1349 | Val: 42.62%
+Epoch [150/2000] | Loss: 1.0835 | Val: 36.71%
+Epoch [200/2000] | Loss: 1.0142 | Val: 34.88%
+Epoch [250/2000] | Loss: 0.9593 | Val: 36.01%
+squirrel test_base_42_0.2 4
+Epoch [50/2000] | Loss: 1.2342 | Val: 39.24%
+Epoch [100/2000] | Loss: 1.1851 | Val: 39.52%
+Epoch [150/2000] | Loss: 1.0808 | Val: 42.19%
+Epoch [200/2000] | Loss: 1.0753 | Val: 39.80%
+Epoch [250/2000] | Loss: 1.0649 | Val: 33.05%
+Epoch [300/2000] | Loss: 1.0641 | Val: 32.49%
+squirrel test_base_42_0.2 5
+Epoch [50/2000] | Loss: 1.2689 | Val: 41.77%
+Epoch [100/2000] | Loss: 1.1945 | Val: 48.24%
+Epoch [150/2000] | Loss: 1.1230 | Val: 36.71%
+Epoch [200/2000] | Loss: 1.0447 | Val: 38.12%
+Epoch [250/2000] | Loss: 1.0113 | Val: 36.15%
+squirrel test_base_42_0.2 6
+Epoch [50/2000] | Loss: 1.2095 | Val: 43.18%
+Epoch [100/2000] | Loss: 1.1199 | Val: 36.29%
+Epoch [150/2000] | Loss: 1.0699 | Val: 32.77%
+Epoch [200/2000] | Loss: 1.0099 | Val: 35.58%
+Epoch [250/2000] | Loss: 1.0004 | Val: 28.97%
+squirrel test_base_42_0.2 7
+Epoch [50/2000] | Loss: 1.2120 | Val: 32.07%
+Epoch [100/2000] | Loss: 1.1903 | Val: 35.02%
+Epoch [150/2000] | Loss: 1.0878 | Val: 36.15%
+Epoch [200/2000] | Loss: 1.0325 | Val: 35.86%
+Epoch [250/2000] | Loss: 1.0008 | Val: 33.61%
+Epoch [300/2000] | Loss: 1.0073 | Val: 33.47%
+Epoch [350/2000] | Loss: 0.9811 | Val: 34.04%
+squirrel test_base_42_0.2 8
+Epoch [50/2000] | Loss: 1.2679 | Val: 42.62%
+Epoch [100/2000] | Loss: 1.1644 | Val: 38.82%
+Epoch [150/2000] | Loss: 1.0845 | Val: 29.96%
+Epoch [200/2000] | Loss: 1.0837 | Val: 29.68%
+Epoch [250/2000] | Loss: 1.0118 | Val: 29.82%
+squirrel test_base_42_0.2 9
+Epoch [50/2000] | Loss: 1.2570 | Val: 34.32%
+Epoch [100/2000] | Loss: 1.2007 | Val: 37.69%
+Epoch [150/2000] | Loss: 1.1256 | Val: 40.65%
+Epoch [200/2000] | Loss: 1.0771 | Val: 37.13%
+Epoch [250/2000] | Loss: 1.0465 | Val: 36.57%
+Epoch [300/2000] | Loss: 0.9782 | Val: 33.33%
+squirrel test_count_42_0.2 0
+Epoch [50/2000] | Loss: 1.2461 | Val: 42.62%
+Epoch [100/2000] | Loss: 1.1394 | Val: 38.96%
+Epoch [150/2000] | Loss: 1.0807 | Val: 32.07%
+Epoch [200/2000] | Loss: 1.0304 | Val: 27.57%
+Epoch [250/2000] | Loss: 1.0327 | Val: 28.55%
+squirrel test_count_42_0.2 1
+Epoch [50/2000] | Loss: 1.2124 | Val: 37.83%
+Epoch [100/2000] | Loss: 1.1512 | Val: 39.66%
+Epoch [150/2000] | Loss: 1.0781 | Val: 41.49%
+Epoch [200/2000] | Loss: 1.0218 | Val: 38.82%
+Epoch [250/2000] | Loss: 1.0252 | Val: 33.61%
+Epoch [300/2000] | Loss: 0.9989 | Val: 39.38%
+squirrel test_count_42_0.2 2
+Epoch [50/2000] | Loss: 1.2720 | Val: 42.90%
+Epoch [100/2000] | Loss: 1.1709 | Val: 43.46%
+Epoch [150/2000] | Loss: 1.1140 | Val: 42.33%
+Epoch [200/2000] | Loss: 1.0755 | Val: 37.55%
+Epoch [250/2000] | Loss: 1.0471 | Val: 31.22%
+squirrel test_count_42_0.2 3
+Epoch [50/2000] | Loss: 1.2023 | Val: 44.16%
+Epoch [100/2000] | Loss: 1.1531 | Val: 43.60%
+Epoch [150/2000] | Loss: 1.0740 | Val: 39.94%
+Epoch [200/2000] | Loss: 0.9885 | Val: 35.02%
+squirrel test_count_42_0.2 4
+Epoch [50/2000] | Loss: 1.2431 | Val: 38.40%
+Epoch [100/2000] | Loss: 1.1885 | Val: 39.66%
+Epoch [150/2000] | Loss: 1.0962 | Val: 41.77%
+Epoch [200/2000] | Loss: 1.0596 | Val: 39.52%
+Epoch [250/2000] | Loss: 1.0594 | Val: 34.74%
+Epoch [300/2000] | Loss: 1.0452 | Val: 34.18%
+Epoch [350/2000] | Loss: 1.0096 | Val: 31.22%
+squirrel test_count_42_0.2 5
+Epoch [50/2000] | Loss: 1.2492 | Val: 46.41%
+Epoch [100/2000] | Loss: 1.1529 | Val: 40.37%
+Epoch [150/2000] | Loss: 1.1046 | Val: 36.71%
+Epoch [200/2000] | Loss: 1.0219 | Val: 34.32%
+Epoch [250/2000] | Loss: 1.0200 | Val: 33.76%
+squirrel test_count_42_0.2 6
+Epoch [50/2000] | Loss: 1.2392 | Val: 42.33%
+Epoch [100/2000] | Loss: 1.1192 | Val: 41.07%
+Epoch [150/2000] | Loss: 1.0728 | Val: 33.19%
+Epoch [200/2000] | Loss: 1.0337 | Val: 31.93%
+Epoch [250/2000] | Loss: 0.9869 | Val: 31.36%
+squirrel test_count_42_0.2 7
+Epoch [50/2000] | Loss: 1.2163 | Val: 32.35%
+Epoch [100/2000] | Loss: 1.1827 | Val: 34.74%
+Epoch [150/2000] | Loss: 1.0906 | Val: 36.29%
+Epoch [200/2000] | Loss: 1.0148 | Val: 36.99%
+Epoch [250/2000] | Loss: 1.0002 | Val: 35.02%
+Epoch [300/2000] | Loss: 1.0363 | Val: 30.80%
+Epoch [350/2000] | Loss: 1.0122 | Val: 33.19%
+squirrel test_count_42_0.2 8
+Epoch [50/2000] | Loss: 1.2682 | Val: 42.76%
+Epoch [100/2000] | Loss: 1.1632 | Val: 38.40%
+Epoch [150/2000] | Loss: 1.1133 | Val: 30.38%
+Epoch [200/2000] | Loss: 1.1100 | Val: 28.97%
+Epoch [250/2000] | Loss: 0.9836 | Val: 29.96%
+squirrel test_count_42_0.2 9
+Epoch [50/2000] | Loss: 1.2599 | Val: 34.46%
+Epoch [100/2000] | Loss: 1.1995 | Val: 35.44%
+Epoch [150/2000] | Loss: 1.1307 | Val: 40.51%
+Epoch [200/2000] | Loss: 1.0664 | Val: 38.40%
+Epoch [250/2000] | Loss: 1.0465 | Val: 38.12%
+Epoch [300/2000] | Loss: 1.0158 | Val: 36.15%
+Epoch [350/2000] | Loss: 0.9663 | Val: 31.93%
+squirrel test_orbit_42_0.2 0
+Epoch [50/2000] | Loss: 1.2292 | Val: 41.77%
+Epoch [100/2000] | Loss: 1.1499 | Val: 37.13%
+Epoch [150/2000] | Loss: 1.0689 | Val: 31.50%
+Epoch [200/2000] | Loss: 1.0433 | Val: 28.41%
+Epoch [250/2000] | Loss: 1.0216 | Val: 25.60%
+squirrel test_orbit_42_0.2 1
+Epoch [50/2000] | Loss: 1.2170 | Val: 38.26%
+Epoch [100/2000] | Loss: 1.1568 | Val: 41.77%
+Epoch [150/2000] | Loss: 1.0806 | Val: 38.40%
+Epoch [200/2000] | Loss: 1.0191 | Val: 36.99%
+Epoch [250/2000] | Loss: 1.0214 | Val: 37.69%
+squirrel test_orbit_42_0.2 2
+Epoch [50/2000] | Loss: 1.2588 | Val: 41.91%
+Epoch [100/2000] | Loss: 1.1429 | Val: 42.90%
+Epoch [150/2000] | Loss: 1.0973 | Val: 39.80%
+Epoch [200/2000] | Loss: 1.0589 | Val: 35.02%
+Epoch [250/2000] | Loss: 1.0763 | Val: 31.22%
+squirrel test_orbit_42_0.2 3
+Epoch [50/2000] | Loss: 1.2056 | Val: 43.60%
+Epoch [100/2000] | Loss: 1.1415 | Val: 41.35%
+Epoch [150/2000] | Loss: 1.0713 | Val: 38.96%
+Epoch [200/2000] | Loss: 1.0108 | Val: 34.88%
+Epoch [250/2000] | Loss: 0.9510 | Val: 35.30%
+squirrel test_orbit_42_0.2 4
+Epoch [50/2000] | Loss: 1.2404 | Val: 38.82%
+Epoch [100/2000] | Loss: 1.1696 | Val: 40.08%
+Epoch [150/2000] | Loss: 1.0826 | Val: 42.48%
+Epoch [200/2000] | Loss: 1.0583 | Val: 39.66%
+Epoch [250/2000] | Loss: 1.0449 | Val: 35.72%
+Epoch [300/2000] | Loss: 1.0427 | Val: 36.43%
+squirrel test_orbit_42_0.2 5
+Epoch [50/2000] | Loss: 1.2797 | Val: 46.55%
+Epoch [100/2000] | Loss: 1.1919 | Val: 47.12%
+Epoch [150/2000] | Loss: 1.0905 | Val: 38.40%
+Epoch [200/2000] | Loss: 1.0352 | Val: 39.94%
+Epoch [250/2000] | Loss: 1.0398 | Val: 31.93%
+squirrel test_orbit_42_0.2 6
+Epoch [50/2000] | Loss: 1.2254 | Val: 42.33%
+Epoch [100/2000] | Loss: 1.1180 | Val: 38.68%
+Epoch [150/2000] | Loss: 1.0970 | Val: 36.57%
+Epoch [200/2000] | Loss: 1.0116 | Val: 33.05%
+Epoch [250/2000] | Loss: 0.9935 | Val: 31.79%
+squirrel test_orbit_42_0.2 7
+Epoch [50/2000] | Loss: 1.2093 | Val: 33.90%
+Epoch [100/2000] | Loss: 1.1653 | Val: 35.44%
+Epoch [150/2000] | Loss: 1.0954 | Val: 36.29%
+Epoch [200/2000] | Loss: 1.0482 | Val: 37.69%
+Epoch [250/2000] | Loss: 1.0265 | Val: 36.71%
+Epoch [300/2000] | Loss: 0.9826 | Val: 32.07%
+Epoch [350/2000] | Loss: 0.9935 | Val: 33.61%
+squirrel test_orbit_42_0.2 8
+Epoch [50/2000] | Loss: 1.2604 | Val: 40.51%
+Epoch [100/2000] | Loss: 1.1565 | Val: 34.88%
+Epoch [150/2000] | Loss: 1.0840 | Val: 27.71%
+Epoch [200/2000] | Loss: 1.0527 | Val: 26.16%
+squirrel test_orbit_42_0.2 9
+Epoch [50/2000] | Loss: 1.2600 | Val: 34.18%
+Epoch [100/2000] | Loss: 1.2206 | Val: 37.55%
+Epoch [150/2000] | Loss: 1.1364 | Val: 37.55%
+Epoch [200/2000] | Loss: 1.0625 | Val: 37.97%
+Epoch [250/2000] | Loss: 1.0054 | Val: 37.83%
+Epoch [300/2000] | Loss: 0.9815 | Val: 34.60%
+squirrel test_shuffle_42_0.2 0
+Epoch [50/2000] | Loss: 1.2417 | Val: 43.18%
+Epoch [100/2000] | Loss: 1.1443 | Val: 41.63%
+Epoch [150/2000] | Loss: 1.0863 | Val: 36.15%
+Epoch [200/2000] | Loss: 1.0615 | Val: 29.82%
+Epoch [250/2000] | Loss: 1.0273 | Val: 31.79%
+squirrel test_shuffle_42_0.2 1
+Epoch [50/2000] | Loss: 1.2166 | Val: 38.26%
+Epoch [100/2000] | Loss: 1.1324 | Val: 41.63%
+Epoch [150/2000] | Loss: 1.0735 | Val: 42.05%
+Epoch [200/2000] | Loss: 1.0217 | Val: 35.86%
+Epoch [250/2000] | Loss: 1.0152 | Val: 37.55%
+Epoch [300/2000] | Loss: 1.0275 | Val: 39.38%
+squirrel test_shuffle_42_0.2 2
+Epoch [50/2000] | Loss: 1.2649 | Val: 40.37%
+Epoch [100/2000] | Loss: 1.1404 | Val: 43.04%
+Epoch [150/2000] | Loss: 1.1110 | Val: 40.79%
+Epoch [200/2000] | Loss: 1.0395 | Val: 33.05%
+Epoch [250/2000] | Loss: 1.0553 | Val: 31.22%
+squirrel test_shuffle_42_0.2 3
+Epoch [50/2000] | Loss: 1.2065 | Val: 43.74%
+Epoch [100/2000] | Loss: 1.1294 | Val: 42.19%
+Epoch [150/2000] | Loss: 1.0785 | Val: 39.94%
+Epoch [200/2000] | Loss: 1.0112 | Val: 35.30%
+squirrel test_shuffle_42_0.2 4
+Epoch [50/2000] | Loss: 1.2361 | Val: 38.68%
+Epoch [100/2000] | Loss: 1.1829 | Val: 39.66%
+Epoch [150/2000] | Loss: 1.0942 | Val: 40.65%
+Epoch [200/2000] | Loss: 1.0562 | Val: 37.69%
+Epoch [250/2000] | Loss: 1.0470 | Val: 34.46%
+Epoch [300/2000] | Loss: 1.0292 | Val: 34.18%
+Epoch [350/2000] | Loss: 0.9813 | Val: 29.96%
+squirrel test_shuffle_42_0.2 5
+Epoch [50/2000] | Loss: 1.2613 | Val: 46.55%
+Epoch [100/2000] | Loss: 1.2118 | Val: 36.15%
+Epoch [150/2000] | Loss: 1.0818 | Val: 38.12%
+Epoch [200/2000] | Loss: 1.0324 | Val: 34.18%
+squirrel test_shuffle_42_0.2 6
+Epoch [50/2000] | Loss: 1.2184 | Val: 41.91%
+Epoch [100/2000] | Loss: 1.1624 | Val: 42.19%
+Epoch [150/2000] | Loss: 1.0569 | Val: 37.69%
+Epoch [200/2000] | Loss: 0.9982 | Val: 31.36%
+Epoch [250/2000] | Loss: 0.9935 | Val: 28.97%
+squirrel test_shuffle_42_0.2 7
+Epoch [50/2000] | Loss: 1.2098 | Val: 33.19%
+Epoch [100/2000] | Loss: 1.1687 | Val: 35.30%
+Epoch [150/2000] | Loss: 1.0975 | Val: 35.72%
+Epoch [200/2000] | Loss: 1.0203 | Val: 35.02%
+Epoch [250/2000] | Loss: 1.0407 | Val: 36.57%
+Epoch [300/2000] | Loss: 1.0254 | Val: 33.19%
+Epoch [350/2000] | Loss: 0.9803 | Val: 33.05%
+squirrel test_shuffle_42_0.2 8
+Epoch [50/2000] | Loss: 1.2554 | Val: 39.52%
+Epoch [100/2000] | Loss: 1.1728 | Val: 31.79%
+Epoch [150/2000] | Loss: 1.1043 | Val: 27.71%
+Epoch [200/2000] | Loss: 1.0824 | Val: 24.05%
+squirrel test_shuffle_42_0.2 9
+Epoch [50/2000] | Loss: 1.2447 | Val: 33.90%
+Epoch [100/2000] | Loss: 1.1792 | Val: 35.58%
+Epoch [150/2000] | Loss: 1.1031 | Val: 42.05%
+Epoch [200/2000] | Loss: 1.0385 | Val: 39.24%
+Epoch [250/2000] | Loss: 1.0303 | Val: 40.08%
+Epoch [300/2000] | Loss: 1.0198 | Val: 35.16%
+squirrel test_count_shuffle_42_0.2 0
+Epoch [50/2000] | Loss: 1.2244 | Val: 42.90%
+Epoch [100/2000] | Loss: 1.1454 | Val: 41.49%
+Epoch [150/2000] | Loss: 1.1079 | Val: 35.86%
+Epoch [200/2000] | Loss: 1.0442 | Val: 30.80%
+Epoch [250/2000] | Loss: 1.0369 | Val: 30.24%
+squirrel test_count_shuffle_42_0.2 1
+Epoch [50/2000] | Loss: 1.2263 | Val: 38.26%
+Epoch [100/2000] | Loss: 1.1422 | Val: 39.38%
+Epoch [150/2000] | Loss: 1.0647 | Val: 40.93%
+Epoch [200/2000] | Loss: 1.0158 | Val: 38.68%
+Epoch [250/2000] | Loss: 1.0102 | Val: 38.12%
+Epoch [300/2000] | Loss: 0.9825 | Val: 39.10%
+squirrel test_count_shuffle_42_0.2 2
+Epoch [50/2000] | Loss: 1.2723 | Val: 43.74%
+Epoch [100/2000] | Loss: 1.1308 | Val: 42.19%
+Epoch [150/2000] | Loss: 1.0947 | Val: 38.26%
+Epoch [200/2000] | Loss: 1.0394 | Val: 30.52%
+Epoch [250/2000] | Loss: 1.0272 | Val: 31.50%
+squirrel test_count_shuffle_42_0.2 3
+Epoch [50/2000] | Loss: 1.2103 | Val: 45.01%
+Epoch [100/2000] | Loss: 1.1409 | Val: 42.76%
+Epoch [150/2000] | Loss: 1.0627 | Val: 37.69%
+Epoch [200/2000] | Loss: 1.0003 | Val: 34.88%
+squirrel test_count_shuffle_42_0.2 4
+Epoch [50/2000] | Loss: 1.2476 | Val: 39.38%
+Epoch [100/2000] | Loss: 1.1861 | Val: 40.37%
+Epoch [150/2000] | Loss: 1.0889 | Val: 42.05%
+Epoch [200/2000] | Loss: 1.0584 | Val: 40.51%
+Epoch [250/2000] | Loss: 1.0634 | Val: 37.41%
+Epoch [300/2000] | Loss: 1.0718 | Val: 32.77%
+Epoch [350/2000] | Loss: 0.9949 | Val: 33.90%
+squirrel test_count_shuffle_42_0.2 5
+Epoch [50/2000] | Loss: 1.2978 | Val: 47.68%
+Epoch [100/2000] | Loss: 1.1966 | Val: 43.60%
+Epoch [150/2000] | Loss: 1.0931 | Val: 37.13%
+Epoch [200/2000] | Loss: 1.0457 | Val: 34.60%
+Epoch [250/2000] | Loss: 1.0333 | Val: 30.52%
+squirrel test_count_shuffle_42_0.2 6
+Epoch [50/2000] | Loss: 1.2116 | Val: 42.33%
+Epoch [100/2000] | Loss: 1.1048 | Val: 36.15%
+Epoch [150/2000] | Loss: 1.0709 | Val: 33.19%
+Epoch [200/2000] | Loss: 1.0174 | Val: 31.93%
+Epoch [250/2000] | Loss: 0.9903 | Val: 31.50%
+squirrel test_count_shuffle_42_0.2 7
+Epoch [50/2000] | Loss: 1.2091 | Val: 31.22%
+Epoch [100/2000] | Loss: 1.1619 | Val: 34.32%
+Epoch [150/2000] | Loss: 1.1252 | Val: 37.97%
+Epoch [200/2000] | Loss: 1.0144 | Val: 37.27%
+Epoch [250/2000] | Loss: 1.0593 | Val: 36.71%
+Epoch [300/2000] | Loss: 0.9969 | Val: 34.04%
+Epoch [350/2000] | Loss: 0.9682 | Val: 34.32%
+squirrel test_count_shuffle_42_0.2 8
+Epoch [50/2000] | Loss: 1.2679 | Val: 39.24%
+Epoch [100/2000] | Loss: 1.1774 | Val: 35.16%
+Epoch [150/2000] | Loss: 1.0753 | Val: 27.85%
+Epoch [200/2000] | Loss: 1.0993 | Val: 30.10%
+squirrel test_count_shuffle_42_0.2 9
+Epoch [50/2000] | Loss: 1.2374 | Val: 38.26%
+Epoch [100/2000] | Loss: 1.1462 | Val: 39.38%
+Epoch [150/2000] | Loss: 1.1146 | Val: 40.79%
+Epoch [200/2000] | Loss: 1.0533 | Val: 34.18%
+Epoch [250/2000] | Loss: 1.0166 | Val: 31.65%
+squirrel test_base_1042_0.2 0
+Epoch [50/2000] | Loss: 1.2601 | Val: 37.97%
+Epoch [100/2000] | Loss: 1.1675 | Val: 39.94%
+Epoch [150/2000] | Loss: 1.0983 | Val: 41.35%
+Epoch [200/2000] | Loss: 1.0505 | Val: 36.99%
+Epoch [250/2000] | Loss: 0.9872 | Val: 38.82%
+squirrel test_base_1042_0.2 1
+Epoch [50/2000] | Loss: 1.2611 | Val: 37.27%
+Epoch [100/2000] | Loss: 1.1559 | Val: 39.38%
+Epoch [150/2000] | Loss: 1.0937 | Val: 42.62%
+Epoch [200/2000] | Loss: 1.0454 | Val: 41.63%
+Epoch [250/2000] | Loss: 0.9931 | Val: 39.94%
+Epoch [300/2000] | Loss: 0.9875 | Val: 39.52%
+squirrel test_base_1042_0.2 2
+Epoch [50/2000] | Loss: 1.2437 | Val: 40.23%
+Epoch [100/2000] | Loss: 1.1639 | Val: 40.51%
+Epoch [150/2000] | Loss: 1.1400 | Val: 42.90%
+Epoch [200/2000] | Loss: 1.0680 | Val: 40.93%
+Epoch [250/2000] | Loss: 1.0306 | Val: 37.27%
+Epoch [300/2000] | Loss: 0.9812 | Val: 37.97%
+Epoch [350/2000] | Loss: 0.9855 | Val: 38.82%
+squirrel test_base_1042_0.2 3
+Epoch [50/2000] | Loss: 1.2268 | Val: 40.65%
+Epoch [100/2000] | Loss: 1.1254 | Val: 40.65%
+Epoch [150/2000] | Loss: 1.0493 | Val: 40.93%
+Epoch [200/2000] | Loss: 1.0244 | Val: 35.58%
+Epoch [250/2000] | Loss: 0.9954 | Val: 28.83%
+squirrel test_base_1042_0.2 4
+Epoch [50/2000] | Loss: 1.2495 | Val: 30.66%
+Epoch [100/2000] | Loss: 1.1601 | Val: 29.82%
+Epoch [150/2000] | Loss: 1.0824 | Val: 32.49%
+Epoch [200/2000] | Loss: 1.0618 | Val: 31.22%
+squirrel test_base_1042_0.2 5
+Epoch [50/2000] | Loss: 1.2232 | Val: 45.01%
+Epoch [100/2000] | Loss: 1.1522 | Val: 40.51%
+Epoch [150/2000] | Loss: 1.0550 | Val: 34.04%
+Epoch [200/2000] | Loss: 1.0483 | Val: 31.22%
+Epoch [250/2000] | Loss: 0.9879 | Val: 29.82%
+squirrel test_base_1042_0.2 6
+Epoch [50/2000] | Loss: 1.2325 | Val: 38.96%
+Epoch [100/2000] | Loss: 1.1501 | Val: 41.91%
+Epoch [150/2000] | Loss: 1.1128 | Val: 41.91%
+Epoch [200/2000] | Loss: 1.0341 | Val: 42.90%
+Epoch [250/2000] | Loss: 1.0257 | Val: 37.55%
+squirrel test_base_1042_0.2 7
+Epoch [50/2000] | Loss: 1.2240 | Val: 32.35%
+Epoch [100/2000] | Loss: 1.1408 | Val: 35.86%
+Epoch [150/2000] | Loss: 1.0351 | Val: 36.99%
+Epoch [200/2000] | Loss: 1.0550 | Val: 33.61%
+Epoch [250/2000] | Loss: 0.9999 | Val: 34.46%
+Epoch [300/2000] | Loss: 0.9679 | Val: 32.07%
+squirrel test_base_1042_0.2 8
+Epoch [50/2000] | Loss: 1.2477 | Val: 38.68%
+Epoch [100/2000] | Loss: 1.1733 | Val: 41.35%
+Epoch [150/2000] | Loss: 1.1263 | Val: 40.08%
+Epoch [200/2000] | Loss: 1.0696 | Val: 35.58%
+Epoch [250/2000] | Loss: 1.0300 | Val: 30.80%
+Epoch [300/2000] | Loss: 1.0096 | Val: 28.69%
+squirrel test_base_1042_0.2 9
+Epoch [50/2000] | Loss: 1.2398 | Val: 39.38%
+Epoch [100/2000] | Loss: 1.1385 | Val: 43.18%
+Epoch [150/2000] | Loss: 1.1171 | Val: 37.13%
+Epoch [200/2000] | Loss: 1.0593 | Val: 36.29%
+Epoch [250/2000] | Loss: 1.0217 | Val: 30.80%
+Epoch [300/2000] | Loss: 0.9812 | Val: 30.10%
+squirrel test_count_1042_0.2 0
+Epoch [50/2000] | Loss: 1.2443 | Val: 38.54%
+Epoch [100/2000] | Loss: 1.1641 | Val: 40.08%
+Epoch [150/2000] | Loss: 1.0770 | Val: 40.37%
+Epoch [200/2000] | Loss: 1.0410 | Val: 34.46%
+Epoch [250/2000] | Loss: 0.9984 | Val: 37.97%
+squirrel test_count_1042_0.2 1
+Epoch [50/2000] | Loss: 1.2601 | Val: 35.86%
+Epoch [100/2000] | Loss: 1.1831 | Val: 42.33%
+Epoch [150/2000] | Loss: 1.0995 | Val: 43.32%
+Epoch [200/2000] | Loss: 1.0601 | Val: 39.94%
+Epoch [250/2000] | Loss: 1.0240 | Val: 41.21%
+Epoch [300/2000] | Loss: 0.9984 | Val: 36.71%
+squirrel test_count_1042_0.2 2
+Epoch [50/2000] | Loss: 1.2449 | Val: 39.94%
+Epoch [100/2000] | Loss: 1.1706 | Val: 39.94%
+Epoch [150/2000] | Loss: 1.1144 | Val: 41.49%
+Epoch [200/2000] | Loss: 1.0732 | Val: 38.68%
+Epoch [250/2000] | Loss: 1.0262 | Val: 38.12%
+Epoch [300/2000] | Loss: 0.9831 | Val: 39.52%
+Epoch [350/2000] | Loss: 0.9678 | Val: 39.80%
+squirrel test_count_1042_0.2 3
+Epoch [50/2000] | Loss: 1.2202 | Val: 40.51%
+Epoch [100/2000] | Loss: 1.1355 | Val: 41.49%
+Epoch [150/2000] | Loss: 1.0562 | Val: 40.08%
+Epoch [200/2000] | Loss: 1.0398 | Val: 33.76%
+Epoch [250/2000] | Loss: 0.9624 | Val: 32.91%
+squirrel test_count_1042_0.2 4
+Epoch [50/2000] | Loss: 1.2629 | Val: 30.80%
+Epoch [100/2000] | Loss: 1.1402 | Val: 28.41%
+Epoch [150/2000] | Loss: 1.0991 | Val: 28.27%
+Epoch [200/2000] | Loss: 1.0522 | Val: 29.54%
+squirrel test_count_1042_0.2 5
+Epoch [50/2000] | Loss: 1.2280 | Val: 42.48%
+Epoch [100/2000] | Loss: 1.1595 | Val: 32.91%
+Epoch [150/2000] | Loss: 1.0739 | Val: 31.93%
+Epoch [200/2000] | Loss: 1.0318 | Val: 29.68%
+squirrel test_count_1042_0.2 6
+Epoch [50/2000] | Loss: 1.2315 | Val: 37.13%
+Epoch [100/2000] | Loss: 1.1527 | Val: 41.77%
+Epoch [150/2000] | Loss: 1.0948 | Val: 41.91%
+Epoch [200/2000] | Loss: 1.0175 | Val: 41.91%
+Epoch [250/2000] | Loss: 1.0058 | Val: 39.24%
+squirrel test_count_1042_0.2 7
+Epoch [50/2000] | Loss: 1.1970 | Val: 32.21%
+Epoch [100/2000] | Loss: 1.1313 | Val: 33.90%
+Epoch [150/2000] | Loss: 1.0394 | Val: 35.86%
+Epoch [200/2000] | Loss: 1.0557 | Val: 33.90%
+Epoch [250/2000] | Loss: 0.9850 | Val: 30.38%
+Epoch [300/2000] | Loss: 0.9605 | Val: 31.65%
+squirrel test_count_1042_0.2 8
+Epoch [50/2000] | Loss: 1.2508 | Val: 36.29%
+Epoch [100/2000] | Loss: 1.1658 | Val: 41.35%
+Epoch [150/2000] | Loss: 1.1121 | Val: 42.33%
+Epoch [200/2000] | Loss: 1.0761 | Val: 39.38%
+Epoch [250/2000] | Loss: 1.0496 | Val: 32.91%
+Epoch [300/2000] | Loss: 0.9962 | Val: 33.05%
+squirrel test_count_1042_0.2 9
+Epoch [50/2000] | Loss: 1.2406 | Val: 40.08%
+Epoch [100/2000] | Loss: 1.1517 | Val: 41.49%
+Epoch [150/2000] | Loss: 1.0979 | Val: 36.99%
+Epoch [200/2000] | Loss: 1.0802 | Val: 32.35%
+Epoch [250/2000] | Loss: 1.0451 | Val: 31.36%
+squirrel test_count_shuffle_1042_0.2 0
+Epoch [50/2000] | Loss: 1.2526 | Val: 38.40%
+Epoch [100/2000] | Loss: 1.1789 | Val: 41.49%
+Epoch [150/2000] | Loss: 1.0853 | Val: 39.66%
+Epoch [200/2000] | Loss: 1.0797 | Val: 37.27%
+Epoch [250/2000] | Loss: 0.9999 | Val: 36.01%
+squirrel test_count_shuffle_1042_0.2 1
+Epoch [50/2000] | Loss: 1.2525 | Val: 36.01%
+Epoch [100/2000] | Loss: 1.1619 | Val: 40.51%
+Epoch [150/2000] | Loss: 1.1251 | Val: 41.77%
+Epoch [200/2000] | Loss: 1.0723 | Val: 41.07%
+Epoch [250/2000] | Loss: 1.0314 | Val: 39.66%
+Epoch [300/2000] | Loss: 1.0185 | Val: 38.54%
+Epoch [350/2000] | Loss: 0.9796 | Val: 41.49%
+Epoch [400/2000] | Loss: 0.9580 | Val: 39.52%
+squirrel test_count_shuffle_1042_0.2 2
+Epoch [50/2000] | Loss: 1.2613 | Val: 39.52%
+Epoch [100/2000] | Loss: 1.1830 | Val: 40.79%
+Epoch [150/2000] | Loss: 1.1317 | Val: 40.08%
+Epoch [200/2000] | Loss: 1.0765 | Val: 41.49%
+Epoch [250/2000] | Loss: 1.0227 | Val: 36.99%
+Epoch [300/2000] | Loss: 1.0192 | Val: 33.05%
+Epoch [350/2000] | Loss: 0.9767 | Val: 35.86%
+squirrel test_count_shuffle_1042_0.2 3
+Epoch [50/2000] | Loss: 1.2218 | Val: 40.37%
+Epoch [100/2000] | Loss: 1.1360 | Val: 41.77%
+Epoch [150/2000] | Loss: 1.0630 | Val: 39.38%
+Epoch [200/2000] | Loss: 1.0474 | Val: 32.63%
+Epoch [250/2000] | Loss: 0.9863 | Val: 35.86%
+squirrel test_count_shuffle_1042_0.2 4
+Epoch [50/2000] | Loss: 1.2400 | Val: 27.29%
+Epoch [100/2000] | Loss: 1.1384 | Val: 32.35%
+Epoch [150/2000] | Loss: 1.1364 | Val: 30.10%
+Epoch [200/2000] | Loss: 1.0571 | Val: 29.82%
+squirrel test_count_shuffle_1042_0.2 5
+Epoch [50/2000] | Loss: 1.2394 | Val: 43.32%
+Epoch [100/2000] | Loss: 1.1464 | Val: 33.19%
+Epoch [150/2000] | Loss: 1.0632 | Val: 34.04%
+Epoch [200/2000] | Loss: 1.0215 | Val: 28.13%
+Epoch [250/2000] | Loss: 0.9857 | Val: 29.40%
+squirrel test_count_shuffle_1042_0.2 6
+Epoch [50/2000] | Loss: 1.2284 | Val: 38.26%
+Epoch [100/2000] | Loss: 1.1474 | Val: 42.19%
+Epoch [150/2000] | Loss: 1.0954 | Val: 40.93%
+Epoch [200/2000] | Loss: 1.0266 | Val: 41.49%
+Epoch [250/2000] | Loss: 1.0354 | Val: 36.85%
+Epoch [300/2000] | Loss: 0.9834 | Val: 33.19%
+squirrel test_count_shuffle_1042_0.2 7
+Epoch [50/2000] | Loss: 1.1881 | Val: 31.08%
+Epoch [100/2000] | Loss: 1.1951 | Val: 35.02%
+Epoch [150/2000] | Loss: 1.0299 | Val: 36.43%
+Epoch [200/2000] | Loss: 1.0523 | Val: 35.30%
+Epoch [250/2000] | Loss: 0.9877 | Val: 33.19%
+Epoch [300/2000] | Loss: 0.9316 | Val: 30.66%
+Epoch [350/2000] | Loss: 0.9135 | Val: 33.19%
+squirrel test_count_shuffle_1042_0.2 8
+Epoch [50/2000] | Loss: 1.2531 | Val: 36.15%
+Epoch [100/2000] | Loss: 1.1700 | Val: 39.94%
+Epoch [150/2000] | Loss: 1.1150 | Val: 39.94%
+Epoch [200/2000] | Loss: 1.0868 | Val: 34.18%
+Epoch [250/2000] | Loss: 1.0696 | Val: 31.08%
+Epoch [300/2000] | Loss: 0.9909 | Val: 34.04%
+squirrel test_count_shuffle_1042_0.2 9
+Epoch [50/2000] | Loss: 1.2490 | Val: 33.76%
+Epoch [100/2000] | Loss: 1.2044 | Val: 37.13%
+Epoch [150/2000] | Loss: 1.1288 | Val: 41.21%
+Epoch [200/2000] | Loss: 1.0931 | Val: 39.10%
+Epoch [250/2000] | Loss: 1.0336 | Val: 38.54%
+Epoch [300/2000] | Loss: 1.0380 | Val: 36.43%
+squirrel val_count_42_0.1 0
+Epoch [50/2000] | Loss: 1.2223 | Val: 43.18%
+Epoch [100/2000] | Loss: 1.1540 | Val: 36.71%
+Epoch [150/2000] | Loss: 1.0908 | Val: 32.63%
+Epoch [200/2000] | Loss: 1.0465 | Val: 29.11%
+Epoch [250/2000] | Loss: 1.0371 | Val: 30.38%
+squirrel val_count_42_0.1 1
+Epoch [50/2000] | Loss: 1.2247 | Val: 38.68%
+Epoch [100/2000] | Loss: 1.1511 | Val: 40.79%
+Epoch [150/2000] | Loss: 1.0687 | Val: 43.18%
+Epoch [200/2000] | Loss: 1.0232 | Val: 41.07%
+Epoch [250/2000] | Loss: 0.9921 | Val: 37.41%
+Epoch [300/2000] | Loss: 1.0706 | Val: 36.57%
+squirrel val_count_42_0.1 2
+Epoch [50/2000] | Loss: 1.2529 | Val: 33.76%
+Epoch [100/2000] | Loss: 1.2013 | Val: 36.29%
+Epoch [150/2000] | Loss: 1.1264 | Val: 39.24%
+Epoch [200/2000] | Loss: 1.0722 | Val: 38.68%
+Epoch [250/2000] | Loss: 1.0494 | Val: 35.30%
+Epoch [300/2000] | Loss: 1.0544 | Val: 34.60%
+squirrel val_count_42_0.4 0
+Epoch [50/2000] | Loss: 1.2629 | Val: 42.05%
+Epoch [100/2000] | Loss: 1.1490 | Val: 35.72%
+Epoch [150/2000] | Loss: 1.0908 | Val: 31.79%
+Epoch [200/2000] | Loss: 1.0378 | Val: 30.52%
+Epoch [250/2000] | Loss: 1.0218 | Val: 27.43%
+squirrel val_count_42_0.4 1
+Epoch [50/2000] | Loss: 1.2038 | Val: 40.65%
+Epoch [100/2000] | Loss: 1.1746 | Val: 40.79%
+Epoch [150/2000] | Loss: 1.0637 | Val: 39.94%
+Epoch [200/2000] | Loss: 1.0330 | Val: 37.55%
+Epoch [250/2000] | Loss: 1.0304 | Val: 34.88%
+squirrel val_count_42_0.4 2
+DONE squirrel

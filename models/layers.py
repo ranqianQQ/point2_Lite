@@ -249,6 +249,7 @@ class NodeLevelFusionChannel(nn.Module):
         super().__init__()
 
         self.width = width
+        self.orbit_bias = None
         self.token_count = hops + 1
 
         # 1. 每个 Hop 独立的特征投影矩阵
@@ -333,6 +334,8 @@ class NodeLevelFusionChannel(nn.Module):
         logits = (
             torch.sigmoid(channel_scores) @ self.att_trans
         ) / self.token_count
+        if self.orbit_bias is not None:
+            logits = self.orbit_bias(logits)
 
         # 4. 得到每个节点的 Hop 权重
         weights = torch.softmax(logits, dim=1)

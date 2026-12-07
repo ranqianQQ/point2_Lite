@@ -1,0 +1,33 @@
+Microsoft Visual C++ Redistributable is not installed, this may lead to the DLL load failure.
+                 It can be downloaded at https://aka.ms/vs/16/release/vc_redist.x64.exe
+Epoch [50/2000] | Loss: 0.4638 | Val: 36.27%
+Epoch [100/2000] | Loss: 0.0422 | Val: 34.05%
+actor 0 [变体名字：plainNodefuse_channel_C4Orbit] test=0.3895
+Epoch [50/2000] | Loss: 0.4921 | Val: 33.88%
+Epoch [100/2000] | Loss: 0.0401 | Val: 33.02%
+actor 1 [变体名字：plainNodefuse_channel_C4Orbit] test=0.3855
+Epoch [50/2000] | Loss: 0.4899 | Val: 35.86%
+Epoch [100/2000] | Loss: 0.0441 | Val: 34.33%
+actor 2 [变体名字：plainNodefuse_channel_C4Orbit] test=0.3914
+Epoch [50/2000] | Loss: 0.4565 | Val: 36.14%
+Epoch [100/2000] | Loss: 0.0369 | Val: 33.96%
+actor 3 [变体名字：plainNodefuse_channel_C4Orbit] test=0.3605
+Epoch [50/2000] | Loss: 0.4656 | Val: 34.29%
+Epoch [100/2000] | Loss: 0.0421 | Val: 33.80%
+actor 4 [变体名字：plainNodefuse_channel_C4Orbit] test=0.3829
+Epoch [50/2000] | Loss: 0.4212 | Val: 36.18%
+Epoch [100/2000] | Loss: 0.0337 | Val: 35.65%
+actor 5 [变体名字：plainNodefuse_channel_C4Orbit] test=0.3770
+Epoch [50/2000] | Loss: 0.4931 | Val: 37.05%
+Epoch [100/2000] | Loss: 0.0522 | Val: 34.54%
+actor 6 [变体名字：plainNodefuse_channel_C4Orbit] test=0.3809
+Epoch [50/2000] | Loss: 0.4289 | Val: 36.39%
+Epoch [100/2000] | Loss: 0.0405 | Val: 34.46%
+actor 7 [变体名字：plainNodefuse_channel_C4Orbit] test=0.3566
+Epoch [50/2000] | Loss: 0.4872 | Val: 34.17%
+Epoch [100/2000] | Loss: 0.0420 | Val: 33.55%
+actor 8 [变体名字：plainNodefuse_channel_C4Orbit] test=0.3836
+Epoch [50/2000] | Loss: 0.4937 | Val: 36.35%
+Epoch [100/2000] | Loss: 0.0426 | Val: 35.61%
+actor 9 [变体名字：plainNodefuse_channel_C4Orbit] test=0.3803
+actor 汇总结果已保存到 backbone.txt

@@ -1,0 +1,1644 @@
+{
+  "records": [
+    {
+      "best_epoch": 31,
+      "best_val_accuracy": 0.3815789520740509,
+      "epochs": 131,
+      "training_seconds": 18.5266429,
+      "best_test_accuracy": 0.40263161063194275,
+      "best_test_epoch": 24,
+      "test_accuracy": 0.3881579041481018,
+      "test_macro_f1": 0.37374016642570496,
+      "topology_pe_dim": 50,
+      "fusion_ratio": {
+        "initial": 0.05303453281521797,
+        "epoch_1": 0.06091538816690445,
+        "epoch_10": 0.09450837969779968,
+        "epoch_50": 0.08164981007575989,
+        "best_validation": 0.07835666090250015
+      },
+      "topology_diagnostics": {
+        "distance_quantiles": {
+          "q01": 0.002569106873124838,
+          "q25": 0.01145876944065094,
+          "q50": 0.019807543605566025,
+          "q75": 0.03361757844686508,
+          "q95": 0.166761115193367,
+          "q99": 0.17675115168094635
+        },
+        "distance_scale": 0.1667611300945282,
+        "u_coordinate_std": 0.011385208927094936,
+        "topology_scale": 0.05000000074505806
+      },
+      "position_loss_mean": 0.035897077594435854,
+      "position_loss_weight": 0.02335544808537984,
+      "position_mask_ratio": 0.25,
+      "position_noise_eta": 0.25,
+      "position_huber_beta": 0.1,
+      "position_gradients": [
+        {
+          "epoch": 1,
+          "ce_gradient_norm": 0.01644889861945307,
+          "position_gradient_norm": 0.11292494192054024,
+          "weighted_position_gradient_norm": 0.002637412618569711,
+          "unweighted_gradient_ratio": 6.86519775738212,
+          "gradient_ratio": 0.1603397698184042
+        },
+        {
+          "epoch": 2,
+          "ce_gradient_norm": 0.02892182449808714,
+          "position_gradient_norm": 0.1683283493820775,
+          "weighted_position_gradient_norm": 0.003931384025290791,
+          "unweighted_gradient_ratio": 5.820115165534957,
+          "gradient_ratio": 0.1359313975995836
+        },
+        {
+          "epoch": 3,
+          "ce_gradient_norm": 0.01189511744726476,
+          "position_gradient_norm": 0.10772066644388961,
+          "weighted_position_gradient_norm": 0.002515864432852782,
+          "unweighted_gradient_ratio": 9.055872454593016,
+          "gradient_ratio": 0.2115039589810685
+        },
+        {
+          "epoch": 4,
+          "ce_gradient_norm": 0.011330772282789019,
+          "position_gradient_norm": 0.09635424467194846,
+          "weighted_position_gradient_norm": 0.0022503965592416794,
+          "unweighted_gradient_ratio": 8.503766756463975,
+          "gradient_ratio": 0.19860928301077327
+        },
+        {
+          "epoch": 5,
+          "ce_gradient_norm": 0.0122934960615289,
+          "position_gradient_norm": 0.10595833613088836,
+          "weighted_position_gradient_norm": 0.0024747044187181898,
+          "unweighted_gradient_ratio": 8.619056417470526,
+          "gradient_ratio": 0.20130192470319283
+        },
+        {
+          "epoch": 6,
+          "ce_gradient_norm": 0.01046508481654899,
+          "position_gradient_norm": 0.08085667314279148,
+          "weighted_position_gradient_norm": 0.0018884438319429926,
+          "unweighted_gradient_ratio": 7.726327550370374,
+          "gradient_ratio": 0.18045184199331524
+        },
+        {
+          "epoch": 7,
+          "ce_gradient_norm": 0.0076714173622254534,
+          "position_gradient_norm": 0.08266521792875065,
+          "weighted_position_gradient_norm": 0.0019306832058015465,
+          "unweighted_gradient_ratio": 10.775742475572205,
+          "gradient_ratio": 0.2516722939696491
+        },
+        {
+          "epoch": 8,
+          "ce_gradient_norm": 0.008104151562266407,
+          "position_gradient_norm": 0.12276993838527675,
+          "weighted_position_gradient_norm": 0.002867346922402613,
+          "unweighted_gradient_ratio": 15.149018059059335,
+          "gradient_ratio": 0.353812104822842
+        },
+        {
+          "epoch": 9,
+          "ce_gradient_norm": 0.006950336482600095,
+          "position_gradient_norm": 0.13797464115174618,
+          "weighted_position_gradient_norm": 0.003222459568518521,
+          "unweighted_gradient_ratio": 19.85150524399919,
+          "gradient_ratio": 0.4636408001428687
+        },
+        {
+          "epoch": 10,
+          "ce_gradient_norm": 0.006268966715230419,
+          "position_gradient_norm": 0.13116685205098333,
+          "weighted_position_gradient_norm": 0.003063460603599439,
+          "unweighted_gradient_ratio": 20.923201220927044,
+          "gradient_ratio": 0.4886707398953177
+        }
+      ],
+      "gradient_target": 0.2,
+      "recommended_position_weight": 0.02263092558365131,
+      "denoising_eval_seed": 1000042,
+      "denoising": {
+        "initial": {
+          "affected_edges": 11540,
+          "noise_std": 0.002846302231773734,
+          "target_rms": 0.05039340530881354,
+          "relative_perturbation_rmse": 0.21885033993792286,
+          "model_rmse": 0.042315420904344994,
+          "identity_rmse": 0.01102861388246337,
+          "denoising_gain": -2.836875726661432,
+          "pearson": -0.3245406490410781
+        },
+        "final": {
+          "affected_edges": 11540,
+          "noise_std": 0.002846302231773734,
+          "target_rms": 0.05039340530881354,
+          "relative_perturbation_rmse": 0.21885033993792286,
+          "model_rmse": 0.02493060135821416,
+          "identity_rmse": 0.01102861388246337,
+          "denoising_gain": -1.2605380534589554,
+          "pearson": 0.7851278789010149
+        },
+        "best_validation": {
+          "affected_edges": 11540,
+          "noise_std": 0.002846302231773734,
+          "target_rms": 0.05039340530881354,
+          "relative_perturbation_rmse": 0.21885033993792286,
+          "model_rmse": 0.030144335293681608,
+          "identity_rmse": 0.01102861388246337,
+          "denoising_gain": -1.7332841293513956,
+          "pearson": 0.6750783475296712
+        }
+      },
+      "dataset": "actor",
+      "split": 0,
+      "seed": 42,
+      "variant": "plainNodefuse_channel_GraphPAE",
+      "hops": 1,
+      "layers": 1,
+      "split_hash": "81701da1656303b0a3ce80eceb092eae57ca49bfd1514592459b8742e0fa327b",
+      "parameters": 2080815,
+      "args": "Namespace(datasets=['actor'], device='cuda:0', max_epochs=2000, splits=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9], mechanism_check=False, position_weight=None, position_calibration=WindowsPath('exp_results/graphpae_v2_20261201/actor/pilot/position_calibration.json'), noise_eta=0.25, huber_beta=0.1, gradient_epochs=10, gradient_target=0.2, rec_weight=0.05, rec_sampling='uniform', hops=None, layers=None, output=WindowsPath('exp_results/graphpae_v2_20261201/actor/formal/result.json'), variant='plainNodefuse_channel_GraphPAE')",
+      "config": "ModelConfig(hidden_channels=512, learning_rate=0.001, spectral_learning_rate=0.0005, gate_lr_multiplier=0.25, weight_decay=0.0, hops=1, layers=1, patience=100, normalization='layer', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.0, hidden_dropout=0.8, classifier_dropout=0.9, fusion='projected', row_normalize_features=False)",
+      "topology_version": "distance_rbf_scaled_residual_v2"
+    },
+    {
+      "best_epoch": 19,
+      "best_val_accuracy": 0.36636513471603394,
+      "epochs": 119,
+      "training_seconds": 16.798690300000004,
+      "best_test_accuracy": 0.3967105448246002,
+      "best_test_epoch": 24,
+      "test_accuracy": 0.38684213161468506,
+      "test_macro_f1": 0.3519751727581024,
+      "topology_pe_dim": 50,
+      "fusion_ratio": {
+        "initial": 0.0538465678691864,
+        "epoch_1": 0.05915658175945282,
+        "epoch_10": 0.10394787043333054,
+        "epoch_50": 0.07600976526737213,
+        "best_validation": 0.07633667439222336
+      },
+      "topology_diagnostics": {
+        "distance_quantiles": {
+          "q01": 0.002569106873124838,
+          "q25": 0.01145876944065094,
+          "q50": 0.019807543605566025,
+          "q75": 0.03361757844686508,
+          "q95": 0.166761115193367,
+          "q99": 0.17675115168094635
+        },
+        "distance_scale": 0.1667611300945282,
+        "u_coordinate_std": 0.011385208927094936,
+        "topology_scale": 0.05000000074505806
+      },
+      "position_loss_mean": 0.0362391283250406,
+      "position_loss_weight": 0.02335544808537984,
+      "position_mask_ratio": 0.25,
+      "position_noise_eta": 0.25,
+      "position_huber_beta": 0.1,
+      "position_gradients": [
+        {
+          "epoch": 1,
+          "ce_gradient_norm": 0.021223490354855087,
+          "position_gradient_norm": 0.3142014399799242,
+          "weighted_position_gradient_norm": 0.00733831541980271,
+          "unweighted_gradient_ratio": 14.804418816683613,
+          "gradient_ratio": 0.34576383510727454
+        },
+        {
+          "epoch": 2,
+          "ce_gradient_norm": 0.024005534556411415,
+          "position_gradient_norm": 0.23567234132151815,
+          "weighted_position_gradient_norm": 0.005504233132894635,
+          "unweighted_gradient_ratio": 9.817416927662508,
+          "gradient_ratio": 0.22929017138655094
+        },
+        {
+          "epoch": 3,
+          "ce_gradient_norm": 0.01604876367728944,
+          "position_gradient_norm": 0.16812660364078494,
+          "weighted_position_gradient_norm": 0.003926672163103586,
+          "unweighted_gradient_ratio": 10.47598475564971,
+          "gradient_ratio": 0.2446713181038074
+        },
+        {
+          "epoch": 4,
+          "ce_gradient_norm": 0.00955254714595386,
+          "position_gradient_norm": 0.09660289549885748,
+          "weighted_position_gradient_norm": 0.0022562039107209397,
+          "unweighted_gradient_ratio": 10.112789187296757,
+          "gradient_ratio": 0.2361887228623
+        },
+        {
+          "epoch": 5,
+          "ce_gradient_norm": 0.010622831933793465,
+          "position_gradient_norm": 0.09137070887071945,
+          "weighted_position_gradient_norm": 0.0021340038475544435,
+          "unweighted_gradient_ratio": 8.601351262223083,
+          "gradient_ratio": 0.20088841286896758
+        },
+        {
+          "epoch": 6,
+          "ce_gradient_norm": 0.012061307685389417,
+          "position_gradient_norm": 0.17559684125828337,
+          "weighted_position_gradient_norm": 0.004101142909964522,
+          "unweighted_gradient_ratio": 14.558690137424785,
+          "gradient_ratio": 0.34002473169575603
+        },
+        {
+          "epoch": 7,
+          "ce_gradient_norm": 0.01038828685889969,
+          "position_gradient_norm": 0.17485807444820556,
+          "weighted_position_gradient_norm": 0.004083888680084548,
+          "unweighted_gradient_ratio": 16.83223391945243,
+          "gradient_ratio": 0.3931243654667409
+        },
+        {
+          "epoch": 8,
+          "ce_gradient_norm": 0.00922460667246084,
+          "position_gradient_norm": 0.19865704849096,
+          "weighted_position_gradient_norm": 0.004639724382825402,
+          "unweighted_gradient_ratio": 21.535557614884066,
+          "gradient_ratio": 0.5029725978641313
+        },
+        {
+          "epoch": 9,
+          "ce_gradient_norm": 0.010727948592388027,
+          "position_gradient_norm": 0.18351933595552922,
+          "weighted_position_gradient_norm": 0.004286176323572744,
+          "unweighted_gradient_ratio": 17.10665691189441,
+          "gradient_ratio": 0.39953363742015413
+        },
+        {
+          "epoch": 10,
+          "ce_gradient_norm": 0.008806927224324017,
+          "position_gradient_norm": 0.1586124750876627,
+          "weighted_position_gradient_norm": 0.0037044654276035096,
+          "unweighted_gradient_ratio": 18.009967725358056,
+          "gradient_ratio": 0.4206308662289665
+        }
+      ],
+      "gradient_target": 0.2,
+      "recommended_position_weight": 0.01362253570032928,
+      "denoising_eval_seed": 1000043,
+      "denoising": {
+        "initial": {
+          "affected_edges": 11572,
+          "noise_std": 0.002846302231773734,
+          "target_rms": 0.05071060665227587,
+          "relative_perturbation_rmse": 0.21473437876863422,
+          "model_rmse": 0.04887173381759028,
+          "identity_rmse": 0.010889310616457029,
+          "denoising_gain": -3.488046630218296,
+          "pearson": -0.43464263643955336
+        },
+        "final": {
+          "affected_edges": 11572,
+          "noise_std": 0.002846302231773734,
+          "target_rms": 0.05071060665227587,
+          "relative_perturbation_rmse": 0.21473437876863422,
+          "model_rmse": 0.02353253218773974,
+          "identity_rmse": 0.010889310616457029,
+          "denoising_gain": -1.161067216888367,
+          "pearson": 0.8137897211704941
+        },
+        "best_validation": {
+          "affected_edges": 11572,
+          "noise_std": 0.002846302231773734,
+          "target_rms": 0.05071060665227587,
+          "relative_perturbation_rmse": 0.21473437876863422,
+          "model_rmse": 0.029991348817864343,
+          "identity_rmse": 0.010889310616457029,
+          "denoising_gain": -1.7542008740698773,
+          "pearson": 0.6780755756944544
+        }
+      },
+      "dataset": "actor",
+      "split": 1,
+      "seed": 43,
+      "variant": "plainNodefuse_channel_GraphPAE",
+      "hops": 1,
+      "layers": 1,
+      "split_hash": "b5f679fd53e82f78c93e053e6bd0905831ca0c2c305855b1c5f72a6a1969d109",
+      "parameters": 2080815,
+      "args": "Namespace(datasets=['actor'], device='cuda:0', max_epochs=2000, splits=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9], mechanism_check=False, position_weight=None, position_calibration=WindowsPath('exp_results/graphpae_v2_20261201/actor/pilot/position_calibration.json'), noise_eta=0.25, huber_beta=0.1, gradient_epochs=10, gradient_target=0.2, rec_weight=0.05, rec_sampling='uniform', hops=None, layers=None, output=WindowsPath('exp_results/graphpae_v2_20261201/actor/formal/result.json'), variant='plainNodefuse_channel_GraphPAE')",
+      "config": "ModelConfig(hidden_channels=512, learning_rate=0.001, spectral_learning_rate=0.0005, gate_lr_multiplier=0.25, weight_decay=0.0, hops=1, layers=1, patience=100, normalization='layer', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.0, hidden_dropout=0.8, classifier_dropout=0.9, fusion='projected', row_normalize_features=False)",
+      "topology_version": "distance_rbf_scaled_residual_v2"
+    },
+    {
+      "best_epoch": 24,
+      "best_val_accuracy": 0.38240131735801697,
+      "epochs": 124,
+      "training_seconds": 17.505933300000002,
+      "best_test_accuracy": 0.39868423342704773,
+      "best_test_epoch": 19,
+      "test_accuracy": 0.3947368562221527,
+      "test_macro_f1": 0.35728439688682556,
+      "topology_pe_dim": 50,
+      "fusion_ratio": {
+        "initial": 0.05663779377937317,
+        "epoch_1": 0.06889663636684418,
+        "epoch_10": 0.11749324202537537,
+        "epoch_50": 0.08238004893064499,
+        "best_validation": 0.07809310406446457
+      },
+      "topology_diagnostics": {
+        "distance_quantiles": {
+          "q01": 0.002569106873124838,
+          "q25": 0.01145876944065094,
+          "q50": 0.019807543605566025,
+          "q75": 0.03361757844686508,
+          "q95": 0.166761115193367,
+          "q99": 0.17675115168094635
+        },
+        "distance_scale": 0.1667611300945282,
+        "u_coordinate_std": 0.011385208927094936,
+        "topology_scale": 0.05000000074505806
+      },
+      "position_loss_mean": 0.03560892991240947,
+      "position_loss_weight": 0.02335544808537984,
+      "position_mask_ratio": 0.25,
+      "position_noise_eta": 0.25,
+      "position_huber_beta": 0.1,
+      "position_gradients": [
+        {
+          "epoch": 1,
+          "ce_gradient_norm": 0.023083021405017175,
+          "position_gradient_norm": 0.4588300802284183,
+          "weighted_position_gradient_norm": 0.010716182118785491,
+          "unweighted_gradient_ratio": 19.877383993969378,
+          "gradient_ratio": 0.46424520994431195
+        },
+        {
+          "epoch": 2,
+          "ce_gradient_norm": 0.030731377584757715,
+          "position_gradient_norm": 0.3577309689374816,
+          "weighted_position_gradient_norm": 0.008354967073551978,
+          "unweighted_gradient_ratio": 11.640577059691266,
+          "gradient_ratio": 0.27187089320148283
+        },
+        {
+          "epoch": 3,
+          "ce_gradient_norm": 0.01712088115435975,
+          "position_gradient_norm": 0.1945942374560767,
+          "weighted_position_gradient_norm": 0.0045448356106194765,
+          "unweighted_gradient_ratio": 11.365900837128253,
+          "gradient_ratio": 0.26545570694512416
+        },
+        {
+          "epoch": 4,
+          "ce_gradient_norm": 0.009822285061254106,
+          "position_gradient_norm": 0.08566386098987043,
+          "weighted_position_gradient_norm": 0.002000717858142114,
+          "unweighted_gradient_ratio": 8.721378014069927,
+          "gradient_ratio": 0.2036916914405833
+        },
+        {
+          "epoch": 5,
+          "ce_gradient_norm": 0.012584141631316346,
+          "position_gradient_norm": 0.1831080152748725,
+          "weighted_position_gradient_norm": 0.004276569744769223,
+          "unweighted_gradient_ratio": 14.550695679127385,
+          "gradient_ratio": 0.33983801754002035
+        },
+        {
+          "epoch": 6,
+          "ce_gradient_norm": 0.012707188127316953,
+          "position_gradient_norm": 0.27499756853392193,
+          "weighted_position_gradient_norm": 0.006422691435499698,
+          "unweighted_gradient_ratio": 21.641103110853596,
+          "gradient_ratio": 0.5054376602158933
+        },
+        {
+          "epoch": 7,
+          "ce_gradient_norm": 0.011264963728340145,
+          "position_gradient_norm": 0.2910851469871391,
+          "weighted_position_gradient_norm": 0.006798424038883287,
+          "unweighted_gradient_ratio": 25.83986544306341,
+          "gradient_ratio": 0.603501635888668
+        },
+        {
+          "epoch": 8,
+          "ce_gradient_norm": 0.010329065335587568,
+          "position_gradient_norm": 0.32628126248751876,
+          "weighted_position_gradient_norm": 0.007620445087259437,
+          "unweighted_gradient_ratio": 31.58865316997916,
+          "gradient_ratio": 0.7377671491985176
+        },
+        {
+          "epoch": 9,
+          "ce_gradient_norm": 0.009485682462255987,
+          "position_gradient_norm": 0.29247800157087744,
+          "weighted_position_gradient_norm": 0.006830954781804272,
+          "unweighted_gradient_ratio": 30.83362770194223,
+          "gradient_ratio": 0.7201331910766414
+        },
+        {
+          "epoch": 10,
+          "ce_gradient_norm": 0.010226295481917476,
+          "position_gradient_norm": 0.2245106241444467,
+          "weighted_position_gradient_norm": 0.00524354622682185,
+          "unweighted_gradient_ratio": 21.95424770577778,
+          "gradient_ratio": 0.5127512925458624
+        }
+      ],
+      "gradient_target": 0.2,
+      "recommended_position_weight": 0.009634262418813768,
+      "denoising_eval_seed": 1000044,
+      "denoising": {
+        "initial": {
+          "affected_edges": 11045,
+          "noise_std": 0.002846302231773734,
+          "target_rms": 0.05299768180848089,
+          "relative_perturbation_rmse": 0.21104631311938857,
+          "model_rmse": 0.050212391486561536,
+          "identity_rmse": 0.011184965349554382,
+          "denoising_gain": -3.4892755513598477,
+          "pearson": 0.6052026123745025
+        },
+        "final": {
+          "affected_edges": 11045,
+          "noise_std": 0.002846302231773734,
+          "target_rms": 0.05299768180848089,
+          "relative_perturbation_rmse": 0.21104631311938857,
+          "model_rmse": 0.026813225989181406,
+          "identity_rmse": 0.011184965349554382,
+          "denoising_gain": -1.397256062152188,
+          "pearson": 0.7860677676946701
+        },
+        "best_validation": {
+          "affected_edges": 11045,
+          "noise_std": 0.002846302231773734,
+          "target_rms": 0.05299768180848089,
+          "relative_perturbation_rmse": 0.21104631311938857,
+          "model_rmse": 0.032957100747709314,
+          "identity_rmse": 0.011184965349554382,
+          "denoising_gain": -1.9465536743055134,
+          "pearson": 0.6516684343845284
+        }
+      },
+      "dataset": "actor",
+      "split": 2,
+      "seed": 44,
+      "variant": "plainNodefuse_channel_GraphPAE",
+      "hops": 1,
+      "layers": 1,
+      "split_hash": "20a17014fe71268c1c4c184711d50b2ef0c63214108581482937e5209b36788c",
+      "parameters": 2080815,
+      "args": "Namespace(datasets=['actor'], device='cuda:0', max_epochs=2000, splits=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9], mechanism_check=False, position_weight=None, position_calibration=WindowsPath('exp_results/graphpae_v2_20261201/actor/pilot/position_calibration.json'), noise_eta=0.25, huber_beta=0.1, gradient_epochs=10, gradient_target=0.2, rec_weight=0.05, rec_sampling='uniform', hops=None, layers=None, output=WindowsPath('exp_results/graphpae_v2_20261201/actor/formal/result.json'), variant='plainNodefuse_channel_GraphPAE')",
+      "config": "ModelConfig(hidden_channels=512, learning_rate=0.001, spectral_learning_rate=0.0005, gate_lr_multiplier=0.25, weight_decay=0.0, hops=1, layers=1, patience=100, normalization='layer', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.0, hidden_dropout=0.8, classifier_dropout=0.9, fusion='projected', row_normalize_features=False)",
+      "topology_version": "distance_rbf_scaled_residual_v2"
+    },
+    {
+      "best_epoch": 24,
+      "best_val_accuracy": 0.3815789520740509,
+      "epochs": 124,
+      "training_seconds": 17.48367240000001,
+      "best_test_accuracy": 0.36513158679008484,
+      "best_test_epoch": 30,
+      "test_accuracy": 0.3546052873134613,
+      "test_macro_f1": 0.32836589217185974,
+      "topology_pe_dim": 50,
+      "fusion_ratio": {
+        "initial": 0.0526350699365139,
+        "epoch_1": 0.06182000786066055,
+        "epoch_10": 0.10252455621957779,
+        "epoch_50": 0.08455438911914825,
+        "best_validation": 0.08752328902482986
+      },
+      "topology_diagnostics": {
+        "distance_quantiles": {
+          "q01": 0.002569106873124838,
+          "q25": 0.01145876944065094,
+          "q50": 0.019807543605566025,
+          "q75": 0.03361757844686508,
+          "q95": 0.166761115193367,
+          "q99": 0.17675115168094635
+        },
+        "distance_scale": 0.1667611300945282,
+        "u_coordinate_std": 0.011385208927094936,
+        "topology_scale": 0.05000000074505806
+      },
+      "position_loss_mean": 0.04031944701508168,
+      "position_loss_weight": 0.02335544808537984,
+      "position_mask_ratio": 0.25,
+      "position_noise_eta": 0.25,
+      "position_huber_beta": 0.1,
+      "position_gradients": [
+        {
+          "epoch": 1,
+          "ce_gradient_norm": 0.022581394918090532,
+          "position_gradient_norm": 0.34773605275937836,
+          "weighted_position_gradient_norm": 0.008121531327636567,
+          "unweighted_gradient_ratio": 15.399228170151655,
+          "gradient_ratio": 0.3596558740828958
+        },
+        {
+          "epoch": 2,
+          "ce_gradient_norm": 0.020567360812709566,
+          "position_gradient_norm": 0.2873005458093156,
+          "weighted_position_gradient_norm": 0.006710032982550762,
+          "unweighted_gradient_ratio": 13.968760912572213,
+          "gradient_ratio": 0.32624667031066346
+        },
+        {
+          "epoch": 3,
+          "ce_gradient_norm": 0.014494636190062922,
+          "position_gradient_norm": 0.28479245232592687,
+          "weighted_position_gradient_norm": 0.006651455335406198,
+          "unweighted_gradient_ratio": 19.648126974137075,
+          "gradient_ratio": 0.4588908095194097
+        },
+        {
+          "epoch": 4,
+          "ce_gradient_norm": 0.009907979456708517,
+          "position_gradient_norm": 0.29952844074149165,
+          "weighted_position_gradient_norm": 0.00699562094783268,
+          "unweighted_gradient_ratio": 30.23103166695155,
+          "gradient_ratio": 0.7060592906649609
+        },
+        {
+          "epoch": 5,
+          "ce_gradient_norm": 0.009113348232431427,
+          "position_gradient_norm": 0.07910061734200209,
+          "weighted_position_gradient_norm": 0.0018474303618526262,
+          "unweighted_gradient_ratio": 8.679643893320042,
+          "gradient_ratio": 0.2027169723500204
+        },
+        {
+          "epoch": 6,
+          "ce_gradient_norm": 0.009079009895647281,
+          "position_gradient_norm": 0.1298885568206158,
+          "weighted_position_gradient_norm": 0.0030336054457088023,
+          "unweighted_gradient_ratio": 14.306467147764799,
+          "gradient_ratio": 0.33413395075481295
+        },
+        {
+          "epoch": 7,
+          "ce_gradient_norm": 0.008163739192495256,
+          "position_gradient_norm": 0.1996035516230685,
+          "weighted_position_gradient_norm": 0.004661830387590011,
+          "unweighted_gradient_ratio": 24.45001572099579,
+          "gradient_ratio": 0.5710410728584381
+        },
+        {
+          "epoch": 8,
+          "ce_gradient_norm": 0.008808957925500583,
+          "position_gradient_norm": 0.24060594604372507,
+          "weighted_position_gradient_norm": 0.005619459681857924,
+          "unweighted_gradient_ratio": 27.313780818488635,
+          "gradient_ratio": 0.6379255899216549
+        },
+        {
+          "epoch": 9,
+          "ce_gradient_norm": 0.008457074413445653,
+          "position_gradient_norm": 0.23758461890231475,
+          "weighted_position_gradient_norm": 0.005548895232657766,
+          "unweighted_gradient_ratio": 28.093003237206116,
+          "gradient_ratio": 0.6561246786689752
+        },
+        {
+          "epoch": 10,
+          "ce_gradient_norm": 0.009237896718628433,
+          "position_gradient_norm": 0.5610336197905997,
+          "weighted_position_gradient_norm": 0.013103191581172083,
+          "unweighted_gradient_ratio": 60.73174845076267,
+          "gradient_ratio": 1.418417198076135
+        }
+      ],
+      "gradient_target": 0.2,
+      "recommended_position_weight": 0.009070676802997153,
+      "denoising_eval_seed": 1000045,
+      "denoising": {
+        "initial": {
+          "affected_edges": 11487,
+          "noise_std": 0.002846302231773734,
+          "target_rms": 0.0499086713922136,
+          "relative_perturbation_rmse": 0.22459028793173524,
+          "model_rmse": 0.04980999903105692,
+          "identity_rmse": 0.011209002878267609,
+          "denoising_gain": -3.4437493300702258,
+          "pearson": -0.43826599010056105
+        },
+        "final": {
+          "affected_edges": 11487,
+          "noise_std": 0.002846302231773734,
+          "target_rms": 0.0499086713922136,
+          "relative_perturbation_rmse": 0.22459028793173524,
+          "model_rmse": 0.023805463073363415,
+          "identity_rmse": 0.011209002878267609,
+          "denoising_gain": -1.1237806191947945,
+          "pearson": 0.8106820609282497
+        },
+        "best_validation": {
+          "affected_edges": 11487,
+          "noise_std": 0.002846302231773734,
+          "target_rms": 0.0499086713922136,
+          "relative_perturbation_rmse": 0.22459028793173524,
+          "model_rmse": 0.031200210430981565,
+          "identity_rmse": 0.011209002878267609,
+          "denoising_gain": -1.783495621316467,
+          "pearson": 0.6384220946759251
+        }
+      },
+      "dataset": "actor",
+      "split": 3,
+      "seed": 45,
+      "variant": "plainNodefuse_channel_GraphPAE",
+      "hops": 1,
+      "layers": 1,
+      "split_hash": "78c8c378ea33736a835dbbf880219a34d816eed40784a7f754ccc4b67163a86a",
+      "parameters": 2080815,
+      "args": "Namespace(datasets=['actor'], device='cuda:0', max_epochs=2000, splits=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9], mechanism_check=False, position_weight=None, position_calibration=WindowsPath('exp_results/graphpae_v2_20261201/actor/pilot/position_calibration.json'), noise_eta=0.25, huber_beta=0.1, gradient_epochs=10, gradient_target=0.2, rec_weight=0.05, rec_sampling='uniform', hops=None, layers=None, output=WindowsPath('exp_results/graphpae_v2_20261201/actor/formal/result.json'), variant='plainNodefuse_channel_GraphPAE')",
+      "config": "ModelConfig(hidden_channels=512, learning_rate=0.001, spectral_learning_rate=0.0005, gate_lr_multiplier=0.25, weight_decay=0.0, hops=1, layers=1, patience=100, normalization='layer', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.0, hidden_dropout=0.8, classifier_dropout=0.9, fusion='projected', row_normalize_features=False)",
+      "topology_version": "distance_rbf_scaled_residual_v2"
+    },
+    {
+      "best_epoch": 21,
+      "best_val_accuracy": 0.39226973056793213,
+      "epochs": 121,
+      "training_seconds": 17.181097100000002,
+      "best_test_accuracy": 0.3921052813529968,
+      "best_test_epoch": 26,
+      "test_accuracy": 0.3881579041481018,
+      "test_macro_f1": 0.3662712275981903,
+      "topology_pe_dim": 50,
+      "fusion_ratio": {
+        "initial": 0.055605724453926086,
+        "epoch_1": 0.07233241945505142,
+        "epoch_10": 0.12171165645122528,
+        "epoch_50": 0.08571471273899078,
+        "best_validation": 0.08587025851011276
+      },
+      "topology_diagnostics": {
+        "distance_quantiles": {
+          "q01": 0.002569106873124838,
+          "q25": 0.01145876944065094,
+          "q50": 0.019807543605566025,
+          "q75": 0.03361757844686508,
+          "q95": 0.166761115193367,
+          "q99": 0.17675115168094635
+        },
+        "distance_scale": 0.1667611300945282,
+        "u_coordinate_std": 0.011385208927094936,
+        "topology_scale": 0.05000000074505806
+      },
+      "position_loss_mean": 0.035950779606980725,
+      "position_loss_weight": 0.02335544808537984,
+      "position_mask_ratio": 0.25,
+      "position_noise_eta": 0.25,
+      "position_huber_beta": 0.1,
+      "position_gradients": [
+        {
+          "epoch": 1,
+          "ce_gradient_norm": 0.01645980628516689,
+          "position_gradient_norm": 0.09591213444232408,
+          "weighted_position_gradient_norm": 0.0022400708767256715,
+          "unweighted_gradient_ratio": 5.827051228599836,
+          "gradient_ratio": 0.13609339246041227
+        },
+        {
+          "epoch": 2,
+          "ce_gradient_norm": 0.02622095739244143,
+          "position_gradient_norm": 0.08901618649633163,
+          "weighted_position_gradient_norm": 0.002079012922473563,
+          "unweighted_gradient_ratio": 3.394848828769196,
+          "gradient_ratio": 0.0792882155780315
+        },
+        {
+          "epoch": 3,
+          "ce_gradient_norm": 0.014867197664994633,
+          "position_gradient_norm": 0.10758343463207078,
+          "weighted_position_gradient_norm": 0.0025126593223961844,
+          "unweighted_gradient_ratio": 7.236295437044175,
+          "gradient_ratio": 0.16900692241035625
+        },
+        {
+          "epoch": 4,
+          "ce_gradient_norm": 0.01203522666569775,
+          "position_gradient_norm": 0.3972140760927884,
+          "weighted_position_gradient_norm": 0.009277112732967238,
+          "unweighted_gradient_ratio": 33.004287089324656,
+          "gradient_ratio": 0.7708299137096941
+        },
+        {
+          "epoch": 5,
+          "ce_gradient_norm": 0.016046336725202868,
+          "position_gradient_norm": 0.14726463801361447,
+          "weighted_position_gradient_norm": 0.0034394316079392273,
+          "unweighted_gradient_ratio": 9.177461530714277,
+          "gradient_ratio": 0.21434372633616788
+        },
+        {
+          "epoch": 6,
+          "ce_gradient_norm": 0.011754913834595712,
+          "position_gradient_norm": 0.44175809794601306,
+          "weighted_position_gradient_norm": 0.01031745832287425,
+          "unweighted_gradient_ratio": 37.58071765769142,
+          "gradient_ratio": 0.8777145002655294
+        },
+        {
+          "epoch": 7,
+          "ce_gradient_norm": 0.009670537137561401,
+          "position_gradient_norm": 0.12891648739993553,
+          "weighted_position_gradient_norm": 0.0030109023288187185,
+          "unweighted_gradient_ratio": 13.33085076379876,
+          "gradient_ratio": 0.3113479929478481
+        },
+        {
+          "epoch": 8,
+          "ce_gradient_norm": 0.008748131003573823,
+          "position_gradient_norm": 0.18100068521285792,
+          "weighted_position_gradient_norm": 0.0042273521069070815,
+          "unweighted_gradient_ratio": 20.690212014226187,
+          "gradient_ratio": 0.48322917257376197
+        },
+        {
+          "epoch": 9,
+          "ce_gradient_norm": 0.007836489392373053,
+          "position_gradient_norm": 0.42538543938373663,
+          "weighted_position_gradient_norm": 0.009935067545803353,
+          "unweighted_gradient_ratio": 54.28265362592909,
+          "gradient_ratio": 1.2677956986970427
+        },
+        {
+          "epoch": 10,
+          "ce_gradient_norm": 0.009063826653917195,
+          "position_gradient_norm": 0.19674557917951938,
+          "weighted_position_gradient_norm": 0.004595081160555253,
+          "unweighted_gradient_ratio": 21.706679382795055,
+          "gradient_ratio": 0.5069692234308548
+        }
+      ],
+      "gradient_target": 0.2,
+      "recommended_position_weight": 0.01175742223603814,
+      "denoising_eval_seed": 1000046,
+      "denoising": {
+        "initial": {
+          "affected_edges": 11422,
+          "noise_std": 0.002846302231773734,
+          "target_rms": 0.0529795131334818,
+          "relative_perturbation_rmse": 0.2046040258437604,
+          "model_rmse": 0.04272930328221892,
+          "identity_rmse": 0.010839821674352754,
+          "denoising_gain": -2.941882492709022,
+          "pearson": 0.5539750791954742
+        },
+        "final": {
+          "affected_edges": 11422,
+          "noise_std": 0.002846302231773734,
+          "target_rms": 0.0529795131334818,
+          "relative_perturbation_rmse": 0.2046040258437604,
+          "model_rmse": 0.02563035942045796,
+          "identity_rmse": 0.010839821674352754,
+          "denoising_gain": -1.3644631978679067,
+          "pearson": 0.8072789421672355
+        },
+        "best_validation": {
+          "affected_edges": 11422,
+          "noise_std": 0.002846302231773734,
+          "target_rms": 0.0529795131334818,
+          "relative_perturbation_rmse": 0.2046040258437604,
+          "model_rmse": 0.032570631367111316,
+          "identity_rmse": 0.010839821674352754,
+          "denoising_gain": -2.004720220091269,
+          "pearson": 0.6400130349912464
+        }
+      },
+      "dataset": "actor",
+      "split": 4,
+      "seed": 46,
+      "variant": "plainNodefuse_channel_GraphPAE",
+      "hops": 1,
+      "layers": 1,
+      "split_hash": "0dcd61cc68b45bfd5ce49b829fe129497fdbbdad1d6c2fd98b0318240d668ffc",
+      "parameters": 2080815,
+      "args": "Namespace(datasets=['actor'], device='cuda:0', max_epochs=2000, splits=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9], mechanism_check=False, position_weight=None, position_calibration=WindowsPath('exp_results/graphpae_v2_20261201/actor/pilot/position_calibration.json'), noise_eta=0.25, huber_beta=0.1, gradient_epochs=10, gradient_target=0.2, rec_weight=0.05, rec_sampling='uniform', hops=None, layers=None, output=WindowsPath('exp_results/graphpae_v2_20261201/actor/formal/result.json'), variant='plainNodefuse_channel_GraphPAE')",
+      "config": "ModelConfig(hidden_channels=512, learning_rate=0.001, spectral_learning_rate=0.0005, gate_lr_multiplier=0.25, weight_decay=0.0, hops=1, layers=1, patience=100, normalization='layer', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.0, hidden_dropout=0.8, classifier_dropout=0.9, fusion='projected', row_normalize_features=False)",
+      "topology_version": "distance_rbf_scaled_residual_v2"
+    },
+    {
+      "best_epoch": 33,
+      "best_val_accuracy": 0.38856908679008484,
+      "epochs": 133,
+      "training_seconds": 19.128897199999997,
+      "best_test_accuracy": 0.3842105567455292,
+      "best_test_epoch": 29,
+      "test_accuracy": 0.3743421137332916,
+      "test_macro_f1": 0.35741567611694336,
+      "topology_pe_dim": 50,
+      "fusion_ratio": {
+        "initial": 0.05538197234272957,
+        "epoch_1": 0.07657715678215027,
+        "epoch_10": 0.09894158691167831,
+        "epoch_50": 0.08106812089681625,
+        "best_validation": 0.09395516663789749
+      },
+      "topology_diagnostics": {
+        "distance_quantiles": {
+          "q01": 0.002569106873124838,
+          "q25": 0.01145876944065094,
+          "q50": 0.019807543605566025,
+          "q75": 0.03361757844686508,
+          "q95": 0.166761115193367,
+          "q99": 0.17675115168094635
+        },
+        "distance_scale": 0.1667611300945282,
+        "u_coordinate_std": 0.011385208927094936,
+        "topology_scale": 0.05000000074505806
+      },
+      "position_loss_mean": 0.042418258264660835,
+      "position_loss_weight": 0.02335544808537984,
+      "position_mask_ratio": 0.25,
+      "position_noise_eta": 0.25,
+      "position_huber_beta": 0.1,
+      "position_gradients": [
+        {
+          "epoch": 1,
+          "ce_gradient_norm": 0.011395729477367384,
+          "position_gradient_norm": 0.5285678966074182,
+          "weighted_position_gradient_norm": 0.012344940068812975,
+          "unweighted_gradient_ratio": 46.382980362143854,
+          "gradient_ratio": 1.0832952898932433
+        },
+        {
+          "epoch": 2,
+          "ce_gradient_norm": 0.013459226586386649,
+          "position_gradient_norm": 0.46763246020029603,
+          "weighted_position_gradient_norm": 0.010921765647246468,
+          "unweighted_gradient_ratio": 34.74437830168778,
+          "gradient_ratio": 0.8114705236838667
+        },
+        {
+          "epoch": 3,
+          "ce_gradient_norm": 0.009744027280302426,
+          "position_gradient_norm": 0.3680470843649682,
+          "weighted_position_gradient_norm": 0.00859590457186143,
+          "unweighted_gradient_ratio": 37.77155725653649,
+          "gradient_ratio": 0.8821716446089901
+        },
+        {
+          "epoch": 4,
+          "ce_gradient_norm": 0.010400529731454519,
+          "position_gradient_norm": 0.3152128393320466,
+          "weighted_position_gradient_norm": 0.00736193710486479,
+          "unweighted_gradient_ratio": 30.307383127653107,
+          "gradient_ratio": 0.7078425132416191
+        },
+        {
+          "epoch": 5,
+          "ce_gradient_norm": 0.008836449212427853,
+          "position_gradient_norm": 0.2778764042491124,
+          "weighted_position_gradient_norm": 0.006489927933592167,
+          "unweighted_gradient_ratio": 31.44661362698174,
+          "gradient_ratio": 0.7344497520259703
+        },
+        {
+          "epoch": 6,
+          "ce_gradient_norm": 0.00779965765492273,
+          "position_gradient_norm": 0.2325243897269732,
+          "weighted_position_gradient_norm": 0.005430711312852952,
+          "unweighted_gradient_ratio": 29.812127657988167,
+          "gradient_ratio": 0.6962755998308591
+        },
+        {
+          "epoch": 7,
+          "ce_gradient_norm": 0.008250460179168863,
+          "position_gradient_norm": 0.17993482915623224,
+          "weighted_position_gradient_norm": 0.0042024585611100725,
+          "unweighted_gradient_ratio": 21.809065825047043,
+          "gradient_ratio": 0.5093605046675178
+        },
+        {
+          "epoch": 8,
+          "ce_gradient_norm": 0.00820962266627633,
+          "position_gradient_norm": 0.11924522562360398,
+          "weighted_position_gradient_norm": 0.0027850256764814884,
+          "unweighted_gradient_ratio": 14.525055591034299,
+          "gradient_ratio": 0.33923918179365775
+        },
+        {
+          "epoch": 9,
+          "ce_gradient_norm": 0.006971963746798575,
+          "position_gradient_norm": 0.09662969633156294,
+          "weighted_position_gradient_norm": 0.002256829856177837,
+          "unweighted_gradient_ratio": 13.859753123655318,
+          "gradient_ratio": 0.32370074455571285
+        },
+        {
+          "epoch": 10,
+          "ce_gradient_norm": 0.008057071078693679,
+          "position_gradient_norm": 0.4207214948130523,
+          "weighted_position_gradient_norm": 0.009826139030509646,
+          "unweighted_gradient_ratio": 52.217671986710045,
+          "gradient_ratio": 1.2195671272249995
+        }
+      ],
+      "gradient_target": 0.2,
+      "recommended_position_weight": 0.006477313550883306,
+      "denoising_eval_seed": 1000047,
+      "denoising": {
+        "initial": {
+          "affected_edges": 12488,
+          "noise_std": 0.002846302231773734,
+          "target_rms": 0.06906367969130357,
+          "relative_perturbation_rmse": 0.1547180813602686,
+          "model_rmse": 0.08201329345234229,
+          "identity_rmse": 0.010685400013518637,
+          "denoising_gain": -6.675266564525722,
+          "pearson": -0.8168790751851404
+        },
+        "final": {
+          "affected_edges": 12488,
+          "noise_std": 0.002846302231773734,
+          "target_rms": 0.06906367969130357,
+          "relative_perturbation_rmse": 0.1547180813602686,
+          "model_rmse": 0.025576893275378754,
+          "identity_rmse": 0.010685400013518637,
+          "denoising_gain": -1.393629928970384,
+          "pearson": 0.8882354652985912
+        },
+        "best_validation": {
+          "affected_edges": 12488,
+          "noise_std": 0.002846302231773734,
+          "target_rms": 0.06906367969130357,
+          "relative_perturbation_rmse": 0.1547180813602686,
+          "model_rmse": 0.02997566053173189,
+          "identity_rmse": 0.010685400013518637,
+          "denoising_gain": -1.8052913783113569,
+          "pearson": 0.8383220451779354
+        }
+      },
+      "dataset": "actor",
+      "split": 5,
+      "seed": 47,
+      "variant": "plainNodefuse_channel_GraphPAE",
+      "hops": 1,
+      "layers": 1,
+      "split_hash": "b544fb2279d1aa17f3ce3ce4a42add256f805074712cd2152a37ce1cd5c9b6ee",
+      "parameters": 2080815,
+      "args": "Namespace(datasets=['actor'], device='cuda:0', max_epochs=2000, splits=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9], mechanism_check=False, position_weight=None, position_calibration=WindowsPath('exp_results/graphpae_v2_20261201/actor/pilot/position_calibration.json'), noise_eta=0.25, huber_beta=0.1, gradient_epochs=10, gradient_target=0.2, rec_weight=0.05, rec_sampling='uniform', hops=None, layers=None, output=WindowsPath('exp_results/graphpae_v2_20261201/actor/formal/result.json'), variant='plainNodefuse_channel_GraphPAE')",
+      "config": "ModelConfig(hidden_channels=512, learning_rate=0.001, spectral_learning_rate=0.0005, gate_lr_multiplier=0.25, weight_decay=0.0, hops=1, layers=1, patience=100, normalization='layer', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.0, hidden_dropout=0.8, classifier_dropout=0.9, fusion='projected', row_normalize_features=False)",
+      "topology_version": "distance_rbf_scaled_residual_v2"
+    },
+    {
+      "best_epoch": 20,
+      "best_val_accuracy": 0.39514803886413574,
+      "epochs": 120,
+      "training_seconds": 17.392235200000016,
+      "best_test_accuracy": 0.3881579041481018,
+      "best_test_epoch": 17,
+      "test_accuracy": 0.38289475440979004,
+      "test_macro_f1": 0.3447025418281555,
+      "topology_pe_dim": 50,
+      "fusion_ratio": {
+        "initial": 0.05314791575074196,
+        "epoch_1": 0.06500063091516495,
+        "epoch_10": 0.11616572737693787,
+        "epoch_50": 0.0884438157081604,
+        "best_validation": 0.08389131724834442
+      },
+      "topology_diagnostics": {
+        "distance_quantiles": {
+          "q01": 0.002569106873124838,
+          "q25": 0.01145876944065094,
+          "q50": 0.019807543605566025,
+          "q75": 0.03361757844686508,
+          "q95": 0.166761115193367,
+          "q99": 0.17675115168094635
+        },
+        "distance_scale": 0.1667611300945282,
+        "u_coordinate_std": 0.011385208927094936,
+        "topology_scale": 0.05000000074505806
+      },
+      "position_loss_mean": 0.04163456880487502,
+      "position_loss_weight": 0.02335544808537984,
+      "position_mask_ratio": 0.25,
+      "position_noise_eta": 0.25,
+      "position_huber_beta": 0.1,
+      "position_gradients": [
+        {
+          "epoch": 1,
+          "ce_gradient_norm": 0.0216434255795943,
+          "position_gradient_norm": 0.5294761133763995,
+          "weighted_position_gradient_norm": 0.01236615187841119,
+          "unweighted_gradient_ratio": 24.463600339270364,
+          "gradient_ratio": 0.5713583477053096
+        },
+        {
+          "epoch": 2,
+          "ce_gradient_norm": 0.02869988769542036,
+          "position_gradient_norm": 0.4793146842577712,
+          "weighted_position_gradient_norm": 0.011194609224742604,
+          "unweighted_gradient_ratio": 16.700925429668303,
+          "gradient_ratio": 0.390057596850418
+        },
+        {
+          "epoch": 3,
+          "ce_gradient_norm": 0.014617497305860958,
+          "position_gradient_norm": 0.5239778650935202,
+          "weighted_position_gradient_norm": 0.012237737826079871,
+          "unweighted_gradient_ratio": 35.8459354630825,
+          "gradient_ratio": 0.8371978847798994
+        },
+        {
+          "epoch": 4,
+          "ce_gradient_norm": 0.01214854157720659,
+          "position_gradient_norm": 0.5033204634141795,
+          "weighted_position_gradient_norm": 0.011755274953579191,
+          "unweighted_gradient_ratio": 41.4305256457361,
+          "gradient_ratio": 0.9676284908689875
+        },
+        {
+          "epoch": 5,
+          "ce_gradient_norm": 0.009102428019054285,
+          "position_gradient_norm": 0.23472263292371734,
+          "weighted_position_gradient_norm": 0.005482052267713549,
+          "unweighted_gradient_ratio": 25.786815606405366,
+          "gradient_ratio": 0.6022626331826632
+        },
+        {
+          "epoch": 6,
+          "ce_gradient_norm": 0.012838888414452165,
+          "position_gradient_norm": 0.11707779190396092,
+          "weighted_position_gradient_norm": 0.0027344042907638632,
+          "unweighted_gradient_ratio": 9.118997542112186,
+          "gradient_ratio": 0.21297827368550754
+        },
+        {
+          "epoch": 7,
+          "ce_gradient_norm": 0.01024548059524183,
+          "position_gradient_norm": 0.28245899721802264,
+          "weighted_position_gradient_norm": 0.006596956445773976,
+          "unweighted_gradient_ratio": 27.569131049023913,
+          "gradient_ratio": 0.6438894089745114
+        },
+        {
+          "epoch": 8,
+          "ce_gradient_norm": 0.008125290173479334,
+          "position_gradient_norm": 0.5493627151938182,
+          "weighted_position_gradient_norm": 0.012830612374752531,
+          "unweighted_gradient_ratio": 67.61145797836336,
+          "gradient_ratio": 1.579095896790506
+        },
+        {
+          "epoch": 9,
+          "ce_gradient_norm": 0.008117536831845663,
+          "position_gradient_norm": 0.5743016764856129,
+          "weighted_position_gradient_norm": 0.01341307299050634,
+          "unweighted_gradient_ratio": 70.7482686326521,
+          "gradient_ratio": 1.652357515180413
+        },
+        {
+          "epoch": 10,
+          "ce_gradient_norm": 0.00857063919394872,
+          "position_gradient_norm": 0.49489698729887815,
+          "weighted_position_gradient_norm": 0.011558540894469834,
+          "unweighted_gradient_ratio": 57.74329965850805,
+          "gradient_ratio": 1.3486206374528162
+        }
+      ],
+      "gradient_target": 0.2,
+      "recommended_position_weight": 0.00630764930166299,
+      "denoising_eval_seed": 1000048,
+      "denoising": {
+        "initial": {
+          "affected_edges": 12749,
+          "noise_std": 0.002846302231773734,
+          "target_rms": 0.06930378587141231,
+          "relative_perturbation_rmse": 0.15440940709685677,
+          "model_rmse": 0.07387149775116046,
+          "identity_rmse": 0.010701156485972294,
+          "denoising_gain": -5.9031321846377605,
+          "pearson": 0.8001839436134387
+        },
+        "final": {
+          "affected_edges": 12749,
+          "noise_std": 0.002846302231773734,
+          "target_rms": 0.06930378587141231,
+          "relative_perturbation_rmse": 0.15440940709685677,
+          "model_rmse": 0.02677178241132605,
+          "identity_rmse": 0.010701156485972294,
+          "denoising_gain": -1.5017653415703323,
+          "pearson": 0.8767557054815793
+        },
+        "best_validation": {
+          "affected_edges": 12749,
+          "noise_std": 0.002846302231773734,
+          "target_rms": 0.06930378587141231,
+          "relative_perturbation_rmse": 0.15440940709685677,
+          "model_rmse": 0.032356169046316524,
+          "identity_rmse": 0.010701156485972294,
+          "denoising_gain": -2.0236142316702774,
+          "pearson": 0.8231060879249438
+        }
+      },
+      "dataset": "actor",
+      "split": 6,
+      "seed": 48,
+      "variant": "plainNodefuse_channel_GraphPAE",
+      "hops": 1,
+      "layers": 1,
+      "split_hash": "a3be404e9f405a659c59c875f3726bb67d33b52822103c9605b00841925ecec0",
+      "parameters": 2080815,
+      "args": "Namespace(datasets=['actor'], device='cuda:0', max_epochs=2000, splits=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9], mechanism_check=False, position_weight=None, position_calibration=WindowsPath('exp_results/graphpae_v2_20261201/actor/pilot/position_calibration.json'), noise_eta=0.25, huber_beta=0.1, gradient_epochs=10, gradient_target=0.2, rec_weight=0.05, rec_sampling='uniform', hops=None, layers=None, output=WindowsPath('exp_results/graphpae_v2_20261201/actor/formal/result.json'), variant='plainNodefuse_channel_GraphPAE')",
+      "config": "ModelConfig(hidden_channels=512, learning_rate=0.001, spectral_learning_rate=0.0005, gate_lr_multiplier=0.25, weight_decay=0.0, hops=1, layers=1, patience=100, normalization='layer', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.0, hidden_dropout=0.8, classifier_dropout=0.9, fusion='projected', row_normalize_features=False)",
+      "topology_version": "distance_rbf_scaled_residual_v2"
+    },
+    {
+      "best_epoch": 22,
+      "best_val_accuracy": 0.40008223056793213,
+      "epochs": 122,
+      "training_seconds": 17.6704072,
+      "best_test_accuracy": 0.36315789818763733,
+      "best_test_epoch": 21,
+      "test_accuracy": 0.36052632331848145,
+      "test_macro_f1": 0.3395114541053772,
+      "topology_pe_dim": 50,
+      "fusion_ratio": {
+        "initial": 0.053623419255018234,
+        "epoch_1": 0.06513575464487076,
+        "epoch_10": 0.10425369441509247,
+        "epoch_50": 0.08187294751405716,
+        "best_validation": 0.08166017383337021
+      },
+      "topology_diagnostics": {
+        "distance_quantiles": {
+          "q01": 0.002569106873124838,
+          "q25": 0.01145876944065094,
+          "q50": 0.019807543605566025,
+          "q75": 0.03361757844686508,
+          "q95": 0.166761115193367,
+          "q99": 0.17675115168094635
+        },
+        "distance_scale": 0.1667611300945282,
+        "u_coordinate_std": 0.011385208927094936,
+        "topology_scale": 0.05000000074505806
+      },
+      "position_loss_mean": 0.04925072845071554,
+      "position_loss_weight": 0.02335544808537984,
+      "position_mask_ratio": 0.25,
+      "position_noise_eta": 0.25,
+      "position_huber_beta": 0.1,
+      "position_gradients": [
+        {
+          "epoch": 1,
+          "ce_gradient_norm": 0.0163186861859004,
+          "position_gradient_norm": 0.6259930661207661,
+          "weighted_position_gradient_norm": 0.014620348557591301,
+          "unweighted_gradient_ratio": 38.360506412781774,
+          "gradient_ratio": 0.8959268160526052
+        },
+        {
+          "epoch": 2,
+          "ce_gradient_norm": 0.03814104313827035,
+          "position_gradient_norm": 0.6074373084381307,
+          "weighted_position_gradient_norm": 0.014186970522349622,
+          "unweighted_gradient_ratio": 15.926080107984985,
+          "gradient_ratio": 0.3719607371656439
+        },
+        {
+          "epoch": 3,
+          "ce_gradient_norm": 0.011810688218531705,
+          "position_gradient_norm": 0.5889557849775268,
+          "weighted_position_gradient_norm": 0.013755326260626758,
+          "unweighted_gradient_ratio": 49.866339203125534,
+          "gradient_ratio": 1.16465069646654
+        },
+        {
+          "epoch": 4,
+          "ce_gradient_norm": 0.01381612984066909,
+          "position_gradient_norm": 0.5681793032303872,
+          "weighted_position_gradient_norm": 0.0132700822197846,
+          "unweighted_gradient_ratio": 41.12434594503977,
+          "gradient_ratio": 0.9604775267645773
+        },
+        {
+          "epoch": 5,
+          "ce_gradient_norm": 0.011512303743259239,
+          "position_gradient_norm": 0.5021628606387601,
+          "weighted_position_gradient_norm": 0.011728238622054394,
+          "unweighted_gradient_ratio": 43.61966742661478,
+          "gradient_ratio": 1.0187568780838356
+        },
+        {
+          "epoch": 6,
+          "ce_gradient_norm": 0.011540847344073077,
+          "position_gradient_norm": 0.37797603253089296,
+          "weighted_position_gradient_norm": 0.008827799605293112,
+          "unweighted_gradient_ratio": 32.751150866946986,
+          "gradient_ratio": 0.7649178038094233
+        },
+        {
+          "epoch": 7,
+          "ce_gradient_norm": 0.009557947385084536,
+          "position_gradient_norm": 0.2198009527835459,
+          "weighted_position_gradient_norm": 0.005133549741853131,
+          "unweighted_gradient_ratio": 22.996669044606293,
+          "gradient_ratio": 0.5370975100079639
+        },
+        {
+          "epoch": 8,
+          "ce_gradient_norm": 0.00931409864107569,
+          "position_gradient_norm": 0.3184222516267911,
+          "weighted_position_gradient_norm": 0.007436894367099276,
+          "unweighted_gradient_ratio": 34.18712468733627,
+          "gradient_ratio": 0.7984556158234898
+        },
+        {
+          "epoch": 9,
+          "ce_gradient_norm": 0.008921210976279554,
+          "position_gradient_norm": 0.2537373639597132,
+          "weighted_position_gradient_norm": 0.005926149831282211,
+          "unweighted_gradient_ratio": 28.442031536517725,
+          "gradient_ratio": 0.6642763909938759
+        },
+        {
+          "epoch": 10,
+          "ce_gradient_norm": 0.009298879724217508,
+          "position_gradient_norm": 0.37734125268914476,
+          "weighted_position_gradient_norm": 0.008812974037653517,
+          "unweighted_gradient_ratio": 40.579216404513545,
+          "gradient_ratio": 0.94774578208101
+        }
+      ],
+      "gradient_target": 0.2,
+      "recommended_position_weight": 0.005513619038063244,
+      "denoising_eval_seed": 1000049,
+      "denoising": {
+        "initial": {
+          "affected_edges": 11546,
+          "noise_std": 0.002846302231773734,
+          "target_rms": 0.0539800744758586,
+          "relative_perturbation_rmse": 0.2039454999843588,
+          "model_rmse": 0.07665212151388104,
+          "identity_rmse": 0.011008993278171906,
+          "denoising_gain": -5.96268219782304,
+          "pearson": -0.5758562817070869
+        },
+        "final": {
+          "affected_edges": 11546,
+          "noise_std": 0.002846302231773734,
+          "target_rms": 0.0539800744758586,
+          "relative_perturbation_rmse": 0.2039454999843588,
+          "model_rmse": 0.030035207034561858,
+          "identity_rmse": 0.011008993278171906,
+          "denoising_gain": -1.728242835256717,
+          "pearson": 0.7528920851200286
+        },
+        "best_validation": {
+          "affected_edges": 11546,
+          "noise_std": 0.002846302231773734,
+          "target_rms": 0.0539800744758586,
+          "relative_perturbation_rmse": 0.2039454999843588,
+          "model_rmse": 0.03632802637554007,
+          "identity_rmse": 0.011008993278171906,
+          "denoising_gain": -2.2998499915128034,
+          "pearson": 0.5961293852852081
+        }
+      },
+      "dataset": "actor",
+      "split": 7,
+      "seed": 49,
+      "variant": "plainNodefuse_channel_GraphPAE",
+      "hops": 1,
+      "layers": 1,
+      "split_hash": "c0e390237d4f2ddb960701f38fde44329f92ce0b676ff556fac3d19b8ece1bee",
+      "parameters": 2080815,
+      "args": "Namespace(datasets=['actor'], device='cuda:0', max_epochs=2000, splits=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9], mechanism_check=False, position_weight=None, position_calibration=WindowsPath('exp_results/graphpae_v2_20261201/actor/pilot/position_calibration.json'), noise_eta=0.25, huber_beta=0.1, gradient_epochs=10, gradient_target=0.2, rec_weight=0.05, rec_sampling='uniform', hops=None, layers=None, output=WindowsPath('exp_results/graphpae_v2_20261201/actor/formal/result.json'), variant='plainNodefuse_channel_GraphPAE')",
+      "config": "ModelConfig(hidden_channels=512, learning_rate=0.001, spectral_learning_rate=0.0005, gate_lr_multiplier=0.25, weight_decay=0.0, hops=1, layers=1, patience=100, normalization='layer', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.0, hidden_dropout=0.8, classifier_dropout=0.9, fusion='projected', row_normalize_features=False)",
+      "topology_version": "distance_rbf_scaled_residual_v2"
+    },
+    {
+      "best_epoch": 19,
+      "best_val_accuracy": 0.37294408679008484,
+      "epochs": 119,
+      "training_seconds": 17.151634299999984,
+      "best_test_accuracy": 0.3835526406764984,
+      "best_test_epoch": 20,
+      "test_accuracy": 0.37763160467147827,
+      "test_macro_f1": 0.3496343791484833,
+      "topology_pe_dim": 50,
+      "fusion_ratio": {
+        "initial": 0.054229799658060074,
+        "epoch_1": 0.06544116139411926,
+        "epoch_10": 0.1170969158411026,
+        "epoch_50": 0.0861998125910759,
+        "best_validation": 0.08613130450248718
+      },
+      "topology_diagnostics": {
+        "distance_quantiles": {
+          "q01": 0.002569106873124838,
+          "q25": 0.01145876944065094,
+          "q50": 0.019807543605566025,
+          "q75": 0.03361757844686508,
+          "q95": 0.166761115193367,
+          "q99": 0.17675115168094635
+        },
+        "distance_scale": 0.1667611300945282,
+        "u_coordinate_std": 0.011385208927094936,
+        "topology_scale": 0.05000000074505806
+      },
+      "position_loss_mean": 0.03804115392267704,
+      "position_loss_weight": 0.02335544808537984,
+      "position_mask_ratio": 0.25,
+      "position_noise_eta": 0.25,
+      "position_huber_beta": 0.1,
+      "position_gradients": [
+        {
+          "epoch": 1,
+          "ce_gradient_norm": 0.021766300429653787,
+          "position_gradient_norm": 0.27563212265467857,
+          "weighted_position_gradient_norm": 0.006437511731324393,
+          "unweighted_gradient_ratio": 12.663250860330034,
+          "gradient_ratio": 0.2957558980605797
+        },
+        {
+          "epoch": 2,
+          "ce_gradient_norm": 0.03507738462541247,
+          "position_gradient_norm": 0.10472587336121192,
+          "weighted_position_gradient_norm": 0.0024459196984838484,
+          "unweighted_gradient_ratio": 2.985566754094766,
+          "gradient_ratio": 0.06972924933069631
+        },
+        {
+          "epoch": 3,
+          "ce_gradient_norm": 0.014671131290637686,
+          "position_gradient_norm": 0.07088138191119972,
+          "weighted_position_gradient_norm": 0.0016554664354470068,
+          "unweighted_gradient_ratio": 4.831350800575344,
+          "gradient_ratio": 0.11283836280509578
+        },
+        {
+          "epoch": 4,
+          "ce_gradient_norm": 0.013642751321897332,
+          "position_gradient_norm": 0.1539769020462145,
+          "weighted_position_gradient_norm": 0.0035961995420879795,
+          "unweighted_gradient_ratio": 11.28635261333153,
+          "gradient_ratio": 0.26359782253395564
+        },
+        {
+          "epoch": 5,
+          "ce_gradient_norm": 0.01429806236981233,
+          "position_gradient_norm": 0.17591364520173328,
+          "weighted_position_gradient_norm": 0.00410854200801901,
+          "unweighted_gradient_ratio": 12.303320592644674,
+          "gradient_ratio": 0.2873495653792974
+        },
+        {
+          "epoch": 6,
+          "ce_gradient_norm": 0.011572851847013545,
+          "position_gradient_norm": 0.16312023563009143,
+          "weighted_position_gradient_norm": 0.003809746194933527,
+          "unweighted_gradient_ratio": 14.095076803224666,
+          "gradient_ratio": 0.3291968345371553
+        },
+        {
+          "epoch": 7,
+          "ce_gradient_norm": 0.010333049273888027,
+          "position_gradient_norm": 0.12466454292630756,
+          "weighted_position_gradient_norm": 0.002911596260402983,
+          "unweighted_gradient_ratio": 12.064642257080349,
+          "gradient_ratio": 0.28177512590391995
+        },
+        {
+          "epoch": 8,
+          "ce_gradient_norm": 0.008889477484000775,
+          "position_gradient_norm": 0.40959637248214287,
+          "weighted_position_gradient_norm": 0.009566306813466591,
+          "unweighted_gradient_ratio": 46.07654085105173,
+          "gradient_ratio": 1.0761382578006222
+        },
+        {
+          "epoch": 9,
+          "ce_gradient_norm": 0.009043901274206633,
+          "position_gradient_norm": 0.4986698553298703,
+          "weighted_position_gradient_norm": 0.011646657917900661,
+          "unweighted_gradient_ratio": 55.138799081868214,
+          "gradient_ratio": 1.2877913594467627
+        },
+        {
+          "epoch": 10,
+          "ce_gradient_norm": 0.008833705453954066,
+          "position_gradient_norm": 0.12673770569700685,
+          "weighted_position_gradient_norm": 0.002960015905866592,
+          "unweighted_gradient_ratio": 14.3470603976195,
+          "gradient_ratio": 0.3350820242944113
+        }
+      ],
+      "gradient_target": 0.2,
+      "recommended_position_weight": 0.016021422915573815,
+      "denoising_eval_seed": 1000050,
+      "denoising": {
+        "initial": {
+          "affected_edges": 11972,
+          "noise_std": 0.002846302231773734,
+          "target_rms": 0.06952063903822603,
+          "relative_perturbation_rmse": 0.160040775167748,
+          "model_rmse": 0.0631655421818764,
+          "identity_rmse": 0.011126136961834896,
+          "denoising_gain": -4.677221339135778,
+          "pearson": 0.6343750293832181
+        },
+        "final": {
+          "affected_edges": 11972,
+          "noise_std": 0.002846302231773734,
+          "target_rms": 0.06952063903822603,
+          "relative_perturbation_rmse": 0.160040775167748,
+          "model_rmse": 0.024241293064977822,
+          "identity_rmse": 0.011126136961834896,
+          "denoising_gain": -1.1787699673418368,
+          "pearson": 0.9012155018131165
+        },
+        "best_validation": {
+          "affected_edges": 11972,
+          "noise_std": 0.002846302231773734,
+          "target_rms": 0.06952063903822603,
+          "relative_perturbation_rmse": 0.160040775167748,
+          "model_rmse": 0.038369319952783386,
+          "identity_rmse": 0.011126136961834896,
+          "denoising_gain": -2.4485751959012023,
+          "pearson": 0.8423435087764127
+        }
+      },
+      "dataset": "actor",
+      "split": 8,
+      "seed": 50,
+      "variant": "plainNodefuse_channel_GraphPAE",
+      "hops": 1,
+      "layers": 1,
+      "split_hash": "13f934ccc393fe88e1b4613a586a7baba67e7e1a68e43790b02185448efb8db7",
+      "parameters": 2080815,
+      "args": "Namespace(datasets=['actor'], device='cuda:0', max_epochs=2000, splits=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9], mechanism_check=False, position_weight=None, position_calibration=WindowsPath('exp_results/graphpae_v2_20261201/actor/pilot/position_calibration.json'), noise_eta=0.25, huber_beta=0.1, gradient_epochs=10, gradient_target=0.2, rec_weight=0.05, rec_sampling='uniform', hops=None, layers=None, output=WindowsPath('exp_results/graphpae_v2_20261201/actor/formal/result.json'), variant='plainNodefuse_channel_GraphPAE')",
+      "config": "ModelConfig(hidden_channels=512, learning_rate=0.001, spectral_learning_rate=0.0005, gate_lr_multiplier=0.25, weight_decay=0.0, hops=1, layers=1, patience=100, normalization='layer', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.0, hidden_dropout=0.8, classifier_dropout=0.9, fusion='projected', row_normalize_features=False)",
+      "topology_version": "distance_rbf_scaled_residual_v2"
+    },
+    {
+      "best_epoch": 22,
+      "best_val_accuracy": 0.38445723056793213,
+      "epochs": 122,
+      "training_seconds": 17.616919699999983,
+      "best_test_accuracy": 0.3927631676197052,
+      "best_test_epoch": 24,
+      "test_accuracy": 0.3861842155456543,
+      "test_macro_f1": 0.35464736819267273,
+      "topology_pe_dim": 50,
+      "fusion_ratio": {
+        "initial": 0.05501217022538185,
+        "epoch_1": 0.06525571644306183,
+        "epoch_10": 0.10145314782857895,
+        "epoch_50": 0.08293475210666656,
+        "best_validation": 0.08208376169204712
+      },
+      "topology_diagnostics": {
+        "distance_quantiles": {
+          "q01": 0.002569106873124838,
+          "q25": 0.01145876944065094,
+          "q50": 0.019807543605566025,
+          "q75": 0.03361757844686508,
+          "q95": 0.166761115193367,
+          "q99": 0.17675115168094635
+        },
+        "distance_scale": 0.1667611300945282,
+        "u_coordinate_std": 0.011385208927094936,
+        "topology_scale": 0.05000000074505806
+      },
+      "position_loss_mean": 0.038575084162417984,
+      "position_loss_weight": 0.02335544808537984,
+      "position_mask_ratio": 0.25,
+      "position_noise_eta": 0.25,
+      "position_huber_beta": 0.1,
+      "position_gradients": [
+        {
+          "epoch": 1,
+          "ce_gradient_norm": 0.021958654726159862,
+          "position_gradient_norm": 0.45215597981071165,
+          "weighted_position_gradient_norm": 0.010560305512963131,
+          "unweighted_gradient_ratio": 20.59124228823801,
+          "gradient_ratio": 0.48091769027642084
+        },
+        {
+          "epoch": 2,
+          "ce_gradient_norm": 0.028828195267598375,
+          "position_gradient_norm": 0.26171253372686837,
+          "weighted_position_gradient_norm": 0.006112413494751095,
+          "unweighted_gradient_ratio": 9.078353025169891,
+          "gradient_ratio": 0.2120290027801064
+        },
+        {
+          "epoch": 3,
+          "ce_gradient_norm": 0.013805856117044235,
+          "position_gradient_norm": 0.1518315317623355,
+          "weighted_position_gradient_norm": 0.003546093457798927,
+          "unweighted_gradient_ratio": 10.997618000950473,
+          "gradient_ratio": 0.25685429628403755
+        },
+        {
+          "epoch": 4,
+          "ce_gradient_norm": 0.010887237721977928,
+          "position_gradient_norm": 0.211632280183215,
+          "weighted_position_gradient_norm": 0.004942766733009639,
+          "unweighted_gradient_ratio": 19.438565186884553,
+          "gradient_ratio": 0.453996400076554
+        },
+        {
+          "epoch": 5,
+          "ce_gradient_norm": 0.009825082852394482,
+          "position_gradient_norm": 0.11117992836946733,
+          "weighted_position_gradient_norm": 0.0025966570451693436,
+          "unweighted_gradient_ratio": 11.31592781744895,
+          "gradient_ratio": 0.26428856467833456
+        },
+        {
+          "epoch": 6,
+          "ce_gradient_norm": 0.009450442064910539,
+          "position_gradient_norm": 0.20129201884303433,
+          "weighted_position_gradient_norm": 0.004701265296089789,
+          "unweighted_gradient_ratio": 21.29974634405,
+          "gradient_ratio": 0.4974651199702188
+        },
+        {
+          "epoch": 7,
+          "ce_gradient_norm": 0.010597724910204324,
+          "position_gradient_norm": 0.38190277338144724,
+          "weighted_position_gradient_norm": 0.008919510397372973,
+          "unweighted_gradient_ratio": 36.03629803390017,
+          "gradient_ratio": 0.841643887920031
+        },
+        {
+          "epoch": 8,
+          "ce_gradient_norm": 0.007750187894136572,
+          "position_gradient_norm": 0.29116399708020907,
+          "weighted_position_gradient_norm": 0.00680026561813851,
+          "unweighted_gradient_ratio": 37.56863717625755,
+          "gradient_ratio": 0.8774323552085543
+        },
+        {
+          "epoch": 9,
+          "ce_gradient_norm": 0.008717312149314196,
+          "position_gradient_norm": 0.2740391854229401,
+          "weighted_position_gradient_norm": 0.006400307968505257,
+          "unweighted_gradient_ratio": 31.43620197345611,
+          "gradient_ratio": 0.7342065831925695
+        },
+        {
+          "epoch": 10,
+          "ce_gradient_norm": 0.009418105588829905,
+          "position_gradient_norm": 0.25108026516851484,
+          "weighted_position_gradient_norm": 0.005864092098406652,
+          "unweighted_gradient_ratio": 26.65931728771895,
+          "gradient_ratio": 0.6226403009049892
+        }
+      ],
+      "gradient_target": 0.2,
+      "recommended_position_weight": 0.009548592980488766,
+      "denoising_eval_seed": 1000051,
+      "denoising": {
+        "initial": {
+          "affected_edges": 11378,
+          "noise_std": 0.002846302231773734,
+          "target_rms": 0.053596986575530525,
+          "relative_perturbation_rmse": 0.20638725043633568,
+          "model_rmse": 0.053116358668636975,
+          "identity_rmse": 0.01106173469099694,
+          "denoising_gain": -3.801810941268368,
+          "pearson": -0.5007069633160735
+        },
+        "final": {
+          "affected_edges": 11378,
+          "noise_std": 0.002846302231773734,
+          "target_rms": 0.053596986575530525,
+          "relative_perturbation_rmse": 0.20638725043633568,
+          "model_rmse": 0.02698512300745549,
+          "identity_rmse": 0.01106173469099694,
+          "denoising_gain": -1.4395019191174847,
+          "pearson": 0.7819479471961664
+        },
+        "best_validation": {
+          "affected_edges": 11378,
+          "noise_std": 0.002846302231773734,
+          "target_rms": 0.053596986575530525,
+          "relative_perturbation_rmse": 0.20638725043633568,
+          "model_rmse": 0.033392862961069456,
+          "identity_rmse": 0.01106173469099694,
+          "denoising_gain": -2.0187727236169972,
+          "pearson": 0.6372386559908387
+        }
+      },
+      "dataset": "actor",
+      "split": 9,
+      "seed": 51,
+      "variant": "plainNodefuse_channel_GraphPAE",
+      "hops": 1,
+      "layers": 1,
+      "split_hash": "cc82ebeb42606dda6b4089f38819876d1d5153bd7a0d8538a6585d9e76daf0b4",
+      "parameters": 2080815,
+      "args": "Namespace(datasets=['actor'], device='cuda:0', max_epochs=2000, splits=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9], mechanism_check=False, position_weight=None, position_calibration=WindowsPath('exp_results/graphpae_v2_20261201/actor/pilot/position_calibration.json'), noise_eta=0.25, huber_beta=0.1, gradient_epochs=10, gradient_target=0.2, rec_weight=0.05, rec_sampling='uniform', hops=None, layers=None, output=WindowsPath('exp_results/graphpae_v2_20261201/actor/formal/result.json'), variant='plainNodefuse_channel_GraphPAE')",
+      "config": "ModelConfig(hidden_channels=512, learning_rate=0.001, spectral_learning_rate=0.0005, gate_lr_multiplier=0.25, weight_decay=0.0, hops=1, layers=1, patience=100, normalization='layer', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.0, hidden_dropout=0.8, classifier_dropout=0.9, fusion='projected', row_normalize_features=False)",
+      "topology_version": "distance_rbf_scaled_residual_v2"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+Date: 2026-12-01 18:47:34
+Dataset: chameleon
+Variant: plainNodefuse_channel
+Sampling: none
+Rec Weight: 0
+Val-selected Test: 47.87% ± 4.04%
+Val-selected Test Macro-F1: 42.89% ± 3.25%
+n=10
+
+Date: 2026-12-01 18:50:39
+Dataset: chameleon
+Variant: plainNodefuse_channel_TopoFuse
+Sampling: none
+Rec Weight: 0
+Val-selected Test: 41.97% ± 4.58%
+Val-selected Test Macro-F1: 37.68% ± 4.64%
+n=10
+
+Date: 2026-12-01 18:53:43
+Dataset: chameleon
+Variant: plainNodefuse_channel_GraphPAE
+Sampling: none
+Rec Weight: 0
+Position Loss Weight: 0.0285219
+Position Noise Eta: 0.25
+Position Huber Beta: 0.1
+Mean Position Loss: 0.083603
+Val-selected Test: 42.53% ± 3.90%
+Val-selected Test Macro-F1: 37.92% ± 3.79%
+n=10
+

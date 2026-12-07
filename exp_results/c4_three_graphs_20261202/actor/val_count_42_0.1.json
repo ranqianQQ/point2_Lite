@@ -1,0 +1,74 @@
+[
+  {
+    "best_epoch": 38,
+    "best_val_accuracy": 0.38240131735801697,
+    "epochs": 138,
+    "training_seconds": 20.777824599999974,
+    "four_cycle": {
+      "nodes": 7600,
+      "chordless_cycles": 47606,
+      "covered_nodes": 4065,
+      "bias_limit": 0.1,
+      "coefficients": [
+        -0.03391922637820244
+      ],
+      "mean_abs_hop_shift": 0.0010529056889936328,
+      "max_abs_hop_shift": 0.007305949926376343
+    },
+    "dataset": "actor",
+    "split": 0,
+    "seed": 42,
+    "split_hash": "81701da1656303b0a3ce80eceb092eae57ca49bfd1514592459b8742e0fa327b",
+    "config": "ModelConfig(hidden_channels=512, learning_rate=0.001, spectral_learning_rate=0.0005, gate_lr_multiplier=0.25, weight_decay=0.0, hops=1, layers=1, patience=100, normalization='layer', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.0, hidden_dropout=0.8, classifier_dropout=0.9, fusion='projected', row_normalize_features=False)",
+    "source": "new",
+    "mode": "count"
+  },
+  {
+    "best_epoch": 19,
+    "best_val_accuracy": 0.3630756735801697,
+    "epochs": 119,
+    "training_seconds": 22.94881870000006,
+    "four_cycle": {
+      "nodes": 7600,
+      "chordless_cycles": 47606,
+      "covered_nodes": 4065,
+      "bias_limit": 0.1,
+      "coefficients": [
+        -0.011621030047535896
+      ],
+      "mean_abs_hop_shift": 0.00036046552122570574,
+      "max_abs_hop_shift": 0.0026419758796691895
+    },
+    "dataset": "actor",
+    "split": 1,
+    "seed": 43,
+    "split_hash": "b5f679fd53e82f78c93e053e6bd0905831ca0c2c305855b1c5f72a6a1969d109",
+    "config": "ModelConfig(hidden_channels=512, learning_rate=0.001, spectral_learning_rate=0.0005, gate_lr_multiplier=0.25, weight_decay=0.0, hops=1, layers=1, patience=100, normalization='layer', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.0, hidden_dropout=0.8, classifier_dropout=0.9, fusion='projected', row_normalize_features=False)",
+    "source": "new",
+    "mode": "count"
+  },
+  {
+    "best_epoch": 24,
+    "best_val_accuracy": 0.38240131735801697,
+    "epochs": 124,
+    "training_seconds": 29.59020709999993,
+    "four_cycle": {
+      "nodes": 7600,
+      "chordless_cycles": 47606,
+      "covered_nodes": 4065,
+      "bias_limit": 0.1,
+      "coefficients": [
+        -0.020637720823287964
+      ],
+      "mean_abs_hop_shift": 0.0006685469998046756,
+      "max_abs_hop_shift": 0.004747480154037476
+    },
+    "dataset": "actor",
+    "split": 2,
+    "seed": 44,
+    "split_hash": "20a17014fe71268c1c4c184711d50b2ef0c63214108581482937e5209b36788c",
+    "config": "ModelConfig(hidden_channels=512, learning_rate=0.001, spectral_learning_rate=0.0005, gate_lr_multiplier=0.25, weight_decay=0.0, hops=1, layers=1, patience=100, normalization='layer', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.0, hidden_dropout=0.8, classifier_dropout=0.9, fusion='projected', row_normalize_features=False)",
+    "source": "new",
+    "mode": "count"
+  }
+]

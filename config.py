@@ -11,7 +11,9 @@ PROJECT_ROOT = Path(__file__).resolve().parent
 DEFAULT_DATA_DIR = Path(__file__).resolve().parent / "data"
 DEFAULT_EXPERIMENT_DIR = PROJECT_ROOT / "exp_results"
 
-DATASETS = (
+WEBKB = ("cornell", "texas", "wisconsin")
+DATASETS = WEBKB + (
+    "cora",
     "chameleon",
     "actor",
     "pubmed",
@@ -53,6 +55,12 @@ def _setting(**values: object) -> ModelConfig:
 
 
 MODEL_SETTINGS: Dict[str, ModelConfig] = {
+    **dict.fromkeys((*WEBKB, "cora"), _setting(
+        hidden_channels=64, learning_rate=.005, spectral_learning_rate=.005,
+        gate_lr_multiplier=1., weight_decay=5e-4, hops=1, layers=1,
+        patience=60, normalization="layer", activation="relu", pre_linear=False,
+        cache_hops=False, input_dropout=.5, hidden_dropout=.5, classifier_dropout=.5,
+        fusion="projected")),
     "chameleon": _setting(
         hidden_channels=128, learning_rate=.001, spectral_learning_rate=.0005,
         gate_lr_multiplier=.25, weight_decay=0.0001, hops=1, layers=5,

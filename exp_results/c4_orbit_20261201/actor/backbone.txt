@@ -1,0 +1,36 @@
+Date: 2026-12-01 23:35:42
+Dataset: actor
+Variant: plainNodefuse_channel
+Sampling: none
+Rec Weight: 0
+Val-selected Test: 37.89% ± 1.52%
+Val-selected Test Macro-F1: 34.94% ± 1.83%
+n=10
+
+Date: 2026-12-01 23:37:42
+Dataset: actor
+Variant: plainNodefuse_channel_C4Count
+Sampling: none
+Rec Weight: 0
+Val-selected Test: 37.80% ± 1.22%
+Val-selected Test Macro-F1: 34.95% ± 1.36%
+n=10
+
+Date: 2026-12-01 23:39:36
+Dataset: actor
+Variant: plainNodefuse_channel_C4Orbit
+Sampling: none
+Rec Weight: 0
+Val-selected Test: 37.88% ± 1.15%
+Val-selected Test Macro-F1: 35.12% ± 1.35%
+n=10
+
+Date: 2026-12-01 23:41:31
+Dataset: actor
+Variant: plainNodefuse_channel_C4Shuffle
+Sampling: none
+Rec Weight: 0
+Val-selected Test: 37.87% ± 1.24%
+Val-selected Test Macro-F1: 35.13% ± 1.41%
+n=10
+

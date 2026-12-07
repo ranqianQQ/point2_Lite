@@ -1,0 +1,5 @@
+Microsoft Visual C++ Redistributable is not installed, this may lead to the DLL load failure.
+                 It can be downloaded at https://aka.ms/vs/16/release/vc_redist.x64.exe
+Epoch [50/50] | Loss: 0.4468 | Pos: 0.0369 | Val: 36.43%
+actor split 0: recommended position weight = 0.02335544808537984; diagnostics: exp_results\graphpae_v2_20261201\actor\pilot\actor_plainNodefuse_channel_GraphPAE\backbone18-53-59.json
+Position calibration: exp_results\graphpae_v2_20261201\actor\pilot\position_calibration.json

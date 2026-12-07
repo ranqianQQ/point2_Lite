@@ -1,0 +1,169 @@
+{
+  "records": [
+    {
+      "best_epoch": 30,
+      "best_val_accuracy": 0.4135020971298218,
+      "epochs": 50,
+      "training_seconds": 5.7050111,
+      "topology_pe_dim": 50,
+      "fusion_ratio": {
+        "initial": 1.1278421878814697,
+        "epoch_1": 0.9040416479110718,
+        "epoch_10": 0.3638787567615509,
+        "epoch_50": 0.5406934022903442,
+        "best_validation": 0.5428003072738647
+      },
+      "topology_diagnostics": {
+        "distance_quantiles": {
+          "q01": 0.0010534202447161078,
+          "q25": 0.009621063247323036,
+          "q50": 0.023739799857139587,
+          "q75": 0.058906737715005875,
+          "q95": 0.11178023368120193,
+          "q99": 0.21732719242572784
+        },
+        "distance_scale": 0.11178024113178253,
+        "u_coordinate_std": 0.021042127162218094,
+        "topology_scale": 0.05000000074505806
+      },
+      "sign_flip_diagnostics": {
+        "distance_max_abs_error": 0.0,
+        "embedding_max_abs_error": 5.960464477539063e-08,
+        "embedding_relative_error": 5.2115950666120625e-08
+      },
+      "position_loss_mean": 0.16966129437088967,
+      "position_loss_weight": 0.001,
+      "position_mask_ratio": 0.5,
+      "position_noise_eta": 0.25,
+      "position_huber_beta": 0.1,
+      "position_gradients": [
+        {
+          "epoch": 1,
+          "ce_gradient_norm": 0.03207240326228777,
+          "position_gradient_norm": 0.6990627706921968,
+          "weighted_position_gradient_norm": 0.0006990627706921968,
+          "unweighted_gradient_ratio": 21.79639501765654,
+          "gradient_ratio": 0.02179639501765654
+        },
+        {
+          "epoch": 2,
+          "ce_gradient_norm": 0.016263946123878145,
+          "position_gradient_norm": 0.22345931112638195,
+          "weighted_position_gradient_norm": 0.00022345931112638197,
+          "unweighted_gradient_ratio": 13.739550623853054,
+          "gradient_ratio": 0.013739550623853054
+        },
+        {
+          "epoch": 3,
+          "ce_gradient_norm": 0.009941298842430132,
+          "position_gradient_norm": 0.22779321489196117,
+          "weighted_position_gradient_norm": 0.00022779321489196117,
+          "unweighted_gradient_ratio": 22.91382831152913,
+          "gradient_ratio": 0.02291382831152913
+        },
+        {
+          "epoch": 4,
+          "ce_gradient_norm": 0.007850594648001643,
+          "position_gradient_norm": 0.4774314713446195,
+          "weighted_position_gradient_norm": 0.0004774314713446195,
+          "unweighted_gradient_ratio": 60.81468891090107,
+          "gradient_ratio": 0.06081468891090107
+        },
+        {
+          "epoch": 5,
+          "ce_gradient_norm": 0.010808737296558008,
+          "position_gradient_norm": 0.5474812338313501,
+          "weighted_position_gradient_norm": 0.0005474812338313501,
+          "unweighted_gradient_ratio": 50.651729129825476,
+          "gradient_ratio": 0.050651729129825476
+        },
+        {
+          "epoch": 6,
+          "ce_gradient_norm": 0.010157595011654537,
+          "position_gradient_norm": 0.31457764095378754,
+          "weighted_position_gradient_norm": 0.00031457764095378757,
+          "unweighted_gradient_ratio": 30.969697114511884,
+          "gradient_ratio": 0.030969697114511884
+        },
+        {
+          "epoch": 7,
+          "ce_gradient_norm": 0.01105998003934564,
+          "position_gradient_norm": 0.12090539340412729,
+          "weighted_position_gradient_norm": 0.00012090539340412729,
+          "unweighted_gradient_ratio": 10.931791283806767,
+          "gradient_ratio": 0.010931791283806768
+        },
+        {
+          "epoch": 8,
+          "ce_gradient_norm": 0.01568702781832959,
+          "position_gradient_norm": 0.4180613088968399,
+          "weighted_position_gradient_norm": 0.0004180613088968399,
+          "unweighted_gradient_ratio": 26.65012861019497,
+          "gradient_ratio": 0.02665012861019497
+        },
+        {
+          "epoch": 9,
+          "ce_gradient_norm": 0.02269898488864701,
+          "position_gradient_norm": 0.312869386976242,
+          "weighted_position_gradient_norm": 0.00031286938697624203,
+          "unweighted_gradient_ratio": 13.783408751416964,
+          "gradient_ratio": 0.013783408751416964
+        },
+        {
+          "epoch": 10,
+          "ce_gradient_norm": 0.028401394537730874,
+          "position_gradient_norm": 0.08042827864512925,
+          "weighted_position_gradient_norm": 8.042827864512925e-05,
+          "unweighted_gradient_ratio": 2.831842589118274,
+          "gradient_ratio": 0.0028318425891182743
+        }
+      ],
+      "gradient_target": 0.2,
+      "recommended_position_weight": 0.008946499708913118,
+      "denoising_eval_seed": 1000042,
+      "denoising": {
+        "initial": {
+          "affected_edges": 36490,
+          "noise_std": 0.0052605317905545235,
+          "target_rms": 0.05973542320089586,
+          "relative_perturbation_rmse": 0.4572072430711268,
+          "model_rmse": 0.06281897100714683,
+          "identity_rmse": 0.02731146815536862,
+          "denoising_gain": -1.3000949875628889,
+          "pearson": 0.5265446582958938
+        },
+        "final": {
+          "affected_edges": 36490,
+          "noise_std": 0.0052605317905545235,
+          "target_rms": 0.05973542320089586,
+          "relative_perturbation_rmse": 0.4572072430711268,
+          "model_rmse": 0.03273336888715346,
+          "identity_rmse": 0.02731146815536862,
+          "denoising_gain": -0.19852102790450155,
+          "pearson": 0.7173884712661471
+        },
+        "best_validation": {
+          "affected_edges": 36490,
+          "noise_std": 0.0052605317905545235,
+          "target_rms": 0.05973542320089586,
+          "relative_perturbation_rmse": 0.4572072430711268,
+          "model_rmse": 0.03817210836382354,
+          "identity_rmse": 0.02731146815536862,
+          "denoising_gain": -0.3976586006534417,
+          "pearson": 0.5329825948497907
+        }
+      },
+      "dataset": "squirrel",
+      "split": 0,
+      "seed": 42,
+      "variant": "plainNodefuse_channel_GraphPAE",
+      "hops": 1,
+      "layers": 3,
+      "split_hash": "0af83f17a26be805366d1a46b966eb53534dd4175d004de50ad54cd5083ee89c",
+      "parameters": 779580,
+      "args": "Namespace(datasets=['squirrel'], device='cuda:0', max_epochs=50, splits=[0], mechanism_check=True, position_weight=None, position_calibration=None, noise_eta=0.25, huber_beta=0.1, gradient_epochs=10, gradient_target=0.2, rec_weight=0.05, rec_sampling='uniform', hops=None, layers=None, output=WindowsPath('exp_results/graphpae_v2_20261201/squirrel/pilot/result.json'), variant='plainNodefuse_channel_GraphPAE')",
+      "config": "ModelConfig(hidden_channels=128, learning_rate=0.005, spectral_learning_rate=0.0025, gate_lr_multiplier=0.25, weight_decay=0.0, hops=1, layers=3, patience=200, normalization='none', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.8, hidden_dropout=0.2, classifier_dropout=0.8, fusion='raw', row_normalize_features=True)",
+      "topology_version": "distance_rbf_scaled_residual_v2"
+    }
+  ]
+}

@@ -1,0 +1,262 @@
+[
+  {
+    "best_epoch": 68,
+    "best_val_accuracy": 0.875,
+    "epochs": 168,
+    "training_seconds": 9.4018953,
+    "four_cycle": {
+      "nodes": 251,
+      "chordless_cycles": 359,
+      "covered_nodes": 120,
+      "bias_limit": 0.2,
+      "coefficients": [
+        -0.08441735059022903
+      ],
+      "mean_abs_hop_shift": 0.0035195271484553814,
+      "max_abs_hop_shift": 0.01939857006072998
+    },
+    "test_accuracy": 0.7647058963775635,
+    "test_macro_f1": 0.5352592468261719,
+    "dataset": "wisconsin",
+    "split": 0,
+    "seed": 42,
+    "split_hash": "235f6c5e8cc608eb0d3bb47979feff607545c5d35e9871ab5717b0f0f3bf4dbd",
+    "config": "ModelConfig(hidden_channels=32, learning_rate=0.01, spectral_learning_rate=0.01, gate_lr_multiplier=1.0, weight_decay=0.0005, hops=1, layers=1, patience=100, normalization='none', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.41, hidden_dropout=0.41, classifier_dropout=0.41, fusion='projected', row_normalize_features=False)",
+    "limit": 0.2,
+    "mode": "count"
+  },
+  {
+    "best_epoch": 56,
+    "best_val_accuracy": 0.8125,
+    "epochs": 156,
+    "training_seconds": 8.7849917,
+    "four_cycle": {
+      "nodes": 251,
+      "chordless_cycles": 359,
+      "covered_nodes": 120,
+      "bias_limit": 0.2,
+      "coefficients": [
+        -0.14510907232761383
+      ],
+      "mean_abs_hop_shift": 0.0059601725079119205,
+      "max_abs_hop_shift": 0.03004804253578186
+    },
+    "test_accuracy": 0.8627451062202454,
+    "test_macro_f1": 0.6658653616905212,
+    "dataset": "wisconsin",
+    "split": 1,
+    "seed": 43,
+    "split_hash": "e58e4578c3dde54b82e376832f125686ea033853192f364b157324328fb2ee50",
+    "config": "ModelConfig(hidden_channels=32, learning_rate=0.01, spectral_learning_rate=0.01, gate_lr_multiplier=1.0, weight_decay=0.0005, hops=1, layers=1, patience=100, normalization='none', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.41, hidden_dropout=0.41, classifier_dropout=0.41, fusion='projected', row_normalize_features=False)",
+    "limit": 0.2,
+    "mode": "count"
+  },
+  {
+    "best_epoch": 271,
+    "best_val_accuracy": 0.887499988079071,
+    "epochs": 371,
+    "training_seconds": 20.1219576,
+    "four_cycle": {
+      "nodes": 251,
+      "chordless_cycles": 359,
+      "covered_nodes": 120,
+      "bias_limit": 0.2,
+      "coefficients": [
+        -0.050213590264320374
+      ],
+      "mean_abs_hop_shift": 0.0021346902940422297,
+      "max_abs_hop_shift": 0.011671900749206543
+    },
+    "test_accuracy": 0.9019607901573181,
+    "test_macro_f1": 0.8265240788459778,
+    "dataset": "wisconsin",
+    "split": 2,
+    "seed": 44,
+    "split_hash": "f940e697fbc0ddfbdad6e97a7ef17ebaaf597d3de2d25adb3f060617f319abc4",
+    "config": "ModelConfig(hidden_channels=32, learning_rate=0.01, spectral_learning_rate=0.01, gate_lr_multiplier=1.0, weight_decay=0.0005, hops=1, layers=1, patience=100, normalization='none', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.41, hidden_dropout=0.41, classifier_dropout=0.41, fusion='projected', row_normalize_features=False)",
+    "limit": 0.2,
+    "mode": "count"
+  },
+  {
+    "best_epoch": 151,
+    "best_val_accuracy": 0.887499988079071,
+    "epochs": 251,
+    "training_seconds": 13.688471799999995,
+    "four_cycle": {
+      "nodes": 251,
+      "chordless_cycles": 359,
+      "covered_nodes": 120,
+      "bias_limit": 0.2,
+      "coefficients": [
+        -0.2871745526790619
+      ],
+      "mean_abs_hop_shift": 0.009957133792340755,
+      "max_abs_hop_shift": 0.03926697373390198
+    },
+    "test_accuracy": 0.843137264251709,
+    "test_macro_f1": 0.7968998551368713,
+    "dataset": "wisconsin",
+    "split": 3,
+    "seed": 45,
+    "split_hash": "319521518581d390edb1733d40918ed95c59bb426ca5fda958a50b9ccb6ab317",
+    "config": "ModelConfig(hidden_channels=32, learning_rate=0.01, spectral_learning_rate=0.01, gate_lr_multiplier=1.0, weight_decay=0.0005, hops=1, layers=1, patience=100, normalization='none', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.41, hidden_dropout=0.41, classifier_dropout=0.41, fusion='projected', row_normalize_features=False)",
+    "limit": 0.2,
+    "mode": "count"
+  },
+  {
+    "best_epoch": 121,
+    "best_val_accuracy": 0.800000011920929,
+    "epochs": 221,
+    "training_seconds": 11.737869499999995,
+    "four_cycle": {
+      "nodes": 251,
+      "chordless_cycles": 359,
+      "covered_nodes": 120,
+      "bias_limit": 0.2,
+      "coefficients": [
+        -0.13016051054000854
+      ],
+      "mean_abs_hop_shift": 0.005568574648350477,
+      "max_abs_hop_shift": 0.028073132038116455
+    },
+    "test_accuracy": 0.9019607901573181,
+    "test_macro_f1": 0.8697460889816284,
+    "dataset": "wisconsin",
+    "split": 4,
+    "seed": 46,
+    "split_hash": "04b9cd86cd1dccd24b80e6afd97d7fdb64c4efe215da4057c38757b0511450ca",
+    "config": "ModelConfig(hidden_channels=32, learning_rate=0.01, spectral_learning_rate=0.01, gate_lr_multiplier=1.0, weight_decay=0.0005, hops=1, layers=1, patience=100, normalization='none', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.41, hidden_dropout=0.41, classifier_dropout=0.41, fusion='projected', row_normalize_features=False)",
+    "limit": 0.2,
+    "mode": "count"
+  },
+  {
+    "best_epoch": 46,
+    "best_val_accuracy": 0.862500011920929,
+    "epochs": 146,
+    "training_seconds": 7.620725699999994,
+    "four_cycle": {
+      "nodes": 251,
+      "chordless_cycles": 359,
+      "covered_nodes": 120,
+      "bias_limit": 0.2,
+      "coefficients": [
+        -0.20848652720451355
+      ],
+      "mean_abs_hop_shift": 0.008295465260744095,
+      "max_abs_hop_shift": 0.038045734167099
+    },
+    "test_accuracy": 0.7843137383460999,
+    "test_macro_f1": 0.5390476584434509,
+    "dataset": "wisconsin",
+    "split": 5,
+    "seed": 47,
+    "split_hash": "519f548b394a0fa151c1b88f878df4bc4f3f25d8764ca153b1e4f507de9fe9a9",
+    "config": "ModelConfig(hidden_channels=32, learning_rate=0.01, spectral_learning_rate=0.01, gate_lr_multiplier=1.0, weight_decay=0.0005, hops=1, layers=1, patience=100, normalization='none', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.41, hidden_dropout=0.41, classifier_dropout=0.41, fusion='projected', row_normalize_features=False)",
+    "limit": 0.2,
+    "mode": "count"
+  },
+  {
+    "best_epoch": 126,
+    "best_val_accuracy": 0.8500000238418579,
+    "epochs": 226,
+    "training_seconds": 12.262520899999998,
+    "four_cycle": {
+      "nodes": 251,
+      "chordless_cycles": 359,
+      "covered_nodes": 120,
+      "bias_limit": 0.2,
+      "coefficients": [
+        -0.2314961552619934
+      ],
+      "mean_abs_hop_shift": 0.009311039932072163,
+      "max_abs_hop_shift": 0.040552735328674316
+    },
+    "test_accuracy": 0.8627451062202454,
+    "test_macro_f1": 0.6601796746253967,
+    "dataset": "wisconsin",
+    "split": 6,
+    "seed": 48,
+    "split_hash": "0838755e0fce1547084ca119416c85d1d9296e18776093267a97970fda489744",
+    "config": "ModelConfig(hidden_channels=32, learning_rate=0.01, spectral_learning_rate=0.01, gate_lr_multiplier=1.0, weight_decay=0.0005, hops=1, layers=1, patience=100, normalization='none', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.41, hidden_dropout=0.41, classifier_dropout=0.41, fusion='projected', row_normalize_features=False)",
+    "limit": 0.2,
+    "mode": "count"
+  },
+  {
+    "best_epoch": 45,
+    "best_val_accuracy": 0.9125000238418579,
+    "epochs": 145,
+    "training_seconds": 7.720820399999994,
+    "four_cycle": {
+      "nodes": 251,
+      "chordless_cycles": 359,
+      "covered_nodes": 120,
+      "bias_limit": 0.2,
+      "coefficients": [
+        -0.2143864631652832
+      ],
+      "mean_abs_hop_shift": 0.008446981199085712,
+      "max_abs_hop_shift": 0.037520378828048706
+    },
+    "test_accuracy": 0.7843137383460999,
+    "test_macro_f1": 0.6548313498497009,
+    "dataset": "wisconsin",
+    "split": 7,
+    "seed": 49,
+    "split_hash": "05f77ffb282e569537b9ff63be2c04fd72481b4ef0dd3beaee8ba5ea6c83e5d0",
+    "config": "ModelConfig(hidden_channels=32, learning_rate=0.01, spectral_learning_rate=0.01, gate_lr_multiplier=1.0, weight_decay=0.0005, hops=1, layers=1, patience=100, normalization='none', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.41, hidden_dropout=0.41, classifier_dropout=0.41, fusion='projected', row_normalize_features=False)",
+    "limit": 0.2,
+    "mode": "count"
+  },
+  {
+    "best_epoch": 20,
+    "best_val_accuracy": 0.8999999761581421,
+    "epochs": 120,
+    "training_seconds": 6.116263599999996,
+    "four_cycle": {
+      "nodes": 251,
+      "chordless_cycles": 359,
+      "covered_nodes": 120,
+      "bias_limit": 0.2,
+      "coefficients": [
+        -0.08939459919929504
+      ],
+      "mean_abs_hop_shift": 0.0038128853775560856,
+      "max_abs_hop_shift": 0.02072376012802124
+    },
+    "test_accuracy": 0.843137264251709,
+    "test_macro_f1": 0.5858619809150696,
+    "dataset": "wisconsin",
+    "split": 8,
+    "seed": 50,
+    "split_hash": "abf212c39b6e0c1c28cdeec68a3e14c8ab251c92609d07e8a2b5408680cc9456",
+    "config": "ModelConfig(hidden_channels=32, learning_rate=0.01, spectral_learning_rate=0.01, gate_lr_multiplier=1.0, weight_decay=0.0005, hops=1, layers=1, patience=100, normalization='none', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.41, hidden_dropout=0.41, classifier_dropout=0.41, fusion='projected', row_normalize_features=False)",
+    "limit": 0.2,
+    "mode": "count"
+  },
+  {
+    "best_epoch": 66,
+    "best_val_accuracy": 0.8999999761581421,
+    "epochs": 166,
+    "training_seconds": 9.151069899999996,
+    "four_cycle": {
+      "nodes": 251,
+      "chordless_cycles": 359,
+      "covered_nodes": 120,
+      "bias_limit": 0.2,
+      "coefficients": [
+        -0.2541002035140991
+      ],
+      "mean_abs_hop_shift": 0.009289154782891273,
+      "max_abs_hop_shift": 0.039123594760894775
+    },
+    "test_accuracy": 0.9215686321258545,
+    "test_macro_f1": 0.7258503437042236,
+    "dataset": "wisconsin",
+    "split": 9,
+    "seed": 51,
+    "split_hash": "68b47ec22e3803bc0c041d08e1570d793fb0bba615dc389c469c6a8a5f12d4e1",
+    "config": "ModelConfig(hidden_channels=32, learning_rate=0.01, spectral_learning_rate=0.01, gate_lr_multiplier=1.0, weight_decay=0.0005, hops=1, layers=1, patience=100, normalization='none', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.41, hidden_dropout=0.41, classifier_dropout=0.41, fusion='projected', row_normalize_features=False)",
+    "limit": 0.2,
+    "mode": "count"
+  }
+]

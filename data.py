@@ -13,7 +13,7 @@ import scipy.sparse as sp
 import torch
 import torch.nn.functional as F
 
-from config import DEFAULT_DATA_DIR
+from config import DEFAULT_DATA_DIR, WEBKB
 
 
 @dataclass
@@ -145,8 +145,8 @@ def _read_pickle(path: Path):
         return pickle.load(handle, encoding="latin1")
 
 
-def _load_pubmed(path: Path) -> GraphData:
-    prefix = path / "ind.pubmed"
+def _load_planetoid(name: str, path: Path) -> GraphData:
+    prefix = path / f"ind.{name}"
     x, y, tx, ty, allx, ally, graph = (
         _read_pickle(Path(f"{prefix}.{suffix}"))
         for suffix in ("x", "y", "tx", "ty", "allx", "ally", "graph")
@@ -165,7 +165,7 @@ def _load_pubmed(path: Path) -> GraphData:
         sources.extend([source] * len(neighbours))
         targets.extend(neighbours)
     edges = np.stack((sources, targets), axis=1)
-    return _tensor_graph("pubmed", features.toarray(), labels, edges)
+    return _tensor_graph(name, features.toarray(), labels, edges)
 
 
 def _load_wikics(root: Path) -> GraphData:
@@ -195,6 +195,17 @@ def _toy_graph() -> GraphData:
 def load_graph(name: str, data_dir: Path = DEFAULT_DATA_DIR) -> GraphData:
     """Load one supported graph without framework-specific data containers."""
     data_dir = Path(data_dir)
+    if name in WEBKB:
+        root = data_dir / "webkb" / name
+        with (root / "out1_node_feature_label.txt").open(encoding="utf-8") as handle:
+            next(handle)
+            rows = sorted((line.split() for line in handle if line.strip()), key=lambda row: int(row[0]))
+        if any(int(row[0]) != node for node, row in enumerate(rows)):
+            raise ValueError(f"Non-contiguous node IDs in {name}")
+        features = np.stack([np.fromstring(row[1], sep=",", dtype=np.float32) for row in rows])
+        labels = np.array([int(row[2]) for row in rows])
+        edges = np.loadtxt(root / "out1_graph_edges.txt", dtype=np.int64, skiprows=1)
+        return _tensor_graph(name, features, labels, edges)
     if name == "toy":
         return _toy_graph()
     array_files = {
@@ -213,8 +224,8 @@ def load_graph(name: str, data_dir: Path = DEFAULT_DATA_DIR) -> GraphData:
         return _load_cola(name, data_dir / "blogcatalog" / "raw" / "BlogCatalog.mat")
     if name == "photo":
         return _load_photo(data_dir / "photo" / "raw" / "amazon_electronics_photo.npz")
-    if name == "pubmed":
-        return _load_pubmed(data_dir / "pubmed" / "raw")
+    if name in ("pubmed", "cora"):
+        return _load_planetoid(name, data_dir / name / "raw")
     if name == "wikics":
         return _load_wikics(data_dir)
     raise ValueError(f"Unsupported dataset: {name}")
@@ -248,6 +259,18 @@ def load_split(
     """Load the exact 48/32/20 fixed split used by the full experiment."""
     if not 0 <= split < 10:
         raise ValueError("split must be between 0 and 9")
+    if name in WEBKB or name == "cora":
+        root = Path(data_dir) / "webkb" if name in WEBKB else Path(data_dir)
+        path = root / name / f"{name}_split_0.6_0.2_{split}.npz"
+        with np.load(path, allow_pickle=False) as z:
+            masks = tuple(torch.from_numpy(z[k]) for k in ("train_mask", "val_mask", "test_mask"))
+        if any(m.shape != (node_count,) or not m.any() or not torch.all((m == 0) | (m == 1)) for m in masks):
+            raise ValueError(f"Invalid mask in {path}")
+        assigned = torch.stack(masks).sum(0)
+        # The published Cora masks cover its largest connected component.
+        if assigned.max() > 1 or (name in WEBKB and assigned.min() != 1):
+            raise ValueError(f"Invalid fixed split in {path}")
+        return tuple(mask.bool() for mask in masks)
     if name == "toy":
         return _toy_split(node_count, split)  # type: ignore[return-value]
     path = Path(data_dir) / "random_splits" / "fixed_splits" / SPLIT_FILES[name]

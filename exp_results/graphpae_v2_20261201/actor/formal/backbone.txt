@@ -1,0 +1,31 @@
+Date: 2026-12-01 18:56:37
+Dataset: actor
+Variant: plainNodefuse_channel
+Sampling: none
+Rec Weight: 0
+Val-selected Test: 37.89% ± 1.52%
+Val-selected Test Macro-F1: 34.94% ± 1.83%
+n=10
+
+Date: 2026-12-01 18:59:18
+Dataset: actor
+Variant: plainNodefuse_channel_TopoFuse
+Sampling: none
+Rec Weight: 0
+Val-selected Test: 37.76% ± 1.34%
+Val-selected Test Macro-F1: 34.62% ± 1.53%
+n=10
+
+Date: 2026-12-01 19:02:21
+Dataset: actor
+Variant: plainNodefuse_channel_GraphPAE
+Sampling: none
+Rec Weight: 0
+Position Loss Weight: 0.0233554
+Position Noise Eta: 0.25
+Position Huber Beta: 0.1
+Mean Position Loss: 0.039394
+Val-selected Test: 37.94% ± 1.29%
+Val-selected Test Macro-F1: 35.24% ± 1.30%
+n=10
+

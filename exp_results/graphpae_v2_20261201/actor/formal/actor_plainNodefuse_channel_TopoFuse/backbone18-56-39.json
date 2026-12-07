@@ -1,0 +1,424 @@
+{
+  "records": [
+    {
+      "best_epoch": 12,
+      "best_val_accuracy": 0.38199013471603394,
+      "epochs": 112,
+      "training_seconds": 14.6278985,
+      "best_test_accuracy": 0.40065792202949524,
+      "best_test_epoch": 24,
+      "test_accuracy": 0.3750000298023224,
+      "test_macro_f1": 0.32291990518569946,
+      "topology_pe_dim": 50,
+      "fusion_ratio": {
+        "initial": 0.05303453281521797,
+        "epoch_1": 0.06091167777776718,
+        "epoch_10": 0.09466409683227539,
+        "epoch_50": 0.08306088298559189,
+        "best_validation": 0.08432741463184357
+      },
+      "topology_diagnostics": {
+        "distance_quantiles": {
+          "q01": 0.002569106873124838,
+          "q25": 0.01145876944065094,
+          "q50": 0.019807543605566025,
+          "q75": 0.03361757844686508,
+          "q95": 0.166761115193367,
+          "q99": 0.17675115168094635
+        },
+        "distance_scale": 0.1667611300945282,
+        "u_coordinate_std": 0.011385208927094936,
+        "topology_scale": 0.05000000074505806
+      },
+      "dataset": "actor",
+      "split": 0,
+      "seed": 42,
+      "variant": "plainNodefuse_channel_TopoFuse",
+      "hops": 1,
+      "layers": 1,
+      "split_hash": "81701da1656303b0a3ce80eceb092eae57ca49bfd1514592459b8742e0fa327b",
+      "parameters": 2068398,
+      "args": "Namespace(datasets=['actor'], device='cuda:0', max_epochs=2000, splits=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9], mechanism_check=False, position_weight=None, position_calibration=None, noise_eta=0.25, huber_beta=0.1, gradient_epochs=0, gradient_target=0.2, rec_weight=0.05, rec_sampling='uniform', hops=None, layers=None, output=WindowsPath('exp_results/graphpae_v2_20261201/actor/formal/result.json'), variant='plainNodefuse_channel_TopoFuse')",
+      "config": "ModelConfig(hidden_channels=512, learning_rate=0.001, spectral_learning_rate=0.0005, gate_lr_multiplier=0.25, weight_decay=0.0, hops=1, layers=1, patience=100, normalization='layer', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.0, hidden_dropout=0.8, classifier_dropout=0.9, fusion='projected', row_normalize_features=False)",
+      "topology_version": "distance_rbf_scaled_residual_v2"
+    },
+    {
+      "best_epoch": 19,
+      "best_val_accuracy": 0.36636513471603394,
+      "epochs": 119,
+      "training_seconds": 15.391899600000002,
+      "best_test_accuracy": 0.3967105448246002,
+      "best_test_epoch": 25,
+      "test_accuracy": 0.3881579041481018,
+      "test_macro_f1": 0.35547420382499695,
+      "topology_pe_dim": 50,
+      "fusion_ratio": {
+        "initial": 0.0538465678691864,
+        "epoch_1": 0.059099458158016205,
+        "epoch_10": 0.1037319079041481,
+        "epoch_50": 0.07594923675060272,
+        "best_validation": 0.07656671851873398
+      },
+      "topology_diagnostics": {
+        "distance_quantiles": {
+          "q01": 0.002569106873124838,
+          "q25": 0.01145876944065094,
+          "q50": 0.019807543605566025,
+          "q75": 0.03361757844686508,
+          "q95": 0.166761115193367,
+          "q99": 0.17675115168094635
+        },
+        "distance_scale": 0.1667611300945282,
+        "u_coordinate_std": 0.011385208927094936,
+        "topology_scale": 0.05000000074505806
+      },
+      "dataset": "actor",
+      "split": 1,
+      "seed": 43,
+      "variant": "plainNodefuse_channel_TopoFuse",
+      "hops": 1,
+      "layers": 1,
+      "split_hash": "b5f679fd53e82f78c93e053e6bd0905831ca0c2c305855b1c5f72a6a1969d109",
+      "parameters": 2068398,
+      "args": "Namespace(datasets=['actor'], device='cuda:0', max_epochs=2000, splits=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9], mechanism_check=False, position_weight=None, position_calibration=None, noise_eta=0.25, huber_beta=0.1, gradient_epochs=0, gradient_target=0.2, rec_weight=0.05, rec_sampling='uniform', hops=None, layers=None, output=WindowsPath('exp_results/graphpae_v2_20261201/actor/formal/result.json'), variant='plainNodefuse_channel_TopoFuse')",
+      "config": "ModelConfig(hidden_channels=512, learning_rate=0.001, spectral_learning_rate=0.0005, gate_lr_multiplier=0.25, weight_decay=0.0, hops=1, layers=1, patience=100, normalization='layer', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.0, hidden_dropout=0.8, classifier_dropout=0.9, fusion='projected', row_normalize_features=False)",
+      "topology_version": "distance_rbf_scaled_residual_v2"
+    },
+    {
+      "best_epoch": 24,
+      "best_val_accuracy": 0.38240131735801697,
+      "epochs": 124,
+      "training_seconds": 15.786469600000004,
+      "best_test_accuracy": 0.39802634716033936,
+      "best_test_epoch": 18,
+      "test_accuracy": 0.3927631676197052,
+      "test_macro_f1": 0.35610565543174744,
+      "topology_pe_dim": 50,
+      "fusion_ratio": {
+        "initial": 0.056637801229953766,
+        "epoch_1": 0.06895600259304047,
+        "epoch_10": 0.11745430529117584,
+        "epoch_50": 0.08345749974250793,
+        "best_validation": 0.07891474664211273
+      },
+      "topology_diagnostics": {
+        "distance_quantiles": {
+          "q01": 0.002569106873124838,
+          "q25": 0.01145876944065094,
+          "q50": 0.019807543605566025,
+          "q75": 0.03361757844686508,
+          "q95": 0.166761115193367,
+          "q99": 0.17675115168094635
+        },
+        "distance_scale": 0.1667611300945282,
+        "u_coordinate_std": 0.011385208927094936,
+        "topology_scale": 0.05000000074505806
+      },
+      "dataset": "actor",
+      "split": 2,
+      "seed": 44,
+      "variant": "plainNodefuse_channel_TopoFuse",
+      "hops": 1,
+      "layers": 1,
+      "split_hash": "20a17014fe71268c1c4c184711d50b2ef0c63214108581482937e5209b36788c",
+      "parameters": 2068398,
+      "args": "Namespace(datasets=['actor'], device='cuda:0', max_epochs=2000, splits=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9], mechanism_check=False, position_weight=None, position_calibration=None, noise_eta=0.25, huber_beta=0.1, gradient_epochs=0, gradient_target=0.2, rec_weight=0.05, rec_sampling='uniform', hops=None, layers=None, output=WindowsPath('exp_results/graphpae_v2_20261201/actor/formal/result.json'), variant='plainNodefuse_channel_TopoFuse')",
+      "config": "ModelConfig(hidden_channels=512, learning_rate=0.001, spectral_learning_rate=0.0005, gate_lr_multiplier=0.25, weight_decay=0.0, hops=1, layers=1, patience=100, normalization='layer', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.0, hidden_dropout=0.8, classifier_dropout=0.9, fusion='projected', row_normalize_features=False)",
+      "topology_version": "distance_rbf_scaled_residual_v2"
+    },
+    {
+      "best_epoch": 24,
+      "best_val_accuracy": 0.3815789520740509,
+      "epochs": 124,
+      "training_seconds": 15.798931799999991,
+      "best_test_accuracy": 0.36447370052337646,
+      "best_test_epoch": 30,
+      "test_accuracy": 0.3519737124443054,
+      "test_macro_f1": 0.32536202669143677,
+      "topology_pe_dim": 50,
+      "fusion_ratio": {
+        "initial": 0.0526350699365139,
+        "epoch_1": 0.06186015158891678,
+        "epoch_10": 0.10301431268453598,
+        "epoch_50": 0.08400615304708481,
+        "best_validation": 0.08816307783126831
+      },
+      "topology_diagnostics": {
+        "distance_quantiles": {
+          "q01": 0.002569106873124838,
+          "q25": 0.01145876944065094,
+          "q50": 0.019807543605566025,
+          "q75": 0.03361757844686508,
+          "q95": 0.166761115193367,
+          "q99": 0.17675115168094635
+        },
+        "distance_scale": 0.1667611300945282,
+        "u_coordinate_std": 0.011385208927094936,
+        "topology_scale": 0.05000000074505806
+      },
+      "dataset": "actor",
+      "split": 3,
+      "seed": 45,
+      "variant": "plainNodefuse_channel_TopoFuse",
+      "hops": 1,
+      "layers": 1,
+      "split_hash": "78c8c378ea33736a835dbbf880219a34d816eed40784a7f754ccc4b67163a86a",
+      "parameters": 2068398,
+      "args": "Namespace(datasets=['actor'], device='cuda:0', max_epochs=2000, splits=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9], mechanism_check=False, position_weight=None, position_calibration=None, noise_eta=0.25, huber_beta=0.1, gradient_epochs=0, gradient_target=0.2, rec_weight=0.05, rec_sampling='uniform', hops=None, layers=None, output=WindowsPath('exp_results/graphpae_v2_20261201/actor/formal/result.json'), variant='plainNodefuse_channel_TopoFuse')",
+      "config": "ModelConfig(hidden_channels=512, learning_rate=0.001, spectral_learning_rate=0.0005, gate_lr_multiplier=0.25, weight_decay=0.0, hops=1, layers=1, patience=100, normalization='layer', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.0, hidden_dropout=0.8, classifier_dropout=0.9, fusion='projected', row_normalize_features=False)",
+      "topology_version": "distance_rbf_scaled_residual_v2"
+    },
+    {
+      "best_epoch": 20,
+      "best_val_accuracy": 0.390625,
+      "epochs": 120,
+      "training_seconds": 15.276974500000009,
+      "best_test_accuracy": 0.3927631676197052,
+      "best_test_epoch": 28,
+      "test_accuracy": 0.38684213161468506,
+      "test_macro_f1": 0.3660285770893097,
+      "topology_pe_dim": 50,
+      "fusion_ratio": {
+        "initial": 0.055605724453926086,
+        "epoch_1": 0.07237033545970917,
+        "epoch_10": 0.1225024089217186,
+        "epoch_50": 0.08654502779245377,
+        "best_validation": 0.08605355769395828
+      },
+      "topology_diagnostics": {
+        "distance_quantiles": {
+          "q01": 0.002569106873124838,
+          "q25": 0.01145876944065094,
+          "q50": 0.019807543605566025,
+          "q75": 0.03361757844686508,
+          "q95": 0.166761115193367,
+          "q99": 0.17675115168094635
+        },
+        "distance_scale": 0.1667611300945282,
+        "u_coordinate_std": 0.011385208927094936,
+        "topology_scale": 0.05000000074505806
+      },
+      "dataset": "actor",
+      "split": 4,
+      "seed": 46,
+      "variant": "plainNodefuse_channel_TopoFuse",
+      "hops": 1,
+      "layers": 1,
+      "split_hash": "0dcd61cc68b45bfd5ce49b829fe129497fdbbdad1d6c2fd98b0318240d668ffc",
+      "parameters": 2068398,
+      "args": "Namespace(datasets=['actor'], device='cuda:0', max_epochs=2000, splits=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9], mechanism_check=False, position_weight=None, position_calibration=None, noise_eta=0.25, huber_beta=0.1, gradient_epochs=0, gradient_target=0.2, rec_weight=0.05, rec_sampling='uniform', hops=None, layers=None, output=WindowsPath('exp_results/graphpae_v2_20261201/actor/formal/result.json'), variant='plainNodefuse_channel_TopoFuse')",
+      "config": "ModelConfig(hidden_channels=512, learning_rate=0.001, spectral_learning_rate=0.0005, gate_lr_multiplier=0.25, weight_decay=0.0, hops=1, layers=1, patience=100, normalization='layer', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.0, hidden_dropout=0.8, classifier_dropout=0.9, fusion='projected', row_normalize_features=False)",
+      "topology_version": "distance_rbf_scaled_residual_v2"
+    },
+    {
+      "best_epoch": 33,
+      "best_val_accuracy": 0.38980263471603394,
+      "epochs": 133,
+      "training_seconds": 16.97326419999999,
+      "best_test_accuracy": 0.3842105567455292,
+      "best_test_epoch": 28,
+      "test_accuracy": 0.37105265259742737,
+      "test_macro_f1": 0.35507437586784363,
+      "topology_pe_dim": 50,
+      "fusion_ratio": {
+        "initial": 0.05538197234272957,
+        "epoch_1": 0.07663116604089737,
+        "epoch_10": 0.10050302743911743,
+        "epoch_50": 0.08104510605335236,
+        "best_validation": 0.09530486166477203
+      },
+      "topology_diagnostics": {
+        "distance_quantiles": {
+          "q01": 0.002569106873124838,
+          "q25": 0.01145876944065094,
+          "q50": 0.019807543605566025,
+          "q75": 0.03361757844686508,
+          "q95": 0.166761115193367,
+          "q99": 0.17675115168094635
+        },
+        "distance_scale": 0.1667611300945282,
+        "u_coordinate_std": 0.011385208927094936,
+        "topology_scale": 0.05000000074505806
+      },
+      "dataset": "actor",
+      "split": 5,
+      "seed": 47,
+      "variant": "plainNodefuse_channel_TopoFuse",
+      "hops": 1,
+      "layers": 1,
+      "split_hash": "b544fb2279d1aa17f3ce3ce4a42add256f805074712cd2152a37ce1cd5c9b6ee",
+      "parameters": 2068398,
+      "args": "Namespace(datasets=['actor'], device='cuda:0', max_epochs=2000, splits=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9], mechanism_check=False, position_weight=None, position_calibration=None, noise_eta=0.25, huber_beta=0.1, gradient_epochs=0, gradient_target=0.2, rec_weight=0.05, rec_sampling='uniform', hops=None, layers=None, output=WindowsPath('exp_results/graphpae_v2_20261201/actor/formal/result.json'), variant='plainNodefuse_channel_TopoFuse')",
+      "config": "ModelConfig(hidden_channels=512, learning_rate=0.001, spectral_learning_rate=0.0005, gate_lr_multiplier=0.25, weight_decay=0.0, hops=1, layers=1, patience=100, normalization='layer', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.0, hidden_dropout=0.8, classifier_dropout=0.9, fusion='projected', row_normalize_features=False)",
+      "topology_version": "distance_rbf_scaled_residual_v2"
+    },
+    {
+      "best_epoch": 20,
+      "best_val_accuracy": 0.3935032784938812,
+      "epochs": 120,
+      "training_seconds": 15.278776100000002,
+      "best_test_accuracy": 0.38486844301223755,
+      "best_test_epoch": 21,
+      "test_accuracy": 0.3842105567455292,
+      "test_macro_f1": 0.34569764137268066,
+      "topology_pe_dim": 50,
+      "fusion_ratio": {
+        "initial": 0.05314791947603226,
+        "epoch_1": 0.06505823135375977,
+        "epoch_10": 0.11676950752735138,
+        "epoch_50": 0.08863294124603271,
+        "best_validation": 0.08502397686243057
+      },
+      "topology_diagnostics": {
+        "distance_quantiles": {
+          "q01": 0.002569106873124838,
+          "q25": 0.01145876944065094,
+          "q50": 0.019807543605566025,
+          "q75": 0.03361757844686508,
+          "q95": 0.166761115193367,
+          "q99": 0.17675115168094635
+        },
+        "distance_scale": 0.1667611300945282,
+        "u_coordinate_std": 0.011385208927094936,
+        "topology_scale": 0.05000000074505806
+      },
+      "dataset": "actor",
+      "split": 6,
+      "seed": 48,
+      "variant": "plainNodefuse_channel_TopoFuse",
+      "hops": 1,
+      "layers": 1,
+      "split_hash": "a3be404e9f405a659c59c875f3726bb67d33b52822103c9605b00841925ecec0",
+      "parameters": 2068398,
+      "args": "Namespace(datasets=['actor'], device='cuda:0', max_epochs=2000, splits=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9], mechanism_check=False, position_weight=None, position_calibration=None, noise_eta=0.25, huber_beta=0.1, gradient_epochs=0, gradient_target=0.2, rec_weight=0.05, rec_sampling='uniform', hops=None, layers=None, output=WindowsPath('exp_results/graphpae_v2_20261201/actor/formal/result.json'), variant='plainNodefuse_channel_TopoFuse')",
+      "config": "ModelConfig(hidden_channels=512, learning_rate=0.001, spectral_learning_rate=0.0005, gate_lr_multiplier=0.25, weight_decay=0.0, hops=1, layers=1, patience=100, normalization='layer', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.0, hidden_dropout=0.8, classifier_dropout=0.9, fusion='projected', row_normalize_features=False)",
+      "topology_version": "distance_rbf_scaled_residual_v2"
+    },
+    {
+      "best_epoch": 18,
+      "best_val_accuracy": 0.39884868264198303,
+      "epochs": 118,
+      "training_seconds": 15.053115099999985,
+      "best_test_accuracy": 0.36315789818763733,
+      "best_test_epoch": 20,
+      "test_accuracy": 0.35855263471603394,
+      "test_macro_f1": 0.3275563418865204,
+      "topology_pe_dim": 50,
+      "fusion_ratio": {
+        "initial": 0.053623415529727936,
+        "epoch_1": 0.06510564684867859,
+        "epoch_10": 0.10428018122911453,
+        "epoch_50": 0.08173710852861404,
+        "best_validation": 0.07955851405858994
+      },
+      "topology_diagnostics": {
+        "distance_quantiles": {
+          "q01": 0.002569106873124838,
+          "q25": 0.01145876944065094,
+          "q50": 0.019807543605566025,
+          "q75": 0.03361757844686508,
+          "q95": 0.166761115193367,
+          "q99": 0.17675115168094635
+        },
+        "distance_scale": 0.1667611300945282,
+        "u_coordinate_std": 0.011385208927094936,
+        "topology_scale": 0.05000000074505806
+      },
+      "dataset": "actor",
+      "split": 7,
+      "seed": 49,
+      "variant": "plainNodefuse_channel_TopoFuse",
+      "hops": 1,
+      "layers": 1,
+      "split_hash": "c0e390237d4f2ddb960701f38fde44329f92ce0b676ff556fac3d19b8ece1bee",
+      "parameters": 2068398,
+      "args": "Namespace(datasets=['actor'], device='cuda:0', max_epochs=2000, splits=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9], mechanism_check=False, position_weight=None, position_calibration=None, noise_eta=0.25, huber_beta=0.1, gradient_epochs=0, gradient_target=0.2, rec_weight=0.05, rec_sampling='uniform', hops=None, layers=None, output=WindowsPath('exp_results/graphpae_v2_20261201/actor/formal/result.json'), variant='plainNodefuse_channel_TopoFuse')",
+      "config": "ModelConfig(hidden_channels=512, learning_rate=0.001, spectral_learning_rate=0.0005, gate_lr_multiplier=0.25, weight_decay=0.0, hops=1, layers=1, patience=100, normalization='layer', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.0, hidden_dropout=0.8, classifier_dropout=0.9, fusion='projected', row_normalize_features=False)",
+      "topology_version": "distance_rbf_scaled_residual_v2"
+    },
+    {
+      "best_epoch": 20,
+      "best_val_accuracy": 0.37458881735801697,
+      "epochs": 120,
+      "training_seconds": 15.307263800000015,
+      "best_test_accuracy": 0.3815789520740509,
+      "best_test_epoch": 20,
+      "test_accuracy": 0.3815789520740509,
+      "test_macro_f1": 0.3524494171142578,
+      "topology_pe_dim": 50,
+      "fusion_ratio": {
+        "initial": 0.054229799658060074,
+        "epoch_1": 0.06545672565698624,
+        "epoch_10": 0.11739758402109146,
+        "epoch_50": 0.08610323071479797,
+        "best_validation": 0.08605048805475235
+      },
+      "topology_diagnostics": {
+        "distance_quantiles": {
+          "q01": 0.002569106873124838,
+          "q25": 0.01145876944065094,
+          "q50": 0.019807543605566025,
+          "q75": 0.03361757844686508,
+          "q95": 0.166761115193367,
+          "q99": 0.17675115168094635
+        },
+        "distance_scale": 0.1667611300945282,
+        "u_coordinate_std": 0.011385208927094936,
+        "topology_scale": 0.05000000074505806
+      },
+      "dataset": "actor",
+      "split": 8,
+      "seed": 50,
+      "variant": "plainNodefuse_channel_TopoFuse",
+      "hops": 1,
+      "layers": 1,
+      "split_hash": "13f934ccc393fe88e1b4613a586a7baba67e7e1a68e43790b02185448efb8db7",
+      "parameters": 2068398,
+      "args": "Namespace(datasets=['actor'], device='cuda:0', max_epochs=2000, splits=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9], mechanism_check=False, position_weight=None, position_calibration=None, noise_eta=0.25, huber_beta=0.1, gradient_epochs=0, gradient_target=0.2, rec_weight=0.05, rec_sampling='uniform', hops=None, layers=None, output=WindowsPath('exp_results/graphpae_v2_20261201/actor/formal/result.json'), variant='plainNodefuse_channel_TopoFuse')",
+      "config": "ModelConfig(hidden_channels=512, learning_rate=0.001, spectral_learning_rate=0.0005, gate_lr_multiplier=0.25, weight_decay=0.0, hops=1, layers=1, patience=100, normalization='layer', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.0, hidden_dropout=0.8, classifier_dropout=0.9, fusion='projected', row_normalize_features=False)",
+      "topology_version": "distance_rbf_scaled_residual_v2"
+    },
+    {
+      "best_epoch": 22,
+      "best_val_accuracy": 0.3852795958518982,
+      "epochs": 122,
+      "training_seconds": 15.566844099999997,
+      "best_test_accuracy": 0.3947368562221527,
+      "best_test_epoch": 23,
+      "test_accuracy": 0.3855263292789459,
+      "test_macro_f1": 0.3557479679584503,
+      "topology_pe_dim": 50,
+      "fusion_ratio": {
+        "initial": 0.05501217022538185,
+        "epoch_1": 0.06529171019792557,
+        "epoch_10": 0.10154932737350464,
+        "epoch_50": 0.08240454643964767,
+        "best_validation": 0.08176615089178085
+      },
+      "topology_diagnostics": {
+        "distance_quantiles": {
+          "q01": 0.002569106873124838,
+          "q25": 0.01145876944065094,
+          "q50": 0.019807543605566025,
+          "q75": 0.03361757844686508,
+          "q95": 0.166761115193367,
+          "q99": 0.17675115168094635
+        },
+        "distance_scale": 0.1667611300945282,
+        "u_coordinate_std": 0.011385208927094936,
+        "topology_scale": 0.05000000074505806
+      },
+      "dataset": "actor",
+      "split": 9,
+      "seed": 51,
+      "variant": "plainNodefuse_channel_TopoFuse",
+      "hops": 1,
+      "layers": 1,
+      "split_hash": "cc82ebeb42606dda6b4089f38819876d1d5153bd7a0d8538a6585d9e76daf0b4",
+      "parameters": 2068398,
+      "args": "Namespace(datasets=['actor'], device='cuda:0', max_epochs=2000, splits=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9], mechanism_check=False, position_weight=None, position_calibration=None, noise_eta=0.25, huber_beta=0.1, gradient_epochs=0, gradient_target=0.2, rec_weight=0.05, rec_sampling='uniform', hops=None, layers=None, output=WindowsPath('exp_results/graphpae_v2_20261201/actor/formal/result.json'), variant='plainNodefuse_channel_TopoFuse')",
+      "config": "ModelConfig(hidden_channels=512, learning_rate=0.001, spectral_learning_rate=0.0005, gate_lr_multiplier=0.25, weight_decay=0.0, hops=1, layers=1, patience=100, normalization='layer', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.0, hidden_dropout=0.8, classifier_dropout=0.9, fusion='projected', row_normalize_features=False)",
+      "topology_version": "distance_rbf_scaled_residual_v2"
+    }
+  ]
+}

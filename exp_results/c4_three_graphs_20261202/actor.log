@@ -1,0 +1,172 @@
+Microsoft Visual C++ Redistributable is not installed, this may lead to the DLL load failure.
+                 It can be downloaded at https://aka.ms/vs/16/release/vc_redist.x64.exe
+actor test_base_42_0.2 0
+actor test_base_42_0.2 1
+actor test_base_42_0.2 2
+actor test_base_42_0.2 3
+actor test_base_42_0.2 4
+actor test_base_42_0.2 5
+actor test_base_42_0.2 6
+actor test_base_42_0.2 7
+actor test_base_42_0.2 8
+actor test_base_42_0.2 9
+actor test_count_42_0.2 0
+actor test_count_42_0.2 1
+actor test_count_42_0.2 2
+actor test_count_42_0.2 3
+actor test_count_42_0.2 4
+actor test_count_42_0.2 5
+actor test_count_42_0.2 6
+actor test_count_42_0.2 7
+actor test_count_42_0.2 8
+actor test_count_42_0.2 9
+actor test_orbit_42_0.2 0
+actor test_orbit_42_0.2 1
+actor test_orbit_42_0.2 2
+actor test_orbit_42_0.2 3
+actor test_orbit_42_0.2 4
+actor test_orbit_42_0.2 5
+actor test_orbit_42_0.2 6
+actor test_orbit_42_0.2 7
+actor test_orbit_42_0.2 8
+actor test_orbit_42_0.2 9
+actor test_shuffle_42_0.2 0
+actor test_shuffle_42_0.2 1
+actor test_shuffle_42_0.2 2
+actor test_shuffle_42_0.2 3
+actor test_shuffle_42_0.2 4
+actor test_shuffle_42_0.2 5
+actor test_shuffle_42_0.2 6
+actor test_shuffle_42_0.2 7
+actor test_shuffle_42_0.2 8
+actor test_shuffle_42_0.2 9
+Epoch [50/2000] | Loss: 0.4618 | Val: 36.55%
+Epoch [100/2000] | Loss: 0.0401 | Val: 33.92%
+actor test_count_shuffle_42_0.2 0
+Epoch [50/2000] | Loss: 0.4977 | Val: 34.05%
+Epoch [100/2000] | Loss: 0.0379 | Val: 33.10%
+actor test_count_shuffle_42_0.2 1
+Epoch [50/2000] | Loss: 0.4904 | Val: 36.31%
+Epoch [100/2000] | Loss: 0.0437 | Val: 34.54%
+actor test_count_shuffle_42_0.2 2
+Epoch [50/2000] | Loss: 0.4564 | Val: 35.94%
+Epoch [100/2000] | Loss: 0.0375 | Val: 33.84%
+actor test_count_shuffle_42_0.2 3
+Epoch [50/2000] | Loss: 0.4639 | Val: 33.84%
+Epoch [100/2000] | Loss: 0.0423 | Val: 33.47%
+actor test_count_shuffle_42_0.2 4
+Epoch [50/2000] | Loss: 0.4217 | Val: 36.31%
+Epoch [100/2000] | Loss: 0.0342 | Val: 34.66%
+actor test_count_shuffle_42_0.2 5
+Epoch [50/2000] | Loss: 0.4911 | Val: 36.68%
+Epoch [100/2000] | Loss: 0.0511 | Val: 35.07%
+actor test_count_shuffle_42_0.2 6
+Epoch [50/2000] | Loss: 0.4301 | Val: 36.23%
+Epoch [100/2000] | Loss: 0.0414 | Val: 33.80%
+actor test_count_shuffle_42_0.2 7
+Epoch [50/2000] | Loss: 0.4866 | Val: 34.33%
+Epoch [100/2000] | Loss: 0.0415 | Val: 33.72%
+actor test_count_shuffle_42_0.2 8
+Epoch [50/2000] | Loss: 0.4934 | Val: 36.02%
+Epoch [100/2000] | Loss: 0.0446 | Val: 35.24%
+actor test_count_shuffle_42_0.2 9
+Epoch [50/2000] | Loss: 0.5011 | Val: 36.64%
+Epoch [100/2000] | Loss: 0.0456 | Val: 34.95%
+actor test_base_1042_0.2 0
+Epoch [50/2000] | Loss: 0.5128 | Val: 35.07%
+Epoch [100/2000] | Loss: 0.0501 | Val: 32.94%
+actor test_base_1042_0.2 1
+Epoch [50/2000] | Loss: 0.4273 | Val: 35.98%
+Epoch [100/2000] | Loss: 0.0317 | Val: 34.46%
+actor test_base_1042_0.2 2
+Epoch [50/2000] | Loss: 0.4888 | Val: 35.86%
+Epoch [100/2000] | Loss: 0.0319 | Val: 34.09%
+actor test_base_1042_0.2 3
+Epoch [50/2000] | Loss: 0.4026 | Val: 33.84%
+Epoch [100/2000] | Loss: 0.0370 | Val: 33.26%
+actor test_base_1042_0.2 4
+Epoch [50/2000] | Loss: 0.5116 | Val: 35.77%
+Epoch [100/2000] | Loss: 0.0497 | Val: 36.14%
+actor test_base_1042_0.2 5
+Epoch [50/2000] | Loss: 0.5048 | Val: 35.57%
+Epoch [100/2000] | Loss: 0.0448 | Val: 34.62%
+actor test_base_1042_0.2 6
+Epoch [50/2000] | Loss: 0.5026 | Val: 35.86%
+Epoch [100/2000] | Loss: 0.0436 | Val: 34.66%
+actor test_base_1042_0.2 7
+Epoch [50/2000] | Loss: 0.5230 | Val: 34.62%
+Epoch [100/2000] | Loss: 0.0525 | Val: 33.80%
+actor test_base_1042_0.2 8
+Epoch [50/2000] | Loss: 0.5194 | Val: 36.18%
+Epoch [100/2000] | Loss: 0.0537 | Val: 36.14%
+actor test_base_1042_0.2 9
+Epoch [50/2000] | Loss: 0.5024 | Val: 36.47%
+Epoch [100/2000] | Loss: 0.0482 | Val: 35.16%
+actor test_count_1042_0.2 0
+Epoch [50/2000] | Loss: 0.5095 | Val: 35.12%
+Epoch [100/2000] | Loss: 0.0496 | Val: 32.98%
+actor test_count_1042_0.2 1
+Epoch [50/2000] | Loss: 0.4219 | Val: 36.23%
+Epoch [100/2000] | Loss: 0.0331 | Val: 34.79%
+actor test_count_1042_0.2 2
+Epoch [50/2000] | Loss: 0.4885 | Val: 36.43%
+Epoch [100/2000] | Loss: 0.0338 | Val: 34.25%
+actor test_count_1042_0.2 3
+Epoch [50/2000] | Loss: 0.4059 | Val: 34.17%
+Epoch [100/2000] | Loss: 0.0386 | Val: 33.06%
+actor test_count_1042_0.2 4
+Epoch [50/2000] | Loss: 0.5109 | Val: 35.98%
+Epoch [100/2000] | Loss: 0.0472 | Val: 35.57%
+actor test_count_1042_0.2 5
+Epoch [50/2000] | Loss: 0.5044 | Val: 35.86%
+Epoch [100/2000] | Loss: 0.0441 | Val: 34.62%
+actor test_count_1042_0.2 6
+Epoch [50/2000] | Loss: 0.5009 | Val: 36.06%
+Epoch [100/2000] | Loss: 0.0463 | Val: 33.84%
+actor test_count_1042_0.2 7
+Epoch [50/2000] | Loss: 0.5233 | Val: 34.83%
+Epoch [100/2000] | Loss: 0.0502 | Val: 33.96%
+actor test_count_1042_0.2 8
+Epoch [50/2000] | Loss: 0.5192 | Val: 36.14%
+Epoch [100/2000] | Loss: 0.0553 | Val: 35.90%
+actor test_count_1042_0.2 9
+Epoch [50/2000] | Loss: 0.4628 | Val: 36.23%
+Epoch [100/2000] | Loss: 0.0422 | Val: 33.80%
+actor val_count_42_0.1 0
+Epoch [50/2000] | Loss: 0.4967 | Val: 34.21%
+Epoch [100/2000] | Loss: 0.0415 | Val: 33.43%
+actor val_count_42_0.1 1
+Epoch [50/2000] | Loss: 0.4910 | Val: 36.60%
+Epoch [100/2000] | Loss: 0.0430 | Val: 34.62%
+actor val_count_42_0.1 2
+Epoch [50/2000] | Loss: 0.4607 | Val: 35.98%
+Epoch [100/2000] | Loss: 0.0403 | Val: 33.96%
+actor val_count_42_0.4 0
+Epoch [50/2000] | Loss: 0.4950 | Val: 34.29%
+Epoch [100/2000] | Loss: 0.0418 | Val: 33.26%
+actor val_count_42_0.4 1
+Epoch [50/2000] | Loss: 0.4894 | Val: 36.14%
+Epoch [100/2000] | Loss: 0.0444 | Val: 34.87%
+actor val_count_42_0.4 2
+Epoch [50/2000] | Loss: 0.4557 | Val: 36.18%
+Epoch [100/2000] | Loss: 0.0355 | Val: 33.84%
+actor test_count_42_0.4 3
+Epoch [50/2000] | Loss: 0.4638 | Val: 34.21%
+Epoch [100/2000] | Loss: 0.0433 | Val: 33.31%
+actor test_count_42_0.4 4
+Epoch [50/2000] | Loss: 0.4229 | Val: 36.43%
+Epoch [100/2000] | Loss: 0.0341 | Val: 35.81%
+actor test_count_42_0.4 5
+Epoch [50/2000] | Loss: 0.4905 | Val: 36.64%
+Epoch [100/2000] | Loss: 0.0489 | Val: 34.95%
+actor test_count_42_0.4 6
+Epoch [50/2000] | Loss: 0.4318 | Val: 36.31%
+Epoch [100/2000] | Loss: 0.0373 | Val: 34.33%
+actor test_count_42_0.4 7
+Epoch [50/2000] | Loss: 0.4866 | Val: 34.13%
+Epoch [100/2000] | Loss: 0.0434 | Val: 33.76%
+actor test_count_42_0.4 8
+Epoch [50/2000] | Loss: 0.4922 | Val: 36.06%
+Epoch [100/2000] | Loss: 0.0446 | Val: 35.24%
+actor test_count_42_0.4 9
+DONE actor

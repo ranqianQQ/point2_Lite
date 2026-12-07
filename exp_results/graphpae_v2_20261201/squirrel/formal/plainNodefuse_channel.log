@@ -1,0 +1,68 @@
+Microsoft Visual C++ Redistributable is not installed, this may lead to the DLL load failure.
+                 It can be downloaded at https://aka.ms/vs/16/release/vc_redist.x64.exe
+Epoch [50/2000] | Loss: 1.2533 | Val: 34.18% | Test: 37.53% | Best Test: 39.55%
+Epoch [100/2000] | Loss: 1.1903 | Val: 38.54% | Test: 38.65% | Best Test: 41.12%
+Epoch [150/2000] | Loss: 1.1197 | Val: 38.68% | Test: 36.63% | Best Test: 41.12%
+Epoch [200/2000] | Loss: 1.0505 | Val: 38.82% | Test: 37.08% | Best Test: 41.12%
+Epoch [250/2000] | Loss: 1.0667 | Val: 37.13% | Test: 34.83% | Best Test: 41.12%
+Epoch [300/2000] | Loss: 0.9761 | Val: 34.46% | Test: 34.61% | Best Test: 41.12%
+squirrel 0 [变体名字：plainNodefuse_channel] test=0.3843
+Epoch [50/2000] | Loss: 1.2304 | Val: 42.62% | Test: 44.94% | Best Test: 46.74%
+Epoch [100/2000] | Loss: 1.1668 | Val: 43.74% | Test: 41.80% | Best Test: 46.74%
+Epoch [150/2000] | Loss: 1.0835 | Val: 35.16% | Test: 34.83% | Best Test: 46.74%
+Epoch [200/2000] | Loss: 1.0378 | Val: 31.36% | Test: 31.69% | Best Test: 46.74%
+Epoch [250/2000] | Loss: 1.0104 | Val: 30.24% | Test: 30.11% | Best Test: 46.74%
+squirrel 1 [变体名字：plainNodefuse_channel] test=0.4517
+Epoch [50/2000] | Loss: 1.2037 | Val: 39.94% | Test: 40.45% | Best Test: 41.80%
+Epoch [100/2000] | Loss: 1.1771 | Val: 41.49% | Test: 44.27% | Best Test: 44.27%
+Epoch [150/2000] | Loss: 1.0735 | Val: 41.77% | Test: 42.25% | Best Test: 45.39%
+Epoch [200/2000] | Loss: 1.0415 | Val: 40.65% | Test: 38.20% | Best Test: 45.39%
+Epoch [250/2000] | Loss: 1.0203 | Val: 37.27% | Test: 36.18% | Best Test: 45.39%
+Epoch [300/2000] | Loss: 1.0152 | Val: 36.15% | Test: 31.46% | Best Test: 45.39%
+squirrel 2 [变体名字：plainNodefuse_channel] test=0.4427
+Epoch [50/2000] | Loss: 1.2649 | Val: 42.90% | Test: 45.62% | Best Test: 45.84%
+Epoch [100/2000] | Loss: 1.1652 | Val: 39.80% | Test: 39.78% | Best Test: 46.74%
+Epoch [150/2000] | Loss: 1.1233 | Val: 37.69% | Test: 40.90% | Best Test: 46.74%
+Epoch [200/2000] | Loss: 1.0455 | Val: 33.33% | Test: 35.51% | Best Test: 46.74%
+Epoch [250/2000] | Loss: 1.0169 | Val: 32.77% | Test: 34.61% | Best Test: 46.74%
+squirrel 3 [变体名字：plainNodefuse_channel] test=0.4607
+Epoch [50/2000] | Loss: 1.2035 | Val: 42.33% | Test: 38.65% | Best Test: 40.45%
+Epoch [100/2000] | Loss: 1.1349 | Val: 42.62% | Test: 40.67% | Best Test: 43.60%
+Epoch [150/2000] | Loss: 1.0835 | Val: 36.71% | Test: 34.61% | Best Test: 43.60%
+Epoch [200/2000] | Loss: 1.0142 | Val: 34.88% | Test: 33.26% | Best Test: 43.60%
+Epoch [250/2000] | Loss: 0.9593 | Val: 36.01% | Test: 34.61% | Best Test: 43.60%
+squirrel 4 [变体名字：plainNodefuse_channel] test=0.4337
+Epoch [50/2000] | Loss: 1.2342 | Val: 39.24% | Test: 34.83% | Best Test: 38.43%
+Epoch [100/2000] | Loss: 1.1851 | Val: 39.52% | Test: 37.53% | Best Test: 42.02%
+Epoch [150/2000] | Loss: 1.0808 | Val: 42.19% | Test: 41.57% | Best Test: 45.39%
+Epoch [200/2000] | Loss: 1.0753 | Val: 39.80% | Test: 39.55% | Best Test: 45.39%
+Epoch [250/2000] | Loss: 1.0649 | Val: 33.05% | Test: 34.16% | Best Test: 45.39%
+Epoch [300/2000] | Loss: 1.0641 | Val: 32.49% | Test: 33.03% | Best Test: 45.39%
+squirrel 5 [变体名字：plainNodefuse_channel] test=0.4315
+Epoch [50/2000] | Loss: 1.2689 | Val: 41.77% | Test: 42.25% | Best Test: 43.60%
+Epoch [100/2000] | Loss: 1.1945 | Val: 48.24% | Test: 45.84% | Best Test: 47.64%
+Epoch [150/2000] | Loss: 1.1230 | Val: 36.71% | Test: 37.98% | Best Test: 47.64%
+Epoch [200/2000] | Loss: 1.0447 | Val: 38.12% | Test: 34.83% | Best Test: 47.64%
+Epoch [250/2000] | Loss: 1.0113 | Val: 36.15% | Test: 36.40% | Best Test: 47.64%
+squirrel 6 [变体名字：plainNodefuse_channel] test=0.4337
+Epoch [50/2000] | Loss: 1.2095 | Val: 43.18% | Test: 41.80% | Best Test: 44.72%
+Epoch [100/2000] | Loss: 1.1199 | Val: 36.29% | Test: 39.10% | Best Test: 44.72%
+Epoch [150/2000] | Loss: 1.0699 | Val: 32.77% | Test: 34.38% | Best Test: 44.72%
+Epoch [200/2000] | Loss: 1.0099 | Val: 35.58% | Test: 33.48% | Best Test: 44.72%
+Epoch [250/2000] | Loss: 1.0004 | Val: 28.97% | Test: 28.99% | Best Test: 44.72%
+squirrel 7 [变体名字：plainNodefuse_channel] test=0.4180
+Epoch [50/2000] | Loss: 1.2120 | Val: 32.07% | Test: 37.75% | Best Test: 40.22%
+Epoch [100/2000] | Loss: 1.1903 | Val: 35.02% | Test: 40.67% | Best Test: 40.90%
+Epoch [150/2000] | Loss: 1.0878 | Val: 36.15% | Test: 42.02% | Best Test: 42.25%
+Epoch [200/2000] | Loss: 1.0325 | Val: 35.86% | Test: 41.35% | Best Test: 42.47%
+Epoch [250/2000] | Loss: 1.0008 | Val: 33.61% | Test: 40.00% | Best Test: 42.70%
+Epoch [300/2000] | Loss: 1.0073 | Val: 33.47% | Test: 38.88% | Best Test: 42.70%
+Epoch [350/2000] | Loss: 0.9811 | Val: 34.04% | Test: 41.57% | Best Test: 42.70%
+squirrel 8 [变体名字：plainNodefuse_channel] test=0.3955
+Epoch [50/2000] | Loss: 1.2679 | Val: 42.62% | Test: 43.82% | Best Test: 45.62%
+Epoch [100/2000] | Loss: 1.1644 | Val: 38.82% | Test: 41.57% | Best Test: 46.29%
+Epoch [150/2000] | Loss: 1.0845 | Val: 29.96% | Test: 31.69% | Best Test: 46.29%
+Epoch [200/2000] | Loss: 1.0837 | Val: 29.68% | Test: 30.56% | Best Test: 46.29%
+Epoch [250/2000] | Loss: 1.0118 | Val: 29.82% | Test: 32.58% | Best Test: 46.29%
+squirrel 9 [变体名字：plainNodefuse_channel] test=0.4584
+squirrel 汇总结果已保存到 backbone.txt

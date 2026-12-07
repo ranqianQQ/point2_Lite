@@ -1,0 +1,26 @@
+Microsoft Visual C++ Redistributable is not installed, this may lead to the DLL load failure.
+                 It can be downloaded at https://aka.ms/vs/16/release/vc_redist.x64.exe
+Epoch [50/2000] | Loss: 0.0552 | Val: 84.55%
+Epoch [50/2000] | Loss: 0.0617 | Val: 84.17%
+Epoch [50/2000] | Loss: 0.0670 | Val: 85.43%
+Epoch [100/2000] | Loss: 0.0333 | Val: 85.05%
+cora validation_orbit_0.2_0 0.86432
+Epoch [50/2000] | Loss: 0.0512 | Val: 84.42%
+Epoch [50/2000] | Loss: 0.0627 | Val: 84.17%
+Epoch [50/2000] | Loss: 0.0678 | Val: 85.05%
+Epoch [100/2000] | Loss: 0.0332 | Val: 85.18%
+cora validation_orbit_0.1_0 0.86516
+Epoch [50/2000] | Loss: 0.0561 | Val: 84.17%
+Epoch [50/2000] | Loss: 0.0617 | Val: 84.17%
+Epoch [50/2000] | Loss: 0.0647 | Val: 85.18%
+Epoch [100/2000] | Loss: 0.0318 | Val: 84.67%
+cora validation_orbit_0.4_0 0.86516
+Epoch [50/2000] | Loss: 0.0527 | Val: 84.05%
+Epoch [50/2000] | Loss: 0.0616 | Val: 84.17%
+Epoch [50/2000] | Loss: 0.0671 | Val: 85.30%
+Epoch [100/2000] | Loss: 0.0329 | Val: 85.30%
+Epoch [150/2000] | Loss: 0.0387 | Val: 84.30%
+Epoch [200/2000] | Loss: 0.0244 | Val: 85.18%
+Epoch [50/2000] | Loss: 0.0453 | Val: 84.55%
+Epoch [50/2000] | Loss: 0.0526 | Val: 84.55%
+Epoch [50/2000] | Loss: 0.0747 | Val: 85.05%

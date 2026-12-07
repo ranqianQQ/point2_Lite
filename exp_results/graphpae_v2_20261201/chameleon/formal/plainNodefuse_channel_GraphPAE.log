@@ -1,0 +1,64 @@
+Microsoft Visual C++ Redistributable is not installed, this may lead to the DLL load failure.
+                 It can be downloaded at https://aka.ms/vs/16/release/vc_redist.x64.exe
+Epoch [50/2000] | Loss: 1.2343 | Pos: 0.1000 | Val: 41.40% | Test: 44.38% | Best Test: 44.38%
+Epoch [100/2000] | Loss: 0.9145 | Pos: 0.0902 | Val: 46.67% | Test: 41.57% | Best Test: 44.38%
+Epoch [150/2000] | Loss: 0.5323 | Pos: 0.0781 | Val: 47.37% | Test: 43.26% | Best Test: 46.63%
+Epoch [200/2000] | Loss: 0.3288 | Pos: 0.0645 | Val: 44.21% | Test: 42.70% | Best Test: 46.63%
+Epoch [250/2000] | Loss: 0.2053 | Pos: 0.0610 | Val: 44.91% | Test: 41.57% | Best Test: 46.63%
+chameleon 0 [变体名字：plainNodefuse_channel_GraphPAE] test=0.4326
+Epoch [50/2000] | Loss: 1.2639 | Pos: 0.0973 | Val: 38.95% | Test: 42.70% | Best Test: 46.07%
+Epoch [100/2000] | Loss: 0.9346 | Pos: 0.0824 | Val: 44.21% | Test: 46.07% | Best Test: 50.00%
+Epoch [150/2000] | Loss: 0.5824 | Pos: 0.0854 | Val: 40.35% | Test: 43.82% | Best Test: 50.00%
+Epoch [200/2000] | Loss: 0.2954 | Pos: 0.0715 | Val: 38.60% | Test: 46.07% | Best Test: 50.00%
+chameleon 1 [变体名字：plainNodefuse_channel_GraphPAE] test=0.5000
+Epoch [50/2000] | Loss: 1.2855 | Pos: 0.0913 | Val: 45.61% | Test: 38.20% | Best Test: 38.20%
+Epoch [100/2000] | Loss: 1.0480 | Pos: 0.0923 | Val: 44.21% | Test: 39.33% | Best Test: 42.13%
+Epoch [150/2000] | Loss: 0.7538 | Pos: 0.0653 | Val: 43.16% | Test: 35.96% | Best Test: 43.26%
+Epoch [200/2000] | Loss: 0.4278 | Pos: 0.0707 | Val: 39.30% | Test: 35.96% | Best Test: 43.26%
+chameleon 2 [变体名字：plainNodefuse_channel_GraphPAE] test=0.4045
+Epoch [50/2000] | Loss: 1.2505 | Pos: 0.0701 | Val: 40.70% | Test: 36.52% | Best Test: 38.20%
+Epoch [100/2000] | Loss: 0.9155 | Pos: 0.0728 | Val: 41.75% | Test: 35.96% | Best Test: 39.33%
+Epoch [150/2000] | Loss: 0.5866 | Pos: 0.0793 | Val: 41.75% | Test: 37.08% | Best Test: 41.57%
+Epoch [200/2000] | Loss: 0.3453 | Pos: 0.0741 | Val: 41.40% | Test: 36.52% | Best Test: 41.57%
+Epoch [250/2000] | Loss: 0.2253 | Pos: 0.0766 | Val: 41.05% | Test: 36.52% | Best Test: 41.57%
+Epoch [300/2000] | Loss: 0.1663 | Pos: 0.0590 | Val: 42.81% | Test: 36.52% | Best Test: 41.57%
+chameleon 3 [变体名字：plainNodefuse_channel_GraphPAE] test=0.3764
+Epoch [50/2000] | Loss: 1.2789 | Pos: 0.0769 | Val: 39.65% | Test: 43.82% | Best Test: 46.63%
+Epoch [100/2000] | Loss: 0.9012 | Pos: 0.0894 | Val: 38.25% | Test: 44.94% | Best Test: 50.56%
+Epoch [150/2000] | Loss: 0.5521 | Pos: 0.0808 | Val: 36.49% | Test: 44.94% | Best Test: 50.56%
+chameleon 4 [变体名字：plainNodefuse_channel_GraphPAE] test=0.4551
+Epoch [50/2000] | Loss: 1.2727 | Pos: 0.0884 | Val: 38.95% | Test: 44.38% | Best Test: 45.51%
+Epoch [100/2000] | Loss: 0.9158 | Pos: 0.0801 | Val: 45.61% | Test: 46.07% | Best Test: 48.88%
+Epoch [150/2000] | Loss: 0.6029 | Pos: 0.0755 | Val: 43.86% | Test: 46.07% | Best Test: 48.88%
+Epoch [200/2000] | Loss: 0.3405 | Pos: 0.0662 | Val: 43.86% | Test: 42.70% | Best Test: 48.88%
+Epoch [250/2000] | Loss: 0.2025 | Pos: 0.0591 | Val: 42.81% | Test: 43.26% | Best Test: 48.88%
+chameleon 5 [变体名字：plainNodefuse_channel_GraphPAE] test=0.4494
+Epoch [50/2000] | Loss: 1.2605 | Pos: 0.0796 | Val: 36.84% | Test: 44.38% | Best Test: 44.94%
+Epoch [100/2000] | Loss: 0.8965 | Pos: 0.0720 | Val: 44.56% | Test: 37.64% | Best Test: 45.51%
+Epoch [150/2000] | Loss: 0.5295 | Pos: 0.0795 | Val: 42.46% | Test: 37.64% | Best Test: 45.51%
+Epoch [200/2000] | Loss: 0.3222 | Pos: 0.0830 | Val: 40.70% | Test: 42.13% | Best Test: 45.51%
+Epoch [250/2000] | Loss: 0.1778 | Pos: 0.0613 | Val: 39.30% | Test: 38.76% | Best Test: 46.07%
+chameleon 6 [变体名字：plainNodefuse_channel_GraphPAE] test=0.4438
+Epoch [50/2000] | Loss: 1.2461 | Pos: 0.0886 | Val: 42.81% | Test: 35.96% | Best Test: 38.20%
+Epoch [100/2000] | Loss: 0.9155 | Pos: 0.0982 | Val: 45.26% | Test: 43.26% | Best Test: 43.26%
+Epoch [150/2000] | Loss: 0.5709 | Pos: 0.0656 | Val: 42.11% | Test: 41.57% | Best Test: 48.88%
+Epoch [200/2000] | Loss: 0.3893 | Pos: 0.0698 | Val: 44.56% | Test: 44.38% | Best Test: 48.88%
+Epoch [250/2000] | Loss: 0.2207 | Pos: 0.0635 | Val: 44.21% | Test: 41.01% | Best Test: 48.88%
+Epoch [300/2000] | Loss: 0.1819 | Pos: 0.0609 | Val: 43.51% | Test: 41.01% | Best Test: 48.88%
+Epoch [350/2000] | Loss: 0.1249 | Pos: 0.0698 | Val: 43.16% | Test: 37.08% | Best Test: 48.88%
+Epoch [400/2000] | Loss: 0.1326 | Pos: 0.0588 | Val: 43.86% | Test: 39.33% | Best Test: 48.88%
+chameleon 7 [变体名字：plainNodefuse_channel_GraphPAE] test=0.4101
+Epoch [50/2000] | Loss: 1.3030 | Pos: 0.0642 | Val: 42.81% | Test: 39.33% | Best Test: 42.13%
+Epoch [100/2000] | Loss: 0.9416 | Pos: 0.0847 | Val: 44.21% | Test: 40.45% | Best Test: 42.13%
+Epoch [150/2000] | Loss: 0.5058 | Pos: 0.0751 | Val: 44.56% | Test: 37.64% | Best Test: 44.38%
+Epoch [200/2000] | Loss: 0.2399 | Pos: 0.0859 | Val: 44.21% | Test: 40.45% | Best Test: 44.38%
+Epoch [250/2000] | Loss: 0.1596 | Pos: 0.0732 | Val: 44.56% | Test: 41.57% | Best Test: 44.38%
+Epoch [300/2000] | Loss: 0.1306 | Pos: 0.0725 | Val: 43.51% | Test: 42.70% | Best Test: 44.38%
+chameleon 8 [变体名字：plainNodefuse_channel_GraphPAE] test=0.4101
+Epoch [50/2000] | Loss: 1.2653 | Pos: 0.0873 | Val: 41.75% | Test: 31.46% | Best Test: 35.96%
+Epoch [100/2000] | Loss: 0.9935 | Pos: 0.0765 | Val: 44.56% | Test: 35.96% | Best Test: 39.33%
+Epoch [150/2000] | Loss: 0.5764 | Pos: 0.0621 | Val: 45.26% | Test: 41.01% | Best Test: 43.82%
+Epoch [200/2000] | Loss: 0.2854 | Pos: 0.0676 | Val: 42.11% | Test: 39.33% | Best Test: 45.51%
+Epoch [250/2000] | Loss: 0.1878 | Pos: 0.0509 | Val: 42.81% | Test: 41.01% | Best Test: 45.51%
+chameleon 9 [变体名字：plainNodefuse_channel_GraphPAE] test=0.3708
+chameleon 汇总结果已保存到 backbone.txt

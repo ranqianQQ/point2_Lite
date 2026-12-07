@@ -1,0 +1,272 @@
+[
+  {
+    "best_epoch": 91,
+    "best_val_accuracy": 0.8813559412956238,
+    "epochs": 191,
+    "training_seconds": 7.783750699999985,
+    "four_cycle": {
+      "nodes": 183,
+      "chordless_cycles": 59,
+      "covered_nodes": 59,
+      "bias_limit": 0.2,
+      "coefficients": [
+        -0.15328292548656464,
+        -0.1819383054971695
+      ],
+      "mean_abs_hop_shift": 0.005051046144217253,
+      "max_abs_hop_shift": 0.027159661054611206
+    },
+    "test_accuracy": 0.8108108043670654,
+    "test_macro_f1": 0.5536178350448608,
+    "dataset": "texas",
+    "split": 0,
+    "seed": 42,
+    "split_hash": "e6e7033c0f2dd50fdbfc6905e125020df09776457a43263aa7d2dc90b2b3b33c",
+    "config": "ModelConfig(hidden_channels=32, learning_rate=0.01, spectral_learning_rate=0.01, gate_lr_multiplier=1.0, weight_decay=0.0005, hops=1, layers=1, patience=100, normalization='none', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.41, hidden_dropout=0.41, classifier_dropout=0.41, fusion='projected', row_normalize_features=False)",
+    "limit": 0.2,
+    "mode": "orbit"
+  },
+  {
+    "best_epoch": 33,
+    "best_val_accuracy": 0.8644067645072937,
+    "epochs": 133,
+    "training_seconds": 5.1011192999999935,
+    "four_cycle": {
+      "nodes": 183,
+      "chordless_cycles": 59,
+      "covered_nodes": 59,
+      "bias_limit": 0.2,
+      "coefficients": [
+        -0.028140727430582047,
+        -0.15299111604690552
+      ],
+      "mean_abs_hop_shift": 0.0025127572007477283,
+      "max_abs_hop_shift": 0.010335803031921387
+    },
+    "test_accuracy": 0.7837837934494019,
+    "test_macro_f1": 0.533667266368866,
+    "dataset": "texas",
+    "split": 1,
+    "seed": 43,
+    "split_hash": "87a0a614232a7dbddeed79a055b083db353a0228f1c338d93744ba8fe751e394",
+    "config": "ModelConfig(hidden_channels=32, learning_rate=0.01, spectral_learning_rate=0.01, gate_lr_multiplier=1.0, weight_decay=0.0005, hops=1, layers=1, patience=100, normalization='none', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.41, hidden_dropout=0.41, classifier_dropout=0.41, fusion='projected', row_normalize_features=False)",
+    "limit": 0.2,
+    "mode": "orbit"
+  },
+  {
+    "best_epoch": 106,
+    "best_val_accuracy": 0.9152542352676392,
+    "epochs": 206,
+    "training_seconds": 8.68198030000002,
+    "four_cycle": {
+      "nodes": 183,
+      "chordless_cycles": 59,
+      "covered_nodes": 59,
+      "bias_limit": 0.2,
+      "coefficients": [
+        0.013127440586686134,
+        0.006438528653234243
+      ],
+      "mean_abs_hop_shift": 0.0003501538303680718,
+      "max_abs_hop_shift": 0.0025217533111572266
+    },
+    "test_accuracy": 0.8108108043670654,
+    "test_macro_f1": 0.5938888788223267,
+    "dataset": "texas",
+    "split": 2,
+    "seed": 44,
+    "split_hash": "344565924f0dc6c0a20b9a91d78a68c5949fa61cf6770052eb5f1ba6372da961",
+    "config": "ModelConfig(hidden_channels=32, learning_rate=0.01, spectral_learning_rate=0.01, gate_lr_multiplier=1.0, weight_decay=0.0005, hops=1, layers=1, patience=100, normalization='none', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.41, hidden_dropout=0.41, classifier_dropout=0.41, fusion='projected', row_normalize_features=False)",
+    "limit": 0.2,
+    "mode": "orbit"
+  },
+  {
+    "best_epoch": 17,
+    "best_val_accuracy": 0.8813559412956238,
+    "epochs": 117,
+    "training_seconds": 4.689893500000039,
+    "four_cycle": {
+      "nodes": 183,
+      "chordless_cycles": 59,
+      "covered_nodes": 59,
+      "bias_limit": 0.2,
+      "coefficients": [
+        -0.0766475722193718,
+        -0.1034044474363327
+      ],
+      "mean_abs_hop_shift": 0.0028831001836806536,
+      "max_abs_hop_shift": 0.01575753092765808
+    },
+    "test_accuracy": 0.8648648858070374,
+    "test_macro_f1": 0.6430736184120178,
+    "dataset": "texas",
+    "split": 3,
+    "seed": 45,
+    "split_hash": "40ac8678f5cdd68578164ad1910bf86f9caa5b79fc6859282404fc0b7e7ad0df",
+    "config": "ModelConfig(hidden_channels=32, learning_rate=0.01, spectral_learning_rate=0.01, gate_lr_multiplier=1.0, weight_decay=0.0005, hops=1, layers=1, patience=100, normalization='none', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.41, hidden_dropout=0.41, classifier_dropout=0.41, fusion='projected', row_normalize_features=False)",
+    "limit": 0.2,
+    "mode": "orbit"
+  },
+  {
+    "best_epoch": 215,
+    "best_val_accuracy": 0.9322034120559692,
+    "epochs": 315,
+    "training_seconds": 13.234890199999995,
+    "four_cycle": {
+      "nodes": 183,
+      "chordless_cycles": 59,
+      "covered_nodes": 59,
+      "bias_limit": 0.2,
+      "coefficients": [
+        -0.20762719213962555,
+        -0.3150803744792938
+      ],
+      "mean_abs_hop_shift": 0.007706405594944954,
+      "max_abs_hop_shift": 0.03610116243362427
+    },
+    "test_accuracy": 0.9189189076423645,
+    "test_macro_f1": 0.6930402517318726,
+    "dataset": "texas",
+    "split": 4,
+    "seed": 46,
+    "split_hash": "227e507dcbe75b49a0aba4a62f7275da95ff8113d02696301b5dad0486e738cc",
+    "config": "ModelConfig(hidden_channels=32, learning_rate=0.01, spectral_learning_rate=0.01, gate_lr_multiplier=1.0, weight_decay=0.0005, hops=1, layers=1, patience=100, normalization='none', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.41, hidden_dropout=0.41, classifier_dropout=0.41, fusion='projected', row_normalize_features=False)",
+    "limit": 0.2,
+    "mode": "orbit"
+  },
+  {
+    "best_epoch": 42,
+    "best_val_accuracy": 0.8983050584793091,
+    "epochs": 142,
+    "training_seconds": 5.410145300000011,
+    "four_cycle": {
+      "nodes": 183,
+      "chordless_cycles": 59,
+      "covered_nodes": 59,
+      "bias_limit": 0.2,
+      "coefficients": [
+        -0.18152402341365814,
+        -0.18136130273342133
+      ],
+      "mean_abs_hop_shift": 0.0057006762363016605,
+      "max_abs_hop_shift": 0.031248509883880615
+    },
+    "test_accuracy": 0.8108108043670654,
+    "test_macro_f1": 0.596744179725647,
+    "dataset": "texas",
+    "split": 5,
+    "seed": 47,
+    "split_hash": "1acae3860e722d7bdea72d358a5ba5e9847eecb8f0051ddc27a06e1232d0fa4d",
+    "config": "ModelConfig(hidden_channels=32, learning_rate=0.01, spectral_learning_rate=0.01, gate_lr_multiplier=1.0, weight_decay=0.0005, hops=1, layers=1, patience=100, normalization='none', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.41, hidden_dropout=0.41, classifier_dropout=0.41, fusion='projected', row_normalize_features=False)",
+    "limit": 0.2,
+    "mode": "orbit"
+  },
+  {
+    "best_epoch": 73,
+    "best_val_accuracy": 0.8983050584793091,
+    "epochs": 173,
+    "training_seconds": 6.601263200000005,
+    "four_cycle": {
+      "nodes": 183,
+      "chordless_cycles": 59,
+      "covered_nodes": 59,
+      "bias_limit": 0.2,
+      "coefficients": [
+        -0.1523360013961792,
+        -0.1894325315952301
+      ],
+      "mean_abs_hop_shift": 0.0054533216170966625,
+      "max_abs_hop_shift": 0.02901110053062439
+    },
+    "test_accuracy": 0.8108108043670654,
+    "test_macro_f1": 0.6416040658950806,
+    "dataset": "texas",
+    "split": 6,
+    "seed": 48,
+    "split_hash": "699963ec390cb89c7c6c41193cc33a49aa48224cb26ce968f559217565b6f5c2",
+    "config": "ModelConfig(hidden_channels=32, learning_rate=0.01, spectral_learning_rate=0.01, gate_lr_multiplier=1.0, weight_decay=0.0005, hops=1, layers=1, patience=100, normalization='none', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.41, hidden_dropout=0.41, classifier_dropout=0.41, fusion='projected', row_normalize_features=False)",
+    "limit": 0.2,
+    "mode": "orbit"
+  },
+  {
+    "best_epoch": 77,
+    "best_val_accuracy": 0.9152542352676392,
+    "epochs": 177,
+    "training_seconds": 6.788279799999998,
+    "four_cycle": {
+      "nodes": 183,
+      "chordless_cycles": 59,
+      "covered_nodes": 59,
+      "bias_limit": 0.2,
+      "coefficients": [
+        -0.20533767342567444,
+        -0.22261199355125427
+      ],
+      "mean_abs_hop_shift": 0.0065405890345573425,
+      "max_abs_hop_shift": 0.033817410469055176
+    },
+    "test_accuracy": 0.7297297120094299,
+    "test_macro_f1": 0.5071821212768555,
+    "dataset": "texas",
+    "split": 7,
+    "seed": 49,
+    "split_hash": "f6a8a7ef853fe68fcb9d8077538a4a52ddb988efe8cc8dbf1f99215e67008fa3",
+    "config": "ModelConfig(hidden_channels=32, learning_rate=0.01, spectral_learning_rate=0.01, gate_lr_multiplier=1.0, weight_decay=0.0005, hops=1, layers=1, patience=100, normalization='none', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.41, hidden_dropout=0.41, classifier_dropout=0.41, fusion='projected', row_normalize_features=False)",
+    "limit": 0.2,
+    "mode": "orbit"
+  },
+  {
+    "best_epoch": 112,
+    "best_val_accuracy": 0.9322034120559692,
+    "epochs": 212,
+    "training_seconds": 7.443967799999996,
+    "four_cycle": {
+      "nodes": 183,
+      "chordless_cycles": 59,
+      "covered_nodes": 59,
+      "bias_limit": 0.2,
+      "coefficients": [
+        -0.032971229404211044,
+        0.025504261255264282
+      ],
+      "mean_abs_hop_shift": 0.000344564177794382,
+      "max_abs_hop_shift": 0.005476504564285278
+    },
+    "test_accuracy": 0.8108108043670654,
+    "test_macro_f1": 0.5492857098579407,
+    "dataset": "texas",
+    "split": 8,
+    "seed": 50,
+    "split_hash": "0006cdf91edd89c936a9fd223e684f22cfe3cb1dbf9198b5c5a4485d05e84ba7",
+    "config": "ModelConfig(hidden_channels=32, learning_rate=0.01, spectral_learning_rate=0.01, gate_lr_multiplier=1.0, weight_decay=0.0005, hops=1, layers=1, patience=100, normalization='none', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.41, hidden_dropout=0.41, classifier_dropout=0.41, fusion='projected', row_normalize_features=False)",
+    "limit": 0.2,
+    "mode": "orbit"
+  },
+  {
+    "best_epoch": 84,
+    "best_val_accuracy": 0.8474576473236084,
+    "epochs": 184,
+    "training_seconds": 6.757040099999983,
+    "four_cycle": {
+      "nodes": 183,
+      "chordless_cycles": 59,
+      "covered_nodes": 59,
+      "bias_limit": 0.2,
+      "coefficients": [
+        -0.13948625326156616,
+        -0.09379402548074722
+      ],
+      "mean_abs_hop_shift": 0.003828488988801837,
+      "max_abs_hop_shift": 0.024124950170516968
+    },
+    "test_accuracy": 0.8648648858070374,
+    "test_macro_f1": 0.5222103595733643,
+    "dataset": "texas",
+    "split": 9,
+    "seed": 51,
+    "split_hash": "7c596477ccd13ba26c077403f105975e510ccd5158ae4d430041a673dbd9a185",
+    "config": "ModelConfig(hidden_channels=32, learning_rate=0.01, spectral_learning_rate=0.01, gate_lr_multiplier=1.0, weight_decay=0.0005, hops=1, layers=1, patience=100, normalization='none', activation='relu', pre_linear=False, cache_hops=False, input_dropout=0.41, hidden_dropout=0.41, classifier_dropout=0.41, fusion='projected', row_normalize_features=False)",
+    "limit": 0.2,
+    "mode": "orbit"
+  }
+]

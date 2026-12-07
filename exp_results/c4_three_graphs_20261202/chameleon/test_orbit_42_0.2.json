@@ -1,0 +1,322 @@
+[
+  {
+    "best_epoch": 400,
+    "best_val_accuracy": 0.4456140398979187,
+    "epochs": 550,
+    "training_seconds": 27.5198698,
+    "four_cycle": {
+      "nodes": 890,
+      "chordless_cycles": 63975,
+      "covered_nodes": 602,
+      "bias_limit": 0.2,
+      "coefficients": [
+        0.1535799354314804,
+        -0.022977033630013466
+      ],
+      "mean_abs_hop_shift": 0.015445457771420479,
+      "max_abs_hop_shift": 0.03875625133514404
+    },
+    "test_accuracy": 0.5224719047546387,
+    "test_macro_f1": 0.4568955898284912,
+    "dataset": "chameleon",
+    "split": 0,
+    "seed": 42,
+    "variant": "plainNodefuse_channel_C4Orbit",
+    "hops": 1,
+    "layers": 5,
+    "split_hash": "f37783dd400ac61cda6ed273be063030749eca6c1b85be5ecf6edd2dea1825a7",
+    "parameters": 697883,
+    "args": "Namespace(datasets=['chameleon'], device='cuda:0', final_test_only=True, max_epochs=2000, splits=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9], mechanism_check=False, position_weight=None, position_calibration=None, noise_eta=0.25, huber_beta=0.1, gradient_epochs=0, gradient_target=0.2, rec_weight=0.05, rec_sampling='uniform', hops=None, layers=None, output=WindowsPath('exp_results/c4_orbit_20261201/chameleon/backbone.json'), variant='plainNodefuse_channel_C4Orbit')",
+    "config": "ModelConfig(hidden_channels=128, learning_rate=0.001, spectral_learning_rate=0.0005, gate_lr_multiplier=0.25, weight_decay=0.0001, hops=1, layers=5, patience=150, normalization='none', activation='none', pre_linear=True, cache_hops=False, input_dropout=0.8, hidden_dropout=0.3, classifier_dropout=0.3, fusion='projected', row_normalize_features=False)",
+    "source": "exp_results/c4_orbit_20261201/chameleon/chameleon_plainNodefuse_channel_C4Orbit/backbone23-26-33.json",
+    "mode": "orbit"
+  },
+  {
+    "best_epoch": 237,
+    "best_val_accuracy": 0.4877192974090576,
+    "epochs": 387,
+    "training_seconds": 23.9159052,
+    "four_cycle": {
+      "nodes": 890,
+      "chordless_cycles": 63975,
+      "covered_nodes": 602,
+      "bias_limit": 0.2,
+      "coefficients": [
+        0.103610560297966,
+        0.08255112916231155
+      ],
+      "mean_abs_hop_shift": 0.01319120917469263,
+      "max_abs_hop_shift": 0.033530473709106445
+    },
+    "test_accuracy": 0.5393258333206177,
+    "test_macro_f1": 0.4576962888240814,
+    "dataset": "chameleon",
+    "split": 1,
+    "seed": 43,
+    "variant": "plainNodefuse_channel_C4Orbit",
+    "hops": 1,
+    "layers": 5,
+    "split_hash": "e8762300db914070abd1cb9b3596ed3905c1ca880b1558296e5dc5313a7e273f",
+    "parameters": 697883,
+    "args": "Namespace(datasets=['chameleon'], device='cuda:0', final_test_only=True, max_epochs=2000, splits=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9], mechanism_check=False, position_weight=None, position_calibration=None, noise_eta=0.25, huber_beta=0.1, gradient_epochs=0, gradient_target=0.2, rec_weight=0.05, rec_sampling='uniform', hops=None, layers=None, output=WindowsPath('exp_results/c4_orbit_20261201/chameleon/backbone.json'), variant='plainNodefuse_channel_C4Orbit')",
+    "config": "ModelConfig(hidden_channels=128, learning_rate=0.001, spectral_learning_rate=0.0005, gate_lr_multiplier=0.25, weight_decay=0.0001, hops=1, layers=5, patience=150, normalization='none', activation='none', pre_linear=True, cache_hops=False, input_dropout=0.8, hidden_dropout=0.3, classifier_dropout=0.3, fusion='projected', row_normalize_features=False)",
+    "source": "exp_results/c4_orbit_20261201/chameleon/chameleon_plainNodefuse_channel_C4Orbit/backbone23-26-33.json",
+    "mode": "orbit"
+  },
+  {
+    "best_epoch": 254,
+    "best_val_accuracy": 0.5017544031143188,
+    "epochs": 404,
+    "training_seconds": 19.126803000000002,
+    "four_cycle": {
+      "nodes": 890,
+      "chordless_cycles": 63975,
+      "covered_nodes": 602,
+      "bias_limit": 0.2,
+      "coefficients": [
+        0.1251181960105896,
+        -0.08953385800123215
+      ],
+      "mean_abs_hop_shift": 0.013924652710556984,
+      "max_abs_hop_shift": 0.03980773687362671
+    },
+    "test_accuracy": 0.3988763988018036,
+    "test_macro_f1": 0.37786978483200073,
+    "dataset": "chameleon",
+    "split": 2,
+    "seed": 44,
+    "variant": "plainNodefuse_channel_C4Orbit",
+    "hops": 1,
+    "layers": 5,
+    "split_hash": "0c650b28ab88f3021ded6ae11d328b8b9f68c12d26694bb53eeadf5a26c1186b",
+    "parameters": 697883,
+    "args": "Namespace(datasets=['chameleon'], device='cuda:0', final_test_only=True, max_epochs=2000, splits=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9], mechanism_check=False, position_weight=None, position_calibration=None, noise_eta=0.25, huber_beta=0.1, gradient_epochs=0, gradient_target=0.2, rec_weight=0.05, rec_sampling='uniform', hops=None, layers=None, output=WindowsPath('exp_results/c4_orbit_20261201/chameleon/backbone.json'), variant='plainNodefuse_channel_C4Orbit')",
+    "config": "ModelConfig(hidden_channels=128, learning_rate=0.001, spectral_learning_rate=0.0005, gate_lr_multiplier=0.25, weight_decay=0.0001, hops=1, layers=5, patience=150, normalization='none', activation='none', pre_linear=True, cache_hops=False, input_dropout=0.8, hidden_dropout=0.3, classifier_dropout=0.3, fusion='projected', row_normalize_features=False)",
+    "source": "exp_results/c4_orbit_20261201/chameleon/chameleon_plainNodefuse_channel_C4Orbit/backbone23-26-33.json",
+    "mode": "orbit"
+  },
+  {
+    "best_epoch": 661,
+    "best_val_accuracy": 0.5122807025909424,
+    "epochs": 811,
+    "training_seconds": 37.09377310000001,
+    "four_cycle": {
+      "nodes": 890,
+      "chordless_cycles": 63975,
+      "covered_nodes": 602,
+      "bias_limit": 0.2,
+      "coefficients": [
+        0.133433535695076,
+        -0.16380438208580017
+      ],
+      "mean_abs_hop_shift": 0.012907360680401325,
+      "max_abs_hop_shift": 0.037455081939697266
+    },
+    "test_accuracy": 0.4606741666793823,
+    "test_macro_f1": 0.3846171796321869,
+    "dataset": "chameleon",
+    "split": 3,
+    "seed": 45,
+    "variant": "plainNodefuse_channel_C4Orbit",
+    "hops": 1,
+    "layers": 5,
+    "split_hash": "0508cd02a54db8df5a34ec08b352db52ca5ba89eb3382e7fc138840c234feaee",
+    "parameters": 697883,
+    "args": "Namespace(datasets=['chameleon'], device='cuda:0', final_test_only=True, max_epochs=2000, splits=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9], mechanism_check=False, position_weight=None, position_calibration=None, noise_eta=0.25, huber_beta=0.1, gradient_epochs=0, gradient_target=0.2, rec_weight=0.05, rec_sampling='uniform', hops=None, layers=None, output=WindowsPath('exp_results/c4_orbit_20261201/chameleon/backbone.json'), variant='plainNodefuse_channel_C4Orbit')",
+    "config": "ModelConfig(hidden_channels=128, learning_rate=0.001, spectral_learning_rate=0.0005, gate_lr_multiplier=0.25, weight_decay=0.0001, hops=1, layers=5, patience=150, normalization='none', activation='none', pre_linear=True, cache_hops=False, input_dropout=0.8, hidden_dropout=0.3, classifier_dropout=0.3, fusion='projected', row_normalize_features=False)",
+    "source": "exp_results/c4_orbit_20261201/chameleon/chameleon_plainNodefuse_channel_C4Orbit/backbone23-26-33.json",
+    "mode": "orbit"
+  },
+  {
+    "best_epoch": 133,
+    "best_val_accuracy": 0.49473685026168823,
+    "epochs": 283,
+    "training_seconds": 12.948003500000013,
+    "four_cycle": {
+      "nodes": 890,
+      "chordless_cycles": 63975,
+      "covered_nodes": 602,
+      "bias_limit": 0.2,
+      "coefficients": [
+        0.1033177450299263,
+        0.09207703173160553
+      ],
+      "mean_abs_hop_shift": 0.014157906174659729,
+      "max_abs_hop_shift": 0.03589296340942383
+    },
+    "test_accuracy": 0.5112359523773193,
+    "test_macro_f1": 0.444282203912735,
+    "dataset": "chameleon",
+    "split": 4,
+    "seed": 46,
+    "variant": "plainNodefuse_channel_C4Orbit",
+    "hops": 1,
+    "layers": 5,
+    "split_hash": "4177800f0755cd4e9e102c8bc2c091d9b49180a45d36664fb3350375a0ea451f",
+    "parameters": 697883,
+    "args": "Namespace(datasets=['chameleon'], device='cuda:0', final_test_only=True, max_epochs=2000, splits=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9], mechanism_check=False, position_weight=None, position_calibration=None, noise_eta=0.25, huber_beta=0.1, gradient_epochs=0, gradient_target=0.2, rec_weight=0.05, rec_sampling='uniform', hops=None, layers=None, output=WindowsPath('exp_results/c4_orbit_20261201/chameleon/backbone.json'), variant='plainNodefuse_channel_C4Orbit')",
+    "config": "ModelConfig(hidden_channels=128, learning_rate=0.001, spectral_learning_rate=0.0005, gate_lr_multiplier=0.25, weight_decay=0.0001, hops=1, layers=5, patience=150, normalization='none', activation='none', pre_linear=True, cache_hops=False, input_dropout=0.8, hidden_dropout=0.3, classifier_dropout=0.3, fusion='projected', row_normalize_features=False)",
+    "source": "exp_results/c4_orbit_20261201/chameleon/chameleon_plainNodefuse_channel_C4Orbit/backbone23-26-33.json",
+    "mode": "orbit"
+  },
+  {
+    "best_epoch": 251,
+    "best_val_accuracy": 0.5017544031143188,
+    "epochs": 401,
+    "training_seconds": 18.374039800000006,
+    "four_cycle": {
+      "nodes": 890,
+      "chordless_cycles": 63975,
+      "covered_nodes": 602,
+      "bias_limit": 0.2,
+      "coefficients": [
+        0.08771374076604843,
+        -0.037608303129673004
+      ],
+      "mean_abs_hop_shift": 0.01076106633991003,
+      "max_abs_hop_shift": 0.03219768404960632
+    },
+    "test_accuracy": 0.432584285736084,
+    "test_macro_f1": 0.3933873176574707,
+    "dataset": "chameleon",
+    "split": 5,
+    "seed": 47,
+    "variant": "plainNodefuse_channel_C4Orbit",
+    "hops": 1,
+    "layers": 5,
+    "split_hash": "d550bf6df88ead4086fdc834abfc29e42aff8c0b8c85d6de2152f6eeb0103ec0",
+    "parameters": 697883,
+    "args": "Namespace(datasets=['chameleon'], device='cuda:0', final_test_only=True, max_epochs=2000, splits=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9], mechanism_check=False, position_weight=None, position_calibration=None, noise_eta=0.25, huber_beta=0.1, gradient_epochs=0, gradient_target=0.2, rec_weight=0.05, rec_sampling='uniform', hops=None, layers=None, output=WindowsPath('exp_results/c4_orbit_20261201/chameleon/backbone.json'), variant='plainNodefuse_channel_C4Orbit')",
+    "config": "ModelConfig(hidden_channels=128, learning_rate=0.001, spectral_learning_rate=0.0005, gate_lr_multiplier=0.25, weight_decay=0.0001, hops=1, layers=5, patience=150, normalization='none', activation='none', pre_linear=True, cache_hops=False, input_dropout=0.8, hidden_dropout=0.3, classifier_dropout=0.3, fusion='projected', row_normalize_features=False)",
+    "source": "exp_results/c4_orbit_20261201/chameleon/chameleon_plainNodefuse_channel_C4Orbit/backbone23-26-33.json",
+    "mode": "orbit"
+  },
+  {
+    "best_epoch": 112,
+    "best_val_accuracy": 0.5157895088195801,
+    "epochs": 262,
+    "training_seconds": 12.09979100000001,
+    "four_cycle": {
+      "nodes": 890,
+      "chordless_cycles": 63975,
+      "covered_nodes": 602,
+      "bias_limit": 0.2,
+      "coefficients": [
+        0.07958315312862396,
+        -0.04745815321803093
+      ],
+      "mean_abs_hop_shift": 0.009715464897453785,
+      "max_abs_hop_shift": 0.030032038688659668
+    },
+    "test_accuracy": 0.5224719047546387,
+    "test_macro_f1": 0.44717007875442505,
+    "dataset": "chameleon",
+    "split": 6,
+    "seed": 48,
+    "variant": "plainNodefuse_channel_C4Orbit",
+    "hops": 1,
+    "layers": 5,
+    "split_hash": "8b7d67544aef75e7ad57bd88d0b7cb7da5ef7ba7dddf8b315ee6910c4903f5a6",
+    "parameters": 697883,
+    "args": "Namespace(datasets=['chameleon'], device='cuda:0', final_test_only=True, max_epochs=2000, splits=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9], mechanism_check=False, position_weight=None, position_calibration=None, noise_eta=0.25, huber_beta=0.1, gradient_epochs=0, gradient_target=0.2, rec_weight=0.05, rec_sampling='uniform', hops=None, layers=None, output=WindowsPath('exp_results/c4_orbit_20261201/chameleon/backbone.json'), variant='plainNodefuse_channel_C4Orbit')",
+    "config": "ModelConfig(hidden_channels=128, learning_rate=0.001, spectral_learning_rate=0.0005, gate_lr_multiplier=0.25, weight_decay=0.0001, hops=1, layers=5, patience=150, normalization='none', activation='none', pre_linear=True, cache_hops=False, input_dropout=0.8, hidden_dropout=0.3, classifier_dropout=0.3, fusion='projected', row_normalize_features=False)",
+    "source": "exp_results/c4_orbit_20261201/chameleon/chameleon_plainNodefuse_channel_C4Orbit/backbone23-26-33.json",
+    "mode": "orbit"
+  },
+  {
+    "best_epoch": 541,
+    "best_val_accuracy": 0.557894766330719,
+    "epochs": 691,
+    "training_seconds": 31.520565299999987,
+    "four_cycle": {
+      "nodes": 890,
+      "chordless_cycles": 63975,
+      "covered_nodes": 602,
+      "bias_limit": 0.2,
+      "coefficients": [
+        0.16813316941261292,
+        -0.11548525094985962
+      ],
+      "mean_abs_hop_shift": 0.017131177708506584,
+      "max_abs_hop_shift": 0.044936537742614746
+    },
+    "test_accuracy": 0.3932584226131439,
+    "test_macro_f1": 0.34564557671546936,
+    "dataset": "chameleon",
+    "split": 7,
+    "seed": 49,
+    "variant": "plainNodefuse_channel_C4Orbit",
+    "hops": 1,
+    "layers": 5,
+    "split_hash": "832b415c355dcb5732eadb8ebc65edd0c03b76d8093bca93203d8adf162d964c",
+    "parameters": 697883,
+    "args": "Namespace(datasets=['chameleon'], device='cuda:0', final_test_only=True, max_epochs=2000, splits=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9], mechanism_check=False, position_weight=None, position_calibration=None, noise_eta=0.25, huber_beta=0.1, gradient_epochs=0, gradient_target=0.2, rec_weight=0.05, rec_sampling='uniform', hops=None, layers=None, output=WindowsPath('exp_results/c4_orbit_20261201/chameleon/backbone.json'), variant='plainNodefuse_channel_C4Orbit')",
+    "config": "ModelConfig(hidden_channels=128, learning_rate=0.001, spectral_learning_rate=0.0005, gate_lr_multiplier=0.25, weight_decay=0.0001, hops=1, layers=5, patience=150, normalization='none', activation='none', pre_linear=True, cache_hops=False, input_dropout=0.8, hidden_dropout=0.3, classifier_dropout=0.3, fusion='projected', row_normalize_features=False)",
+    "source": "exp_results/c4_orbit_20261201/chameleon/chameleon_plainNodefuse_channel_C4Orbit/backbone23-26-33.json",
+    "mode": "orbit"
+  },
+  {
+    "best_epoch": 426,
+    "best_val_accuracy": 0.5228070020675659,
+    "epochs": 576,
+    "training_seconds": 26.19141780000001,
+    "four_cycle": {
+      "nodes": 890,
+      "chordless_cycles": 63975,
+      "covered_nodes": 602,
+      "bias_limit": 0.2,
+      "coefficients": [
+        0.15126101672649384,
+        0.04057313874363899
+      ],
+      "mean_abs_hop_shift": 0.017712358385324478,
+      "max_abs_hop_shift": 0.043039023876190186
+    },
+    "test_accuracy": 0.4606741666793823,
+    "test_macro_f1": 0.39316868782043457,
+    "dataset": "chameleon",
+    "split": 8,
+    "seed": 50,
+    "variant": "plainNodefuse_channel_C4Orbit",
+    "hops": 1,
+    "layers": 5,
+    "split_hash": "1513cd504a299dd1e0f9df3adc9a442a872cbd1784bd562a9b752f5a334c3e9b",
+    "parameters": 697883,
+    "args": "Namespace(datasets=['chameleon'], device='cuda:0', final_test_only=True, max_epochs=2000, splits=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9], mechanism_check=False, position_weight=None, position_calibration=None, noise_eta=0.25, huber_beta=0.1, gradient_epochs=0, gradient_target=0.2, rec_weight=0.05, rec_sampling='uniform', hops=None, layers=None, output=WindowsPath('exp_results/c4_orbit_20261201/chameleon/backbone.json'), variant='plainNodefuse_channel_C4Orbit')",
+    "config": "ModelConfig(hidden_channels=128, learning_rate=0.001, spectral_learning_rate=0.0005, gate_lr_multiplier=0.25, weight_decay=0.0001, hops=1, layers=5, patience=150, normalization='none', activation='none', pre_linear=True, cache_hops=False, input_dropout=0.8, hidden_dropout=0.3, classifier_dropout=0.3, fusion='projected', row_normalize_features=False)",
+    "source": "exp_results/c4_orbit_20261201/chameleon/chameleon_plainNodefuse_channel_C4Orbit/backbone23-26-33.json",
+    "mode": "orbit"
+  },
+  {
+    "best_epoch": 135,
+    "best_val_accuracy": 0.47017544507980347,
+    "epochs": 285,
+    "training_seconds": 13.293835200000018,
+    "four_cycle": {
+      "nodes": 890,
+      "chordless_cycles": 63975,
+      "covered_nodes": 602,
+      "bias_limit": 0.2,
+      "coefficients": [
+        0.09173911064863205,
+        -0.026711812242865562
+      ],
+      "mean_abs_hop_shift": 0.011284032836556435,
+      "max_abs_hop_shift": 0.03318965435028076
+    },
+    "test_accuracy": 0.47752809524536133,
+    "test_macro_f1": 0.4301302134990692,
+    "dataset": "chameleon",
+    "split": 9,
+    "seed": 51,
+    "variant": "plainNodefuse_channel_C4Orbit",
+    "hops": 1,
+    "layers": 5,
+    "split_hash": "03d180d17f82be47cc9c2d1637ede1deda86ea6515d622ffd7dd880ee8f44f65",
+    "parameters": 697883,
+    "args": "Namespace(datasets=['chameleon'], device='cuda:0', final_test_only=True, max_epochs=2000, splits=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9], mechanism_check=False, position_weight=None, position_calibration=None, noise_eta=0.25, huber_beta=0.1, gradient_epochs=0, gradient_target=0.2, rec_weight=0.05, rec_sampling='uniform', hops=None, layers=None, output=WindowsPath('exp_results/c4_orbit_20261201/chameleon/backbone.json'), variant='plainNodefuse_channel_C4Orbit')",
+    "config": "ModelConfig(hidden_channels=128, learning_rate=0.001, spectral_learning_rate=0.0005, gate_lr_multiplier=0.25, weight_decay=0.0001, hops=1, layers=5, patience=150, normalization='none', activation='none', pre_linear=True, cache_hops=False, input_dropout=0.8, hidden_dropout=0.3, classifier_dropout=0.3, fusion='projected', row_normalize_features=False)",
+    "source": "exp_results/c4_orbit_20261201/chameleon/chameleon_plainNodefuse_channel_C4Orbit/backbone23-26-33.json",
+    "mode": "orbit"
+  }
+]

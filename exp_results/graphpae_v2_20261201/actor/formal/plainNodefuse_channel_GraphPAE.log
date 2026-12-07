@@ -1,0 +1,33 @@
+Microsoft Visual C++ Redistributable is not installed, this may lead to the DLL load failure.
+                 It can be downloaded at https://aka.ms/vs/16/release/vc_redist.x64.exe
+Epoch [50/2000] | Loss: 0.4403 | Pos: 0.0351 | Val: 36.35% | Test: 36.64% | Best Test: 40.26%
+Epoch [100/2000] | Loss: 0.0268 | Pos: 0.0271 | Val: 34.42% | Test: 34.34% | Best Test: 40.26%
+actor 0 [变体名字：plainNodefuse_channel_GraphPAE] test=0.3882
+Epoch [50/2000] | Loss: 0.4660 | Pos: 0.0317 | Val: 34.33% | Test: 37.37% | Best Test: 39.67%
+Epoch [100/2000] | Loss: 0.0272 | Pos: 0.0268 | Val: 32.61% | Test: 35.92% | Best Test: 39.67%
+actor 1 [变体名字：plainNodefuse_channel_GraphPAE] test=0.3868
+Epoch [50/2000] | Loss: 0.4579 | Pos: 0.0317 | Val: 35.94% | Test: 35.86% | Best Test: 39.87%
+Epoch [100/2000] | Loss: 0.0291 | Pos: 0.0255 | Val: 34.66% | Test: 35.39% | Best Test: 39.87%
+actor 2 [变体名字：plainNodefuse_channel_GraphPAE] test=0.3947
+Epoch [50/2000] | Loss: 0.4093 | Pos: 0.0384 | Val: 35.77% | Test: 33.95% | Best Test: 36.51%
+Epoch [100/2000] | Loss: 0.0234 | Pos: 0.0302 | Val: 34.25% | Test: 34.93% | Best Test: 36.51%
+actor 3 [变体名字：plainNodefuse_channel_GraphPAE] test=0.3546
+Epoch [50/2000] | Loss: 0.4348 | Pos: 0.0353 | Val: 33.59% | Test: 35.07% | Best Test: 39.21%
+Epoch [100/2000] | Loss: 0.0262 | Pos: 0.0261 | Val: 34.00% | Test: 36.12% | Best Test: 39.21%
+actor 4 [变体名字：plainNodefuse_channel_GraphPAE] test=0.3882
+Epoch [50/2000] | Loss: 0.3603 | Pos: 0.0409 | Val: 36.23% | Test: 33.68% | Best Test: 38.42%
+Epoch [100/2000] | Loss: 0.0214 | Pos: 0.0303 | Val: 35.57% | Test: 33.88% | Best Test: 38.42%
+actor 5 [变体名字：plainNodefuse_channel_GraphPAE] test=0.3743
+Epoch [50/2000] | Loss: 0.4591 | Pos: 0.0343 | Val: 37.09% | Test: 34.87% | Best Test: 38.82%
+Epoch [100/2000] | Loss: 0.0325 | Pos: 0.0339 | Val: 35.03% | Test: 34.61% | Best Test: 38.82%
+actor 6 [变体名字：plainNodefuse_channel_GraphPAE] test=0.3829
+Epoch [50/2000] | Loss: 0.4149 | Pos: 0.0408 | Val: 36.27% | Test: 35.46% | Best Test: 36.32%
+Epoch [100/2000] | Loss: 0.0282 | Pos: 0.0357 | Val: 35.16% | Test: 34.74% | Best Test: 36.32%
+actor 7 [变体名字：plainNodefuse_channel_GraphPAE] test=0.3605
+Epoch [50/2000] | Loss: 0.4533 | Pos: 0.0320 | Val: 34.54% | Test: 35.92% | Best Test: 38.36%
+Epoch [100/2000] | Loss: 0.0246 | Pos: 0.0278 | Val: 33.26% | Test: 36.45% | Best Test: 38.36%
+actor 8 [变体名字：plainNodefuse_channel_GraphPAE] test=0.3776
+Epoch [50/2000] | Loss: 0.4467 | Pos: 0.0329 | Val: 35.36% | Test: 35.79% | Best Test: 39.28%
+Epoch [100/2000] | Loss: 0.0289 | Pos: 0.0271 | Val: 35.98% | Test: 34.08% | Best Test: 39.28%
+actor 9 [变体名字：plainNodefuse_channel_GraphPAE] test=0.3862
+actor 汇总结果已保存到 backbone.txt
