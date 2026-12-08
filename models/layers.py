@@ -583,6 +583,8 @@ class MultiHopBlock(nn.Module):
             root / "experiments" / "hop_cache" / self.cache_name
             / f"sym_selfloop_h{self.hops}_n{features.shape[0]}_d{features.shape[1]}_rn{int(self.row_normalize_features)}_{digest.hexdigest()}"
         )
+        if not cache_dir.is_dir():
+            cache_dir = Path(__file__).resolve().parents[1] / "topology_cache" / "hop_cache" / self.cache_name / cache_dir.name
         cache_dir.mkdir(parents=True, exist_ok=True)
         current = features.detach()
         if self.row_normalize_features:
@@ -611,7 +613,7 @@ class MultiHopBlock(nn.Module):
 
     def forward(self, features: torch.Tensor, adjacency: torch.Tensor, *, share_input=None):
         if self.cache_hops:
-            if share_input is not None:
+            if share_input not in (None, "hidden"):
                 raise ValueError("Cached hops have no live pre-projection")
             hop_inputs = self._cached_hop_inputs(features, adjacency)
         else:
@@ -631,4 +633,7 @@ class MultiHopBlock(nn.Module):
             transform(value) for transform, value in zip(self.transforms, hop_inputs)
         ]
         fused = self.mixer(torch.cat(transformed, dim=1))
+        if share_input == "hidden":
+            # Reuse the live zero-hop tensor, including its dropout mask and gradient path.
+            return fused, transformed[0]
         return fused if share_input is None else (fused, shared)

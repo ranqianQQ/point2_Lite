@@ -25,13 +25,19 @@ def relations(a):
     d = np.diff(a.indptr).astype(np.int64)
     w = a @ a
     t = a.multiply(w).tocsr()
-    tri = t.sum(1).A1 // 2
     e, f = sp.triu(a, k=1).nonzero()
     inc = a[:, e].multiply(a[:, f]).tocsr()
     inside = inc @ inc.T
     cy_raw = a @ t
     common_degree = a.multiply(d).tocsr() @ a
     walks = w @ a
+    yield from relations_from_products(a, w, t, inside, cy_raw, common_degree, walks)
+
+
+def relations_from_products(a, w, t, inside, cy_raw, common_degree, walks, *, direct_only=False):
+    """Direct graphlets only need the input products evaluated on edges."""
+    d = np.diff(a.indptr).astype(np.int64)
+    tri = t.sum(1).A1 // 2
     neighbor_degree = a @ d
 
     def pair(x, y, v):
@@ -73,6 +79,8 @@ def relations(a):
             yield from both(12, 13, 1, pair(x, y, cy))
             yield "13-13", pair(x, y, k*(k-1)//2 - cc)
             yield "14-14", pair(x, y, cc)
+            if direct_only:
+                return
         else:
             yield "1--1", pair(x, y, k)
             yield from both(4, 5, 2, pair(x, y, k*dy - cy))

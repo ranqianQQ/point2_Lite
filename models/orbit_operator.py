@@ -1,6 +1,7 @@
 """First-block propagation through separate directed graphlet orbit operators."""
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Union
 
 import numpy as np
 import scipy.sparse as sp
@@ -27,8 +28,12 @@ CONTROL_VARIANTS = {
     "plainNodefuse_channel_OrbitOperator" + mode: mode
     for mode in ("AlignedShuffle27", "AlignedHop")
 }
-ALL_OPERATORS = {**OPERATOR_VARIANTS, **ABLATION_VARIANTS, **CONTROL_VARIANTS}
-SHUFFLED = {"Shuffle", "AlignedShuffle27"}
+HIDDEN_VARIANTS = {
+    "plainNodefuse_channel_OrbitHidden27": "Hidden27",
+    "plainNodefuse_channel_OrbitHiddenShuffle27": "HiddenShuffle27",
+}
+ALL_OPERATORS = {**OPERATOR_VARIANTS, **ABLATION_VARIANTS, **CONTROL_VARIANTS, **HIDDEN_VARIANTS}
+SHUFFLED = {"Shuffle", "AlignedShuffle27", "HiddenShuffle27"}
 
 
 def relation_keys(mode):
@@ -42,6 +47,8 @@ def relation_keys(mode):
 
 
 def input_stage(mode, config):
+    if mode in HIDDEN_VARIANTS.values():
+        return "hidden"
     if not config.pre_linear or config.cache_hops:
         return "raw"
     if mode.startswith("Aligned"):
@@ -76,7 +83,7 @@ def operators(data, root, hop=False):
 @dataclass
 class PropagatedInputs:
     names: tuple
-    values: torch.Tensor
+    values: Union[torch.Tensor, nn.Module]
     active: torch.Tensor
     stage: str = "raw"
 
@@ -90,6 +97,11 @@ def prepare_operator_inputs(data, root, mode, seed=42, *, config=None):
         from config import MODEL_SETTINGS
         config = MODEL_SETTINGS[data.name]
     stage = input_stage(mode, config)
+    # The full packed COO exceeds VRAM on these dense high-order graphs.
+    if mode == "Hidden27" and data.name in ("wikics", "photo"):
+        from .orbit_factored import FactoredOrbitBank
+        bank = FactoredOrbitBank(simple_graph(data))
+        return PropagatedInputs(relation_keys(mode), bank, bank.active, stage)
     x = sp.csr_matrix(data.x.detach().cpu().numpy()) if stage == "raw" else None
     order = np.arange(data.num_nodes)
     if mode in SHUFFLED:
@@ -123,8 +135,9 @@ def prepare_operator_inputs(data, root, mode, seed=42, *, config=None):
         packed = torch.cat(values)
     else:
         bank = sp.vstack(values, format="csr")
-        # Dense multiplication is inexpensive on the filtered Chameleon graph.
-        if bank.shape[0] * bank.shape[1] <= 32_000_000:
+        # For live H0, use a dense product up to 512 MiB, including filtered Squirrel.
+        dense_limit = 128 * 1024**2 if stage == "hidden" else 32_000_000
+        if bank.shape[0] * bank.shape[1] <= dense_limit:
             packed = torch.from_numpy(bank.toarray())
         else:
             bank = bank.tocoo()
@@ -140,7 +153,10 @@ class OrbitOperator(nn.Module):
         self.mode = mode if mode in ("Mean", "Global") else "Node"
         self.stage = inputs.stage
         self.names = inputs.names
-        self.register_buffer("values", inputs.values, persistent=False)
+        if isinstance(inputs.values, nn.Module):
+            self.values = inputs.values
+        else:
+            self.register_buffer("values", inputs.values, persistent=False)
         self.register_buffer("active", inputs.active, persistent=False)
         self.register_buffer("positions", inputs.active.flatten().nonzero().flatten(), persistent=False)
         self.register_buffer("covered", inputs.active.any(0), persistent=False)
@@ -167,7 +183,8 @@ class OrbitOperator(nn.Module):
         else:
             # Use the exact tensor from the main path, including its dropout mask.
             node_features = self.project(x)
-            projected = torch.mm(self.values, node_features)
+            projected = (self.values(node_features) if isinstance(self.values, nn.Module)
+                         else torch.mm(self.values, node_features))
         r, n = self.active.shape
         messages = projected.new_zeros(r*n, projected.size(1))
         messages.index_copy_(0, self.positions, projected)

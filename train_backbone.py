@@ -358,7 +358,7 @@ def build_variant(
             raise ValueError("Operator cache does not match the requested input stage or relations")
         model = GraphFusionModel(data.num_features, data.num_classes, config, spectral=False,
                                  fusion_mode="plainNodefuse_channel", cache_name=name)
-        dim = config.hidden_channels if operator_inputs.stage == "projected" else data.num_features
+        dim = data.num_features if operator_inputs.stage in ("raw", "dropout") else config.hidden_channels
         model.orbit_operator = OrbitOperator(operator_inputs, model.blocks[0].out_channels, mode,
                                              input_dim=dim)
         return model.to(device)
