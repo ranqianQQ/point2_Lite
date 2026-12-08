@@ -15,7 +15,9 @@
 | Chameleon | 47.87 ± 4.04 | 42.89 ± 3.25 | 46.18 ± 4.52 | 39.70 ± 4.72 |
 | Actor | 37.89 ± 1.52 | 34.94 ± 1.83 | 37.38 ± 1.27 | 34.55 ± 1.72 |
 | Squirrel | 43.10 ± 2.54 | 35.35 ± 4.01 | 40.85 ± 1.94 | 33.77 ± 3.08 |
+| PubMed | 89.99 ± 0.54 | 未记录 | — | — |
 
+- PubMed 单独读取 `exp_results/26_11_26/pubmed_plainNodefuse_channel/backbone20-59-59.json` 的 `records`，使用 `test_accuracy`。2026-12-08 已核对 6 跳、1 层、种子 42–51 和 10 个划分指纹。该记录缺少 Macro-F1，不为此重跑基线。
 - 仓库已有逐划分记录 `exp_results/c4_three_graphs_20261202/<dataset>/test_base_<42或1042>_0.2.json`。文件名中的 0.2 来自旧实验的命名，base 没有结构偏置。按 split、seed 和 split_hash 配对计算差值，不要拿两组种子的总均值去比较单组结果。
 - `orbit_baseline.load_baseline(name, seed_base=42)` 读取已有基线。2026-12-07 核对过 42–51 组的 30 个划分，两项测试指标均与旧记录完全一致。
 - 42–51 的验证最优主干隐藏表示保存在本地 `topology_cache/orbit_relations_v1/<dataset>/h_<seed>.npy`。仅在新方法确实需要此表示且缓存缺失时，才补缺失的划分。单纯比较指标无需生成表示。

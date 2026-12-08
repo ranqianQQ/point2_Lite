@@ -1,0 +1,18 @@
+Date: 2026-12-08 10:14:10
+Dataset: squirrel
+Variant: plainNodefuse_channel_OrbitOperatorAligned27
+Sampling: none
+Rec Weight: 0
+Val-selected Test: 42.02% ± 2.53%
+Val-selected Test Macro-F1: 33.84% ± 4.19%
+n=10
+
+Date: 2026-12-08 10:20:06
+Dataset: pubmed
+Variant: plainNodefuse_channel_OrbitOperatorAligned27
+Sampling: none
+Rec Weight: 0
+Val-selected Test: 89.95% ± 0.55%
+Val-selected Test Macro-F1: 89.63% ± 0.61%
+n=10
+
