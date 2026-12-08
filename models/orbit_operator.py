@@ -19,6 +19,34 @@ OPERATOR_VARIANTS = {
     "plainNodefuse_channel_OrbitOperatorShuffle": "Shuffle",
     "plainNodefuse_channel_HopOperator": "Hop",
 }
+ABLATION_VARIANTS = {
+    "plainNodefuse_channel_OrbitOperator" + mode: mode
+    for mode in ("Aligned28", "Drop28", "Raw00", "Raw27", "Aligned00", "Aligned27")
+}
+CONTROL_VARIANTS = {
+    "plainNodefuse_channel_OrbitOperator" + mode: mode
+    for mode in ("AlignedShuffle27", "AlignedHop")
+}
+ALL_OPERATORS = {**OPERATOR_VARIANTS, **ABLATION_VARIANTS, **CONTROL_VARIANTS}
+SHUFFLED = {"Shuffle", "AlignedShuffle27"}
+
+
+def relation_keys(mode):
+    if mode in ("Hop", "AlignedHop"):
+        return ("A^1", "A^2", "A^3")
+    if mode.endswith("00"):
+        return ("0-0",)
+    if mode.endswith("27"):
+        return ORBIT_KEYS[1:]
+    return ORBIT_KEYS
+
+
+def input_stage(mode, config):
+    if not config.pre_linear or config.cache_hops:
+        return "raw"
+    if mode.startswith("Aligned"):
+        return "projected"
+    return "dropout" if mode == "Drop28" else "raw"
 
 
 def operators(data, root, hop=False):
@@ -50,56 +78,81 @@ class PropagatedInputs:
     names: tuple
     values: torch.Tensor
     active: torch.Tensor
+    stage: str = "raw"
 
     def to(self, device):
-        return PropagatedInputs(self.names, self.values.to(device), self.active.to(device))
+        return PropagatedInputs(self.names, self.values.to(device), self.active.to(device), self.stage)
 
 
-def prepare_operator_inputs(data, root, mode, seed=42):
-    """Pack only active rows of P_r X. P_r (X W) = (P_r X) W for fixed raw X."""
-    x = sp.csr_matrix(data.x.detach().cpu().numpy())
+def prepare_operator_inputs(data, root, mode, seed=42, *, config=None):
+    """Cache P_r X for raw features, or P_r for a changing first-block input."""
+    if config is None:
+        from config import MODEL_SETTINGS
+        config = MODEL_SETTINGS[data.name]
+    stage = input_stage(mode, config)
+    x = sp.csr_matrix(data.x.detach().cpu().numpy()) if stage == "raw" else None
     order = np.arange(data.num_nodes)
-    if mode == "Shuffle":
+    if mode in SHUFFLED:
         degree = np.diff(simple_graph(data).indptr)
         rng = np.random.default_rng(seed + 10000)
         for d in np.unique(degree):
             nodes = np.flatnonzero(degree == d)
             order[nodes] = rng.permutation(nodes)
-        # Same conjugation P[order][:,order] for all 28 relations.
-        x = x[np.argsort(order)]
+        # Same conjugation P[order][:,order] for all selected relations.
+        if x is not None:
+            x = x[np.argsort(order)]
     names, values, masks = [], [], []
-    for key, matrix in operators(data, root, hop=mode == "Hop"):
+    expected = relation_keys(mode)
+    for key, matrix in operators(data, root, hop=mode in ("Hop", "AlignedHop")):
+        if key not in expected:
+            continue
         matrix.eliminate_zeros()
         p = normalize(matrix)
         keep = np.diff(p.indptr)[order] > 0
         rows = order[keep]
-        values.append(torch.from_numpy((p[rows] @ x).toarray()))
+        selected = p[rows]
+        if x is not None:
+            values.append(torch.from_numpy((selected @ x).toarray()))
+        else:
+            values.append(selected[:, order] if mode in SHUFFLED else selected)
         masks.append(keep)
         names.append(key)
-    if len(names) != (3 if mode == "Hop" else 28):
+    if tuple(names) != expected:
         raise ValueError("Incomplete propagation bank")
-    return PropagatedInputs(tuple(names), torch.cat(values), torch.from_numpy(np.stack(masks)))
+    if stage == "raw":
+        packed = torch.cat(values)
+    else:
+        bank = sp.vstack(values, format="csr")
+        # Dense multiplication is inexpensive on the filtered Chameleon graph.
+        if bank.shape[0] * bank.shape[1] <= 32_000_000:
+            packed = torch.from_numpy(bank.toarray())
+        else:
+            bank = bank.tocoo()
+            indices = torch.from_numpy(np.stack((bank.row, bank.col))).long()
+            packed = torch.sparse_coo_tensor(indices, torch.from_numpy(bank.data), bank.shape).coalesce()
+    return PropagatedInputs(tuple(names), packed, torch.from_numpy(np.stack(masks)), stage)
 
 
 class OrbitOperator(nn.Module):
     """Independent FiLM + GELU per relation, followed by masked relation fusion."""
-    def __init__(self, inputs, hidden, mode, width=32):
+    def __init__(self, inputs, hidden, mode, width=32, *, input_dim=None):
         super().__init__()
-        self.mode = mode
+        self.mode = mode if mode in ("Mean", "Global") else "Node"
+        self.stage = inputs.stage
         self.names = inputs.names
         self.register_buffer("values", inputs.values, persistent=False)
         self.register_buffer("active", inputs.active, persistent=False)
         self.register_buffer("positions", inputs.active.flatten().nonzero().flatten(), persistent=False)
         self.register_buffer("covered", inputs.active.any(0), persistent=False)
-        self.project = nn.Linear(inputs.values.size(1), width, bias=False)
+        self.project = nn.Linear(input_dim or inputs.values.size(1), width, bias=False)
         self.output = nn.Linear(width, hidden, bias=False)
         nn.init.zeros_(self.output.weight)
         self.gate = nn.Linear(hidden + width, hidden)
         self.gamma = nn.Parameter(torch.ones(len(self.names), 1, width))
         self.beta = nn.Parameter(torch.zeros(len(self.names), 1, width))
-        if mode != "Mean":
+        if self.mode != "Mean":
             self.prior = nn.Parameter(torch.zeros(len(self.names), 1))
-        if mode in ("Node", "Shuffle", "Hop"):
+        if self.mode == "Node":
             self.query = nn.Linear(width, width, bias=False)
             self.key = nn.Linear(width, width, bias=False)
             self.score = nn.Linear(width, 1, bias=False)
@@ -108,7 +161,13 @@ class OrbitOperator(nn.Module):
 
     def forward(self, x, main):
         # Relation-major layout. No cross-relation reduction before the nonlinearities.
-        projected = self.project(self.values)
+        if self.stage == "raw":
+            projected = self.project(self.values)
+            node_features = None
+        else:
+            # Use the exact tensor from the main path, including its dropout mask.
+            node_features = self.project(x)
+            projected = torch.mm(self.values, node_features)
         r, n = self.active.shape
         messages = projected.new_zeros(r*n, projected.size(1))
         messages.index_copy_(0, self.positions, projected)
@@ -118,7 +177,7 @@ class OrbitOperator(nn.Module):
         else:
             scores = self.prior.expand(r, n)
             if self.mode != "Global":
-                q = self.query(self.project(x))
+                q = self.query(self.project(x) if node_features is None else node_features)
                 scores = scores + self.score(torch.tanh(q[None] + self.key(z) + self.role)).squeeze(-1)
             scores = scores.masked_fill(~self.active, torch.finfo(z.dtype).min)
             weights = scores.softmax(0) * self.active

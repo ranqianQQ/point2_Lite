@@ -80,9 +80,14 @@ class GraphFusionModel(nn.Module):
             adjacency = self.edge_gate(adjacency, features)
         hidden = features
         for i, block in enumerate(self.blocks):
-            hidden = block(hidden, adjacency)
-            if i == 0 and self.orbit_operator is not None:
-                hidden = self.orbit_operator(features, hidden)
+            operator = self.orbit_operator if i == 0 else None
+            if operator is not None and operator.stage != "raw":
+                hidden, shared = block(hidden, adjacency, share_input=operator.stage)
+                hidden = operator(shared, hidden)
+            else:
+                hidden = block(hidden, adjacency)
+                if operator is not None:
+                    hidden = operator(features, hidden)
         return hidden
 
     def logits(self, edge_index: torch.Tensor, features: torch.Tensor) -> torch.Tensor:

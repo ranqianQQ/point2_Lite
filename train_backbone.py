@@ -27,7 +27,8 @@ from models.reconstruction import (
 from models.topology import TopologyData, load_topology
 from models.orbit import FourCycleBias, FourCycleCounts
 from models.orbit_edges import EDGE_VARIANTS, load_edge_features
-from models.orbit_operator import OPERATOR_VARIANTS, OrbitOperator, prepare_operator_inputs
+from models.orbit_operator import (ALL_OPERATORS, SHUFFLED, OrbitOperator, input_stage,
+                                   prepare_operator_inputs, relation_keys)
 from models.layers import OrbitEdgeGate
 from utils import (  
     accuracy,
@@ -68,7 +69,7 @@ VARIANTS = (
     "plainNodefuse_channel",
     "plainNodefuse_channel_reconstruction",
 ) + TOPOLOGY_POSITION_VARIANTS + STRUCTURE_VARIANTS + tuple(ORBIT_VARIANTS) + tuple(EDGE_VARIANTS)
-VARIANTS += tuple(OPERATOR_VARIANTS)
+VARIANTS += tuple(ALL_OPERATORS)
 PROJECT_ROOT = Path(__file__).resolve().parent
 TOPOLOGY_CACHE = PROJECT_ROOT / "topology_cache"
 
@@ -349,13 +350,17 @@ def build_variant(
     if config is None:
         config = MODEL_SETTINGS[name]
 
-    if variant in OPERATOR_VARIANTS:
-        mode = OPERATOR_VARIANTS[variant]
+    if variant in ALL_OPERATORS:
+        mode = ALL_OPERATORS[variant]
         if operator_inputs is None:
-            operator_inputs = prepare_operator_inputs(data, TOPOLOGY_CACHE, mode, seed)
+            operator_inputs = prepare_operator_inputs(data, TOPOLOGY_CACHE, mode, seed, config=config)
+        if operator_inputs.stage != input_stage(mode, config) or operator_inputs.names != relation_keys(mode):
+            raise ValueError("Operator cache does not match the requested input stage or relations")
         model = GraphFusionModel(data.num_features, data.num_classes, config, spectral=False,
                                  fusion_mode="plainNodefuse_channel", cache_name=name)
-        model.orbit_operator = OrbitOperator(operator_inputs, model.blocks[0].out_channels, mode)
+        dim = config.hidden_channels if operator_inputs.stage == "projected" else data.num_features
+        model.orbit_operator = OrbitOperator(operator_inputs, model.blocks[0].out_channels, mode,
+                                             input_dim=dim)
         return model.to(device)
 
     if variant in EDGE_VARIANTS:
@@ -572,9 +577,10 @@ def main() -> None:
         dataset_result = {"records": []}
 
         data = load_graph(name)
-        operator_mode = OPERATOR_VARIANTS.get(args.variant)
-        operator_inputs = (prepare_operator_inputs(data, TOPOLOGY_CACHE, operator_mode).to(device)
-                           if operator_mode and operator_mode != "Shuffle" else None)
+        operator_mode = ALL_OPERATORS.get(args.variant)
+        operator_inputs = (prepare_operator_inputs(data, TOPOLOGY_CACHE, operator_mode,
+                                                   config=configs[name]).to(device)
+                           if operator_mode and operator_mode not in SHUFFLED else None)
         edge_features = (load_edge_features(data, TOPOLOGY_CACHE, EDGE_VARIANTS[args.variant] == "AttrEdge")
                          if args.variant in EDGE_VARIANTS else None)
         orbit_counts = (FourCycleCounts.from_edges(data.edge_index, data.num_nodes)

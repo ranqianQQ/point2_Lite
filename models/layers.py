@@ -609,15 +609,20 @@ class MultiHopBlock(nn.Module):
         self._cached_inputs = values
         return values
 
-    def forward(self, features: torch.Tensor, adjacency: torch.Tensor) -> torch.Tensor:
+    def forward(self, features: torch.Tensor, adjacency: torch.Tensor, *, share_input=None):
         if self.cache_hops:
+            if share_input is not None:
+                raise ValueError("Cached hops have no live pre-projection")
             hop_inputs = self._cached_hop_inputs(features, adjacency)
         else:
-            current = (
-                self.pre_projection(features)
-                if self.pre_projection is not None
-                else features
-            )
+            if share_input == "dropout":
+                # feature_transform starts with Dropout. Sample it exactly once.
+                shared = current = self.pre_projection[0](features)
+                for layer in list(self.pre_projection.children())[1:]:
+                    current = layer(current)
+            else:
+                current = self.pre_projection(features) if self.pre_projection is not None else features
+                shared = current
             hop_inputs = [current]
             for propagation in self.propagations:
                 current = propagation(adjacency, current)
@@ -625,4 +630,5 @@ class MultiHopBlock(nn.Module):
         transformed = [
             transform(value) for transform, value in zip(self.transforms, hop_inputs)
         ]
-        return self.mixer(torch.cat(transformed, dim=1))
+        fused = self.mixer(torch.cat(transformed, dim=1))
+        return fused if share_input is None else (fused, shared)
