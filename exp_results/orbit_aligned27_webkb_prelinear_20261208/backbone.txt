@@ -1,0 +1,54 @@
+Date: 2026-12-08 10:42:55
+Dataset: cornell
+Variant: plainNodefuse_channel
+Sampling: none
+Rec Weight: 0
+Val-selected Test: 67.84% ± 4.12%
+Val-selected Test Macro-F1: 48.95% ± 7.26%
+n=10
+
+Date: 2026-12-08 10:43:27
+Dataset: cornell
+Variant: plainNodefuse_channel_OrbitOperatorAligned27
+Sampling: none
+Rec Weight: 0
+Val-selected Test: 68.65% ± 4.45%
+Val-selected Test Macro-F1: 51.62% ± 8.14%
+n=10
+
+Date: 2026-12-08 10:43:45
+Dataset: texas
+Variant: plainNodefuse_channel
+Sampling: none
+Rec Weight: 0
+Val-selected Test: 75.68% ± 7.75%
+Val-selected Test Macro-F1: 47.21% ± 6.75%
+n=10
+
+Date: 2026-12-08 10:44:22
+Dataset: texas
+Variant: plainNodefuse_channel_OrbitOperatorAligned27
+Sampling: none
+Rec Weight: 0
+Val-selected Test: 76.22% ± 6.84%
+Val-selected Test Macro-F1: 49.42% ± 7.63%
+n=10
+
+Date: 2026-12-08 10:44:39
+Dataset: wisconsin
+Variant: plainNodefuse_channel
+Sampling: none
+Rec Weight: 0
+Val-selected Test: 83.92% ± 4.87%
+Val-selected Test Macro-F1: 63.93% ± 12.73%
+n=10
+
+Date: 2026-12-08 10:45:06
+Dataset: wisconsin
+Variant: plainNodefuse_channel_OrbitOperatorAligned27
+Sampling: none
+Rec Weight: 0
+Val-selected Test: 82.75% ± 5.37%
+Val-selected Test Macro-F1: 61.68% ± 12.43%
+n=10
+
