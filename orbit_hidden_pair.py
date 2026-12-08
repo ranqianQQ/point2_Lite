@@ -14,6 +14,7 @@ from train_backbone import build_variant, fit
 from utils import seed_everything, split_fingerprint
 
 GRAPHS = ("wikics", "photo", "roman-empire", "amazon-ratings")
+EXTRA_GRAPHS = ("blogcatalog", "flickr")
 OUT = ROOT / "exp_results" / "orbit_hidden27_20261208"
 HIDDEN = BASE + "_OrbitHidden27"
 
@@ -59,9 +60,9 @@ def summary(name):
               flush=True)
 
 
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--datasets", nargs="+", choices=GRAPHS, default=list(GRAPHS))
+def main(defaults=GRAPHS):
+    parser = argparse.ArgumentParser(description="Run paired Baseline and Hidden27 on fixed splits.")
+    parser.add_argument("--datasets", nargs="+", choices=GRAPHS + EXTRA_GRAPHS, default=list(defaults))
     parser.add_argument("--report-only", action="store_true")
     args = parser.parse_args()
     torch.set_num_threads(1)
@@ -73,3 +74,7 @@ if __name__ == "__main__":
             run_variants(dataset, refs, {HIDDEN: "Hidden27"}, OUT)
             torch.cuda.empty_cache()
         summary(dataset)
+
+
+if __name__ == "__main__":
+    main()

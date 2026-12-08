@@ -98,7 +98,7 @@ def prepare_operator_inputs(data, root, mode, seed=42, *, config=None):
         config = MODEL_SETTINGS[data.name]
     stage = input_stage(mode, config)
     # The full packed COO exceeds VRAM on these dense high-order graphs.
-    if mode == "Hidden27" and data.name in ("wikics", "photo"):
+    if mode == "Hidden27" and data.name in ("wikics", "photo", "blogcatalog", "flickr"):
         from .orbit_factored import FactoredOrbitBank
         bank = FactoredOrbitBank(simple_graph(data))
         return PropagatedInputs(relation_keys(mode), bank, bank.active, stage)
