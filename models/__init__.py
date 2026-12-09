@@ -1,6 +1,4 @@
-"""Graph backbone and low-level sparse operators."""
+"""Hidden27-QK for full-batch node classification."""
+from .model import Hidden27QK
 
-from .model import GraphFusionModel, copy_shared_parameters
-from .topology import PlainTopoPosModel
-
-__all__ = ["GraphFusionModel", "PlainTopoPosModel", "copy_shared_parameters"]
+__all__ = ["Hidden27QK"]
