@@ -57,6 +57,7 @@ class GraphFusionModel(nn.Module):
         self._cached_adjacency = None
         self.edge_gate = None
         self.orbit_operator = None
+        self.orbit_lr_multiplier = 1.0
 
     def _adjacency(
         self,
@@ -95,15 +96,19 @@ class GraphFusionModel(nn.Module):
 
     def make_optimizer(self) -> torch.optim.Optimizer:
         base_lr = self.config.learning_rate
-        gates, backbone, nchs_gain = [], [], []
+        gates, backbone, nchs_gain, orbit = [], [], [], []
         for name, parameter in self.named_parameters():
-            if name.endswith("detail_gates"):
+            if self.orbit_lr_multiplier != 1.0 and name.startswith("orbit_operator."):
+                orbit.append(parameter)
+            elif name.endswith("detail_gates"):
                 gates.append(parameter)
             elif name.endswith("nchs.raw_gain") and self.fusion_mode in ("nchs_gain2", "nchs_gain4"):
                 nchs_gain.append(parameter)
             else:
                 backbone.append(parameter)
         groups = [{"params": backbone, "lr": base_lr}]
+        if orbit:
+            groups.append({"params": orbit, "lr": base_lr * self.orbit_lr_multiplier})
         if gates:
             groups.append(
                 {

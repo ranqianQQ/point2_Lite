@@ -17,7 +17,7 @@ from typing import Dict, Tuple
 import torch
 import torch.nn.functional as F
 
-from config import DATASETS, MODEL_SETTINGS  
+from config import DATASETS, HIDDEN27_QK, MODEL_SETTINGS
 from data import GraphData, load_graph, load_split  
 from models import GraphFusionModel, PlainTopoPosModel, copy_shared_parameters
 from models.reconstruction import (  
@@ -69,7 +69,9 @@ VARIANTS = (
     "plainNodefuse_channel",
     "plainNodefuse_channel_reconstruction",
 ) + TOPOLOGY_POSITION_VARIANTS + STRUCTURE_VARIANTS + tuple(ORBIT_VARIANTS) + tuple(EDGE_VARIANTS)
-VARIANTS += tuple(ALL_OPERATORS)
+QK_VARIANT = "plainNodefuse_channel_OrbitHidden27QK"
+OPERATOR_MODES = {**ALL_OPERATORS, QK_VARIANT: "Hidden27"}
+VARIANTS += tuple(OPERATOR_MODES)
 PROJECT_ROOT = Path(__file__).resolve().parent
 TOPOLOGY_CACHE = PROJECT_ROOT / "topology_cache"
 
@@ -350,17 +352,19 @@ def build_variant(
     if config is None:
         config = MODEL_SETTINGS[name]
 
-    if variant in ALL_OPERATORS:
-        mode = ALL_OPERATORS[variant]
+    if variant in OPERATOR_MODES:
+        mode = OPERATOR_MODES[variant]
+        width, lr_mult = HIDDEN27_QK[name] if variant == QK_VARIANT else (32, 1.0)
         if operator_inputs is None:
             operator_inputs = prepare_operator_inputs(data, TOPOLOGY_CACHE, mode, seed, config=config)
         if operator_inputs.stage != input_stage(mode, config) or operator_inputs.names != relation_keys(mode):
             raise ValueError("Operator cache does not match the requested input stage or relations")
         model = GraphFusionModel(data.num_features, data.num_classes, config, spectral=False,
                                  fusion_mode="plainNodefuse_channel", cache_name=name)
-        dim = config.hidden_channels if operator_inputs.stage == "projected" else data.num_features
+        dim = data.num_features if operator_inputs.stage in ("raw", "dropout") else config.hidden_channels
         model.orbit_operator = OrbitOperator(operator_inputs, model.blocks[0].out_channels, mode,
-                                             input_dim=dim)
+                                             width=width, input_dim=dim)
+        model.orbit_lr_multiplier = lr_mult
         return model.to(device)
 
     if variant in EDGE_VARIANTS:
@@ -496,6 +500,10 @@ def parse_args(argv=None) -> argparse.Namespace:
         default="plainNodefuse",
     )
     args = parser.parse_args(argv)
+    if args.variant == QK_VARIANT:
+        if set(args.datasets) - HIDDEN27_QK.keys():
+            parser.error("Hidden27-QK presets available for " + ", ".join(HIDDEN27_QK))
+        args.final_test_only = True
     if args.max_epochs is None:
         args.max_epochs = 50 if args.mechanism_check else 2000
     if args.splits is None:
@@ -577,7 +585,7 @@ def main() -> None:
         dataset_result = {"records": []}
 
         data = load_graph(name)
-        operator_mode = ALL_OPERATORS.get(args.variant)
+        operator_mode = OPERATOR_MODES.get(args.variant)
         operator_inputs = (prepare_operator_inputs(data, TOPOLOGY_CACHE, operator_mode,
                                                    config=configs[name]).to(device)
                            if operator_mode and operator_mode not in SHUFFLED else None)
@@ -645,6 +653,9 @@ def main() -> None:
                 config=config,
             )
 
+            if args.variant == QK_VARIANT:
+                width, lr_mult = HIDDEN27_QK[name]
+                record["setting"] = dict(control="node", width=width, lr_mult=lr_mult, scale=1.0)
             if args.variant in TOPOLOGY_POSITION_VARIANTS:
                 record["topology_version"] = TOPOLOGY_VERSION
             dataset_result["records"].append(record)

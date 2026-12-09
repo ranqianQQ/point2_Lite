@@ -1,0 +1,144 @@
+
+== wikics ==
+wikics Baseline 0 449 25.3
+wikics Baseline 1 860 46.5
+wikics Baseline 2 771 41.9
+wikics Baseline 3 1035 56.1
+wikics Baseline 4 432 23.6
+wikics Baseline 5 605 32.9
+wikics Baseline 6 659 35.8
+wikics Baseline 7 420 23.0
+wikics Baseline 8 430 23.5
+wikics Baseline 9 350 19.2
+wikics Hidden27 preparing operators 0
+/root/miniconda3/lib/python3.8/site-packages/scipy/sparse/_index.py:146: SparseEfficiencyWarning: Changing the sparsity structure of a csr_matrix is expensive. lil_matrix is more efficient.
+  self._set_arrayXarray(i, j, x)
+/root/autodl-tmp/point2_Lite/models/orbit_factored.py:39: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at ../aten/src/ATen/SparseCsrTensorImpl.cpp:54.)
+  return torch.sparse_csr_tensor(torch.from_numpy(m.indptr), torch.from_numpy(m.indices),
+[Fast Cache] wikics: 8/8
+wikics initial output matches base exactly
+wikics Hidden27 0 378 32.9
+wikics Hidden27 1 799 69.6
+wikics Hidden27 2 494 43.2
+wikics Hidden27 3 925 80.7
+wikics Hidden27 4 298 26.3
+wikics Hidden27 5 734 63.9
+wikics Hidden27 6 659 57.5
+wikics Hidden27 7 514 44.9
+wikics Hidden27 8 442 38.7
+wikics Hidden27 9 319 28.0
+COMPLETE wikics Hidden27 85.276 83.411 correction % 135.774
+FINISHED wikics
+wikics Baseline | Accuracy (%) 85.91 ± 0.43 | Macro-F1 (%) 84.21 ± 0.48
+wikics Hidden27 | Accuracy (%) 85.28 ± 0.58 | Macro-F1 (%) 83.41 ± 0.74
+
+== photo ==
+photo Baseline 0 490 15.2
+photo Baseline 1 321 10.0
+photo Baseline 2 255 7.9
+photo Baseline 3 226 7.0
+photo Baseline 4 256 7.9
+photo Baseline 5 418 12.9
+photo Baseline 6 463 14.3
+photo Baseline 7 389 12.0
+photo Baseline 8 747 23.0
+photo Baseline 9 454 14.0
+photo Hidden27 preparing operators 0
+Traceback (most recent call last):
+  File "orbit_hidden_pair.py", line 73, in <module>
+    run_variants(dataset, refs, {HIDDEN: "Hidden27"}, OUT)
+  File "/root/autodl-tmp/point2_Lite/orbit_operator_experiment.py", line 78, in run_variants
+    check_initial(model, data)
+  File "/root/miniconda3/lib/python3.8/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/autodl-tmp/point2_Lite/orbit_operator_experiment.py", line 42, in check_initial
+    torch.testing.assert_close(with_aux, plain, rtol=0, atol=0)
+  File "/root/miniconda3/lib/python3.8/site-packages/torch/testing/_comparison.py", line 1511, in assert_close
+    raise error_metas[0].to_error(msg)
+AssertionError: Tensor-likes are not equal!
+
+Mismatched elements: 50541 / 61200 (82.6%)
+Greatest absolute difference: 2.8312206268310547e-07 at index (2198, 0)
+Greatest relative difference: 0.03455723542116631 at index (71, 5)
+
+== wikics ==
+COMPLETE wikics Hidden27 85.276 83.411 correction % 135.774
+FINISHED wikics
+wikics Baseline | Accuracy (%) 85.91 ± 0.43 | Macro-F1 (%) 84.21 ± 0.48
+wikics Hidden27 | Accuracy (%) 85.28 ± 0.58 | Macro-F1 (%) 83.41 ± 0.74
+
+== photo ==
+photo Hidden27 preparing operators 0
+/root/miniconda3/lib/python3.8/site-packages/scipy/sparse/_index.py:146: SparseEfficiencyWarning: Changing the sparsity structure of a csr_matrix is expensive. lil_matrix is more efficient.
+  self._set_arrayXarray(i, j, x)
+/root/autodl-tmp/point2_Lite/models/orbit_factored.py:39: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at ../aten/src/ATen/SparseCsrTensorImpl.cpp:54.)
+  return torch.sparse_csr_tensor(torch.from_numpy(m.indptr), torch.from_numpy(m.indices),
+photo initial output matches base exactly
+photo Hidden27 0 245 11.8
+photo Hidden27 1 321 15.5
+photo Hidden27 2 253 12.3
+photo Hidden27 3 225 10.9
+photo Hidden27 4 448 21.6
+photo Hidden27 5 467 22.4
+photo Hidden27 6 317 15.3
+photo Hidden27 7 254 12.3
+photo Hidden27 8 304 14.6
+photo Hidden27 9 485 23.3
+COMPLETE photo Hidden27 95.516 94.677 correction % 38.95
+FINISHED photo
+photo Baseline | Accuracy (%) 95.46 ± 0.39 | Macro-F1 (%) 94.62 ± 0.53
+photo Hidden27 | Accuracy (%) 95.52 ± 0.31 | Macro-F1 (%) 94.68 ± 0.43
+
+== roman-empire ==
+roman-empire Baseline 4 1392 88.7
+roman-empire Baseline 5 814 52.5
+roman-empire Baseline 6 1110 71.1
+roman-empire Baseline 7 1424 91.9
+roman-empire Baseline 8 1174 75.1
+roman-empire Baseline 9 1144 73.6
+roman-empire Hidden27 preparing operators 0
+roman-empire initial output matches base exactly
+roman-empire Hidden27 0 1424 109.5
+roman-empire Hidden27 1 1477 113.9
+roman-empire Hidden27 2 1403 109.5
+roman-empire Hidden27 3 1085 84.5
+roman-empire Hidden27 4 1011 78.7
+roman-empire Hidden27 5 837 65.4
+roman-empire Hidden27 6 889 69.3
+roman-empire Hidden27 7 974 76.2
+roman-empire Hidden27 8 1786 136.8
+roman-empire Hidden27 9 1213 95.3
+COMPLETE roman-empire Hidden27 89.281 86.536 correction % 54.067
+FINISHED roman-empire
+roman-empire Baseline | Accuracy (%) 87.74 ± 0.77 | Macro-F1 (%) 84.60 ± 0.94
+roman-empire Hidden27 | Accuracy (%) 89.28 ± 1.10 | Macro-F1 (%) 86.54 ± 1.30
+
+== amazon-ratings ==
+amazon-ratings Baseline 0 673 171.9
+amazon-ratings Baseline 1 1100 280.3
+amazon-ratings Baseline 2 814 207.6
+amazon-ratings Baseline 3 1033 263.0
+amazon-ratings Baseline 4 666 170.0
+amazon-ratings Baseline 5 543 138.8
+amazon-ratings Baseline 6 691 176.5
+amazon-ratings Baseline 7 1366 347.8
+amazon-ratings Baseline 8 658 167.9
+amazon-ratings Baseline 9 652 166.4
+amazon-ratings Hidden27 preparing operators 0
+[Fast Cache] amazon-ratings: 8/16
+[Fast Cache] amazon-ratings: 16/16
+amazon-ratings initial output matches base exactly
+amazon-ratings Hidden27 0 718 210.9
+amazon-ratings Hidden27 1 500 147.6
+amazon-ratings Hidden27 2 692 204.0
+amazon-ratings Hidden27 3 690 203.7
+amazon-ratings Hidden27 4 545 160.6
+amazon-ratings Hidden27 5 607 179.5
+amazon-ratings Hidden27 6 739 218.0
+amazon-ratings Hidden27 7 623 183.7
+amazon-ratings Hidden27 8 688 202.8
+amazon-ratings Hidden27 9 648 191.2
+COMPLETE amazon-ratings Hidden27 48.477 41.231 correction % 190.447
+FINISHED amazon-ratings
+amazon-ratings Baseline | Accuracy (%) 48.71 ± 1.40 | Macro-F1 (%) 40.54 ± 1.78
+amazon-ratings Hidden27 | Accuracy (%) 48.48 ± 1.13 | Macro-F1 (%) 41.23 ± 1.70

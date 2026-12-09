@@ -44,7 +44,12 @@ def check_initial(model, data):
 
 
 def run(name, ablate=False, matched=False):
-    refs = load_baseline(name)
+    variants = controls(name) if matched else ablations(name) if ablate else OPERATOR_VARIANTS
+    run_variants(name, load_baseline(name), variants, ABLATION_OUT if ablate or matched else OUT)
+
+
+def run_variants(name, refs, variants, output_dir):
+    """Run a fixed set of operators against previously validated split records."""
     graph = load_graph(name)
     data = graph.to("cuda:0")
     masks = [tuple(m.cuda() for m in load_split(name, i, graph.num_nodes)) for i in range(10)]
@@ -52,10 +57,9 @@ def run(name, ablate=False, matched=False):
     if hashes != [r["split_hash"] for r in refs]:
         raise ValueError("Baseline split mismatch")
     bank = None
-    variants = controls(name) if matched else ablations(name) if ablate else OPERATOR_VARIANTS
-    new_run = ablate or matched
+    new_run = output_dir != OUT
     for variant, mode in variants.items():
-        path = (ABLATION_OUT if new_run else OUT) / name / f"{mode}.json"
+        path = output_dir / name / f"{mode}.json"
         rows = read(path) if path.exists() else []
         for i, row in enumerate(rows):
             if row["variant"] != variant or any(row[k] != refs[i][k] for k in

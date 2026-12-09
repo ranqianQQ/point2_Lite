@@ -1,0 +1,16 @@
+{
+  "best_epoch": 816,
+  "best_val_accuracy": 0.8794814944267273,
+  "epochs": 1016,
+  "training_seconds": 95.29477734863758,
+  "dataset": "roman-empire",
+  "split": 9,
+  "seed": 51,
+  "split_hash": "8f56b435e99ca3e30348617f6991985e3e0f9644b1641912c4c41d99cb75d30e",
+  "config": "ModelConfig(hidden_channels=256, learning_rate=0.01, spectral_learning_rate=0.01, gate_lr_multiplier=4.0, weight_decay=5e-05, hops=1, layers=5, patience=200, normalization='batch', activation='relu', pre_linear=True, cache_hops=False, input_dropout=0.5, hidden_dropout=0.2, classifier_dropout=0.4, fusion='raw', row_normalize_features=False)",
+  "max_epochs": 2000,
+  "mode": "base",
+  "test_accuracy": 0.8793293833732605,
+  "test_macro_f1": 0.8477469086647034,
+  "test_evaluated_from_saved_npy": "9.npy"
+}

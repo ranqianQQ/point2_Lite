@@ -1,0 +1,165 @@
+{
+  "datasets": [
+    "roman-empire",
+    "chameleon",
+    "squirrel"
+  ],
+  "selected": {
+    "width": 64,
+    "lr_mult": 1.0,
+    "scale": 1.0,
+    "control": "node"
+  },
+  "trials": [
+    {
+      "stage": "width",
+      "setting": {
+        "width": 32,
+        "lr_mult": 1.0,
+        "scale": 1.0,
+        "control": "node"
+      },
+      "val": {
+        "roman-empire": 0.8976695537567139,
+        "chameleon": 0.50280701816082,
+        "squirrel": 0.44050632119178773
+      },
+      "mean_val": 0.6136609643697739
+    },
+    {
+      "stage": "width",
+      "setting": {
+        "width": 16,
+        "lr_mult": 1.0,
+        "scale": 1.0,
+        "control": "node"
+      },
+      "val": {
+        "roman-empire": 0.8975730299949646,
+        "chameleon": 0.503508785367012,
+        "squirrel": 0.44149084985256193
+      },
+      "mean_val": 0.6141908884048461
+    },
+    {
+      "stage": "width",
+      "setting": {
+        "width": 64,
+        "lr_mult": 1.0,
+        "scale": 1.0,
+        "control": "node"
+      },
+      "val": {
+        "roman-empire": 0.8976419806480408,
+        "chameleon": 0.5031579077243805,
+        "squirrel": 0.4473980188369751
+      },
+      "mean_val": 0.6160659690697988
+    },
+    {
+      "stage": "lr_mult",
+      "setting": {
+        "width": 64,
+        "lr_mult": 1.0,
+        "scale": 1.0,
+        "control": "node"
+      },
+      "val": {
+        "roman-empire": 0.8976419806480408,
+        "chameleon": 0.5031579077243805,
+        "squirrel": 0.4473980188369751
+      },
+      "mean_val": 0.6160659690697988
+    },
+    {
+      "stage": "lr_mult",
+      "setting": {
+        "width": 64,
+        "lr_mult": 0.25,
+        "scale": 1.0,
+        "control": "node"
+      },
+      "val": {
+        "roman-empire": 0.8908300757408142,
+        "chameleon": 0.5028070211410522,
+        "squirrel": 0.4392405033111572
+      },
+      "mean_val": 0.6109592000643412
+    },
+    {
+      "stage": "lr_mult",
+      "setting": {
+        "width": 64,
+        "lr_mult": 0.5,
+        "scale": 1.0,
+        "control": "node"
+      },
+      "val": {
+        "roman-empire": 0.8960286378860474,
+        "chameleon": 0.5038596570491791,
+        "squirrel": 0.4465541422367096
+      },
+      "mean_val": 0.6154808123906453
+    },
+    {
+      "stage": "lr_mult",
+      "setting": {
+        "width": 64,
+        "lr_mult": 2.0,
+        "scale": 1.0,
+        "control": "node"
+      },
+      "val": {
+        "roman-empire": 0.8977247178554535,
+        "chameleon": 0.5017543882131577,
+        "squirrel": 0.44655413925647736
+      },
+      "mean_val": 0.6153444151083628
+    },
+    {
+      "stage": "scale",
+      "setting": {
+        "width": 64,
+        "lr_mult": 1.0,
+        "scale": 1.0,
+        "control": "node"
+      },
+      "val": {
+        "roman-empire": 0.8976419806480408,
+        "chameleon": 0.5031579077243805,
+        "squirrel": 0.4473980188369751
+      },
+      "mean_val": 0.6160659690697988
+    },
+    {
+      "stage": "scale",
+      "setting": {
+        "width": 64,
+        "lr_mult": 1.0,
+        "scale": 0.25,
+        "control": "node"
+      },
+      "val": {
+        "roman-empire": 0.8922090053558349,
+        "chameleon": 0.5066666811704635,
+        "squirrel": 0.44613219797611237
+      },
+      "mean_val": 0.6150026281674703
+    },
+    {
+      "stage": "scale",
+      "setting": {
+        "width": 64,
+        "lr_mult": 1.0,
+        "scale": 0.5,
+        "control": "node"
+      },
+      "val": {
+        "roman-empire": 0.8951047599315644,
+        "chameleon": 0.5014035195112229,
+        "squirrel": 0.4416314959526062
+      },
+      "mean_val": 0.6127132584651311
+    }
+  ]
+}

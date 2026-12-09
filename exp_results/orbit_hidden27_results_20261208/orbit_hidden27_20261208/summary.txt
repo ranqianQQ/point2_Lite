@@ -1,0 +1,16 @@
+
+========== wikics ==========
+Baseline: Accuracy 85.91 ± 0.43 | Macro-F1 84.21 ± 0.48
+Hidden27: Accuracy 85.28 ± 0.58 | Macro-F1 83.41 ± 0.74
+
+========== photo ==========
+Baseline: Accuracy 95.46 ± 0.39 | Macro-F1 94.62 ± 0.53
+Hidden27: Accuracy 95.52 ± 0.31 | Macro-F1 94.68 ± 0.43
+
+========== roman-empire ==========
+Baseline: Accuracy 87.74 ± 0.77 | Macro-F1 84.60 ± 0.94
+Hidden27: Accuracy 89.28 ± 1.10 | Macro-F1 86.54 ± 1.30
+
+========== amazon-ratings ==========
+Baseline: Accuracy 48.71 ± 1.40 | Macro-F1 40.54 ± 1.78
+Hidden27: Accuracy 48.48 ± 1.13 | Macro-F1 41.23 ± 1.70

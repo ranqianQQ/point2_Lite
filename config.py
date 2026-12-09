@@ -11,6 +11,14 @@ PROJECT_ROOT = Path(__file__).resolve().parent
 DEFAULT_DATA_DIR = Path(__file__).resolve().parent / "data"
 DEFAULT_EXPERIMENT_DIR = PROJECT_ROOT / "exp_results"
 
+# Hidden27-QK, 2026-12-09. Each dataset uses its own (width, auxiliary LR
+# multiplier). All three use the original unit-scale gated residual.
+HIDDEN27_QK = {
+    "roman-empire": (32, 1.0),
+    "chameleon": (64, 2.0),
+    "squirrel": (64, 2.0),
+}
+
 WEBKB = ("cornell", "texas", "wisconsin")
 DATASETS = WEBKB + (
     "cora",

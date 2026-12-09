@@ -1,0 +1,781 @@
+{
+  "time": "2026-12-09T06:44:32.340533",
+  "datasets": [
+    "roman-empire",
+    "chameleon",
+    "squirrel"
+  ],
+  "newly_evaluated": 0,
+  "settings": {
+    "node_w16_lr1_s1": {
+      "hyperparameters": {
+        "width": 16,
+        "lr_mult": 1.0,
+        "scale": 1.0,
+        "control": "node"
+      },
+      "datasets": {
+        "roman-empire": {
+          "completed_splits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "test_accuracy_mean": 89.42201733589172,
+          "test_accuracy_std": 0.6299369307653325,
+          "test_macro_f1_mean": 86.66209995746613,
+          "test_macro_f1_std": 0.9090654630382715
+        },
+        "chameleon": {
+          "completed_splits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "test_accuracy_mean": 47.30337083339691,
+          "test_accuracy_std": 5.0790160534830955,
+          "test_macro_f1_mean": 40.462913513183594,
+          "test_macro_f1_std": 3.933191369123808
+        },
+        "squirrel": {
+          "completed_splits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "test_accuracy_mean": 43.056179881095886,
+          "test_accuracy_std": 2.4461258724336474,
+          "test_macro_f1_mean": 35.898428559303284,
+          "test_macro_f1_std": 3.368281104452843
+        }
+      }
+    },
+    "node_w32_lr1_s1": {
+      "hyperparameters": {
+        "width": 32,
+        "lr_mult": 1.0,
+        "scale": 1.0,
+        "control": "node"
+      },
+      "datasets": {
+        "roman-empire": {
+          "completed_splits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "test_accuracy_mean": 89.60732460021973,
+          "test_accuracy_std": 0.603115393531617,
+          "test_macro_f1_mean": 86.98390901088715,
+          "test_macro_f1_std": 0.6686285568873688
+        },
+        "chameleon": {
+          "completed_splits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "test_accuracy_mean": 47.41573005914688,
+          "test_accuracy_std": 5.606730079381732,
+          "test_macro_f1_mean": 41.3963907957077,
+          "test_macro_f1_std": 4.85625075632801
+        },
+        "squirrel": {
+          "completed_splits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "test_accuracy_mean": 42.42696672677994,
+          "test_accuracy_std": 2.0343666418275737,
+          "test_macro_f1_mean": 36.74754798412323,
+          "test_macro_f1_std": 3.317405641772791
+        }
+      }
+    },
+    "node_w64_lr0.25_s1": {
+      "hyperparameters": {
+        "width": 64,
+        "lr_mult": 0.25,
+        "scale": 1.0,
+        "control": "node"
+      },
+      "datasets": {
+        "roman-empire": {
+          "completed_splits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "test_accuracy_mean": 88.89036059379578,
+          "test_accuracy_std": 0.3859276531005057,
+          "test_macro_f1_mean": 86.14576160907745,
+          "test_macro_f1_std": 0.6308367452146435
+        },
+        "chameleon": {
+          "completed_splits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "test_accuracy_mean": 47.69662946462631,
+          "test_accuracy_std": 4.681272909014515,
+          "test_macro_f1_mean": 42.638224959373474,
+          "test_macro_f1_std": 4.174131165507672
+        },
+        "squirrel": {
+          "completed_splits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "test_accuracy_mean": 43.25842708349228,
+          "test_accuracy_std": 1.5613981304765001,
+          "test_macro_f1_mean": 36.377238035202026,
+          "test_macro_f1_std": 3.0619415200847
+        }
+      }
+    },
+    "node_w64_lr0.5_s1": {
+      "hyperparameters": {
+        "width": 64,
+        "lr_mult": 0.5,
+        "scale": 1.0,
+        "control": "node"
+      },
+      "datasets": {
+        "roman-empire": {
+          "completed_splits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "test_accuracy_mean": 89.44848835468292,
+          "test_accuracy_std": 0.5977663929681912,
+          "test_macro_f1_mean": 86.8336546421051,
+          "test_macro_f1_std": 0.819914949485732
+        },
+        "chameleon": {
+          "completed_splits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "test_accuracy_mean": 47.13483154773712,
+          "test_accuracy_std": 6.2021492937714084,
+          "test_macro_f1_mean": 41.842806339263916,
+          "test_macro_f1_std": 5.79214437527123
+        },
+        "squirrel": {
+          "completed_splits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "test_accuracy_mean": 43.52809011936188,
+          "test_accuracy_std": 1.502054343662095,
+          "test_macro_f1_mean": 36.676167249679565,
+          "test_macro_f1_std": 2.710864438211773
+        }
+      }
+    },
+    "node_w64_lr1_s0.25": {
+      "hyperparameters": {
+        "width": 64,
+        "lr_mult": 1.0,
+        "scale": 0.25,
+        "control": "node"
+      },
+      "datasets": {
+        "roman-empire": {
+          "completed_splits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "test_accuracy_mean": 88.89918327331543,
+          "test_accuracy_std": 0.47857580183696075,
+          "test_macro_f1_mean": 86.1631578207016,
+          "test_macro_f1_std": 0.7065544990464127
+        },
+        "chameleon": {
+          "completed_splits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "test_accuracy_mean": 48.03370803594589,
+          "test_accuracy_std": 4.776198167933064,
+          "test_macro_f1_mean": 42.6329380273819,
+          "test_macro_f1_std": 4.485333689123684
+        },
+        "squirrel": {
+          "completed_splits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "test_accuracy_mean": 42.516853511333466,
+          "test_accuracy_std": 1.61631214530023,
+          "test_macro_f1_mean": 36.35814130306244,
+          "test_macro_f1_std": 2.714281342262098
+        }
+      }
+    },
+    "node_w64_lr1_s0.5": {
+      "hyperparameters": {
+        "width": 64,
+        "lr_mult": 1.0,
+        "scale": 0.5,
+        "control": "node"
+      },
+      "datasets": {
+        "roman-empire": {
+          "completed_splits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "test_accuracy_mean": 89.25876975059509,
+          "test_accuracy_std": 0.8484563163592534,
+          "test_macro_f1_mean": 86.54673755168915,
+          "test_macro_f1_std": 1.0274993449983092
+        },
+        "chameleon": {
+          "completed_splits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "test_accuracy_mean": 47.58426934480667,
+          "test_accuracy_std": 5.574425218975334,
+          "test_macro_f1_mean": 42.1459636092186,
+          "test_macro_f1_std": 4.961406675739361
+        },
+        "squirrel": {
+          "completed_splits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "test_accuracy_mean": 43.393258452415466,
+          "test_accuracy_std": 1.5764186096771708,
+          "test_macro_f1_mean": 35.530212223529816,
+          "test_macro_f1_std": 3.0450611392173337
+        }
+      }
+    },
+    "node_w64_lr1_s1": {
+      "hyperparameters": {
+        "width": 64,
+        "lr_mult": 1.0,
+        "scale": 1.0,
+        "control": "node"
+      },
+      "datasets": {
+        "roman-empire": {
+          "completed_splits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "test_accuracy_mean": 89.54996764659882,
+          "test_accuracy_std": 0.38337759318587017,
+          "test_macro_f1_mean": 86.74565136432648,
+          "test_macro_f1_std": 0.7168830229069713
+        },
+        "chameleon": {
+          "completed_splits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "test_accuracy_mean": 47.921348214149475,
+          "test_accuracy_std": 4.854848421556835,
+          "test_macro_f1_mean": 42.59065479040146,
+          "test_macro_f1_std": 4.193467380226858
+        },
+        "squirrel": {
+          "completed_splits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "test_accuracy_mean": 43.50561827421188,
+          "test_accuracy_std": 1.8231659514182605,
+          "test_macro_f1_mean": 36.420014798641205,
+          "test_macro_f1_std": 3.6850011393083646
+        }
+      }
+    },
+    "node_w64_lr2_s1": {
+      "hyperparameters": {
+        "width": 64,
+        "lr_mult": 2.0,
+        "scale": 1.0,
+        "control": "node"
+      },
+      "datasets": {
+        "roman-empire": {
+          "completed_splits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "test_accuracy_mean": 89.48158025741577,
+          "test_accuracy_std": 0.6250731299027072,
+          "test_macro_f1_mean": 86.74475073814392,
+          "test_macro_f1_std": 0.7435427448069024
+        },
+        "chameleon": {
+          "completed_splits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "test_accuracy_mean": 48.53932589292526,
+          "test_accuracy_std": 5.136686617957033,
+          "test_macro_f1_mean": 42.22266465425491,
+          "test_macro_f1_std": 4.578650540457872
+        },
+        "squirrel": {
+          "completed_splits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "test_accuracy_mean": 44.157303869724274,
+          "test_accuracy_std": 1.6824776683659348,
+          "test_macro_f1_mean": 36.67501986026764,
+          "test_macro_f1_std": 3.017187449000972
+        }
+      }
+    }
+  },
+  "dataset_rankings": {
+    "roman-empire": {
+      "common_splits": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "ranking": [
+        {
+          "setting": "node_w32_lr1_s1",
+          "test_accuracy": 89.60732460021973
+        },
+        {
+          "setting": "node_w64_lr1_s1",
+          "test_accuracy": 89.54996764659882
+        },
+        {
+          "setting": "node_w64_lr2_s1",
+          "test_accuracy": 89.48158025741577
+        },
+        {
+          "setting": "node_w64_lr0.5_s1",
+          "test_accuracy": 89.44848835468292
+        },
+        {
+          "setting": "node_w16_lr1_s1",
+          "test_accuracy": 89.42201733589172
+        },
+        {
+          "setting": "node_w64_lr1_s0.5",
+          "test_accuracy": 89.25876975059509
+        },
+        {
+          "setting": "node_w64_lr1_s0.25",
+          "test_accuracy": 88.89918327331543
+        },
+        {
+          "setting": "node_w64_lr0.25_s1",
+          "test_accuracy": 88.89036059379578
+        }
+      ]
+    },
+    "chameleon": {
+      "common_splits": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "ranking": [
+        {
+          "setting": "node_w64_lr2_s1",
+          "test_accuracy": 48.53932589292526
+        },
+        {
+          "setting": "node_w64_lr1_s0.25",
+          "test_accuracy": 48.03370803594589
+        },
+        {
+          "setting": "node_w64_lr1_s1",
+          "test_accuracy": 47.921348214149475
+        },
+        {
+          "setting": "node_w64_lr0.25_s1",
+          "test_accuracy": 47.69662946462631
+        },
+        {
+          "setting": "node_w64_lr1_s0.5",
+          "test_accuracy": 47.58426934480667
+        },
+        {
+          "setting": "node_w32_lr1_s1",
+          "test_accuracy": 47.41573005914688
+        },
+        {
+          "setting": "node_w16_lr1_s1",
+          "test_accuracy": 47.30337083339691
+        },
+        {
+          "setting": "node_w64_lr0.5_s1",
+          "test_accuracy": 47.13483154773712
+        }
+      ]
+    },
+    "squirrel": {
+      "common_splits": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "ranking": [
+        {
+          "setting": "node_w64_lr2_s1",
+          "test_accuracy": 44.157303869724274
+        },
+        {
+          "setting": "node_w64_lr0.5_s1",
+          "test_accuracy": 43.52809011936188
+        },
+        {
+          "setting": "node_w64_lr1_s1",
+          "test_accuracy": 43.50561827421188
+        },
+        {
+          "setting": "node_w64_lr1_s0.5",
+          "test_accuracy": 43.393258452415466
+        },
+        {
+          "setting": "node_w64_lr0.25_s1",
+          "test_accuracy": 43.25842708349228
+        },
+        {
+          "setting": "node_w16_lr1_s1",
+          "test_accuracy": 43.056179881095886
+        },
+        {
+          "setting": "node_w64_lr1_s0.25",
+          "test_accuracy": 42.516853511333466
+        },
+        {
+          "setting": "node_w32_lr1_s1",
+          "test_accuracy": 42.42696672677994
+        }
+      ]
+    }
+  },
+  "comparable_datasets": {
+    "roman-empire": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "chameleon": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "squirrel": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "shared_ranking": [
+    {
+      "setting": "node_w64_lr2_s1",
+      "mean_test_accuracy": 60.72607000668844,
+      "per_dataset": {
+        "roman-empire": 89.48158025741577,
+        "chameleon": 48.53932589292526,
+        "squirrel": 44.157303869724274
+      }
+    },
+    {
+      "setting": "node_w64_lr1_s1",
+      "mean_test_accuracy": 60.32564471165339,
+      "per_dataset": {
+        "roman-empire": 89.54996764659882,
+        "chameleon": 47.921348214149475,
+        "squirrel": 43.50561827421188
+      }
+    },
+    {
+      "setting": "node_w64_lr1_s0.5",
+      "mean_test_accuracy": 60.07876584927241,
+      "per_dataset": {
+        "roman-empire": 89.25876975059509,
+        "chameleon": 47.58426934480667,
+        "squirrel": 43.393258452415466
+      }
+    },
+    {
+      "setting": "node_w64_lr0.5_s1",
+      "mean_test_accuracy": 60.03713667392731,
+      "per_dataset": {
+        "roman-empire": 89.44848835468292,
+        "chameleon": 47.13483154773712,
+        "squirrel": 43.52809011936188
+      }
+    },
+    {
+      "setting": "node_w64_lr0.25_s1",
+      "mean_test_accuracy": 59.94847238063812,
+      "per_dataset": {
+        "roman-empire": 88.89036059379578,
+        "chameleon": 47.69662946462631,
+        "squirrel": 43.25842708349228
+      }
+    },
+    {
+      "setting": "node_w16_lr1_s1",
+      "mean_test_accuracy": 59.927189350128174,
+      "per_dataset": {
+        "roman-empire": 89.42201733589172,
+        "chameleon": 47.30337083339691,
+        "squirrel": 43.056179881095886
+      }
+    },
+    {
+      "setting": "node_w32_lr1_s1",
+      "mean_test_accuracy": 59.81667379538218,
+      "per_dataset": {
+        "roman-empire": 89.60732460021973,
+        "chameleon": 47.41573005914688,
+        "squirrel": 42.42696672677994
+      }
+    },
+    {
+      "setting": "node_w64_lr1_s0.25",
+      "mean_test_accuracy": 59.81658160686493,
+      "per_dataset": {
+        "roman-empire": 88.89918327331543,
+        "chameleon": 48.03370803594589,
+        "squirrel": 42.516853511333466
+      }
+    }
+  ]
+}
