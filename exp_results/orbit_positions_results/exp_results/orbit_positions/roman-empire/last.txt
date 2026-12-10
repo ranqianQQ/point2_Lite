@@ -1,0 +1,1 @@
+roman-empire last | test_accuracy 85.96 ± 1.31 (-3.70 ± 1.53 pp vs first) | test_macro_f1 81.45 ± 2.38 (-5.37 ± 2.76 pp vs first)

@@ -1,0 +1,1 @@
+squirrel all_independent | test_accuracy 43.42 ± 1.42 (+0.47 ± 3.20 pp vs first) | test_macro_f1 35.35 ± 2.53 (+0.56 ± 5.11 pp vs first)

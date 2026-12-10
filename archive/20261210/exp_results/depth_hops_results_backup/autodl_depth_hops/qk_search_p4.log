@@ -1,0 +1,79 @@
+/root/autodl-tmp/p2/autodl_depth_hops/exp_results/depth_hops/autodl_01 {'gpu': 'Tesla V100-PCIE-32GB', 'uuid': '', 'torch': '2.0.0+cu118', 'cuda': '11.8', 'cudnn': 8700}
+Preparing photo on cuda:0
+/root/miniconda3/lib/python3.8/site-packages/scipy/sparse/_index.py:146: SparseEfficiencyWarning: Changing the sparsity structure of a csr_matrix is expensive. lil_matrix is more efficient.
+  self._set_arrayXarray(i, j, x)
+/root/autodl-tmp/p2/autodl_depth_hops/archive/pre_release/models/orbit_factored.py:39: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at ../aten/src/ATen/SparseCsrTensorImpl.cpp:54.)
+  return torch.sparse_csr_tensor(torch.from_numpy(m.indptr), torch.from_numpy(m.indices),
+photo L1 K3 [1/10] qk Acc 95.75% F1 95.14%
+photo L1 K3 [2/10] qk Acc 94.84% F1 94.22%
+photo L1 K3 [3/10] qk Acc 95.16% F1 94.07%
+photo L1 K3 [4/10] qk Acc 94.97% F1 93.86%
+photo L1 K3 [5/10] qk Acc 95.69% F1 94.52%
+photo L1 K3 [6/10] qk Acc 95.42% F1 95.26%
+photo L1 K3 [7/10] qk Acc 95.95% F1 95.01%
+photo L1 K3 [8/10] qk Acc 95.16% F1 94.08%
+photo L1 K3 [9/10] qk Acc 95.95% F1 94.98%
+photo L1 K3 [10/10] qk Acc 95.88% F1 95.20%
+photo L1 K3 | Baseline runs: 0/10 | QK runs: 10/10 | QK Acc: 95.48 | QK F1: 94.64
+photo L2 K2 [1/10] qk Acc 96.14% F1 95.51%
+photo L2 K2 [2/10] qk Acc 95.62% F1 95.11%
+photo L2 K2 [3/10] qk Acc 95.82% F1 94.86%
+photo L2 K2 [4/10] qk Acc 94.77% F1 93.57%
+photo L2 K2 [5/10] qk Acc 95.82% F1 94.76%
+photo L2 K2 [6/10] qk Acc 95.69% F1 95.41%
+photo L2 K2 [7/10] qk Acc 95.82% F1 94.79%
+photo L2 K2 [8/10] qk Acc 95.49% F1 94.41%
+photo L2 K2 [9/10] qk Acc 96.01% F1 94.88%
+photo L2 K2 [10/10] qk Acc 96.08% F1 95.46%
+photo L2 K2 | Baseline runs: 0/10 | QK runs: 10/10 | QK Acc: 95.73 | QK F1: 94.88
+photo L3 K1 [1/10] qk Acc 95.88% F1 95.05%
+photo L3 K1 [2/10] qk Acc 95.23% F1 94.58%
+photo L3 K1 [3/10] qk Acc 95.56% F1 94.29%
+photo L3 K1 [4/10] qk Acc 94.71% F1 93.48%
+photo L3 K1 [5/10] qk Acc 95.95% F1 94.80%
+photo L3 K1 [6/10] qk Acc 95.69% F1 95.09%
+photo L3 K1 [7/10] qk Acc 95.62% F1 94.71%
+photo L3 K1 [8/10] qk Acc 95.42% F1 94.46%
+photo L3 K1 [9/10] qk Acc 95.95% F1 95.19%
+photo L3 K1 [10/10] qk Acc 96.21% F1 95.49%
+photo L3 K1 | Baseline runs: 0/10 | QK runs: 10/10 | QK Acc: 95.62 | QK F1: 94.71
+Completed photo. Results: /root/autodl-tmp/p2/autodl_depth_hops/exp_results/depth_hops/autodl_01/photo
+Preparing wikics on cuda:0
+wikics L1 K8 [1/10] qk Acc 85.43% F1 84.13%
+wikics L1 K8 [2/10] qk Acc 85.82% F1 83.99%
+wikics L1 K8 [3/10] qk Acc 86.25% F1 84.21%
+wikics L1 K8 [4/10] qk Acc 85.39% F1 83.88%
+wikics L1 K8 [5/10] qk Acc 84.49% F1 82.65%
+wikics L1 K8 [6/10] qk Acc 85.01% F1 83.47%
+wikics L1 K8 [7/10] qk Acc 85.31% F1 83.16%
+wikics L1 K8 [8/10] qk Acc 85.43% F1 83.54%
+wikics L1 K8 [9/10] qk Acc 85.78% F1 84.23%
+wikics L1 K8 [10/10] qk Acc 85.99% F1 84.29%
+wikics L1 K8 | Baseline runs: 0/10 | QK runs: 10/10 | QK Acc: 85.49 | QK F1: 83.75
+wikics L2 K4 [1/10] qk Acc 85.05% F1 83.32%
+wikics L2 K4 [2/10] qk Acc 85.43% F1 84.46%
+wikics L2 K4 [3/10] qk Acc 86.63% F1 84.89%
+wikics L2 K4 [4/10] qk Acc 85.48% F1 83.69%
+wikics L2 K4 [5/10] qk Acc 84.71% F1 82.77%
+wikics L2 K4 [6/10] qk Acc 85.35% F1 83.58%
+wikics L2 K4 [7/10] qk Acc 85.52% F1 83.47%
+wikics L2 K4 [8/10] qk Acc 85.13% F1 83.26%
+wikics L2 K4 [9/10] qk Acc 84.41% F1 82.58%
+wikics L2 K4 [10/10] qk Acc 84.96% F1 83.25%
+wikics L2 K4 | Baseline runs: 0/10 | QK runs: 10/10 | QK Acc: 85.27 | QK F1: 83.53
+wikics L4 K2 [1/10] qk Acc 84.49% F1 82.62%
+wikics L4 K2 [2/10] qk Acc 64.50% F1 59.39%
+wikics L4 K2 [3/10] qk Acc 84.28% F1 82.55%
+wikics L4 K2 [4/10] qk Acc 83.34% F1 80.91%
+wikics L4 K2 [5/10] qk Acc 59.46% F1 54.28%
+wikics L4 K2 [6/10] qk Acc 84.49% F1 82.36%
+wikics L4 K2 [7/10] qk Acc 84.28% F1 81.77%
+wikics L4 K2 [8/10] qk Acc 27.55% F1 9.62%
+wikics L4 K2 [9/10] qk Acc 27.13% F1 9.61%
+wikics L4 K2 [10/10] qk Acc 84.24% F1 81.95%
+wikics L4 K2 | Baseline runs: 0/10 | QK runs: 10/10 | QK Acc: 68.38 | QK F1: 62.51
+wikics L4 K1 [1/10] qk Acc 84.92% F1 82.69%
+wikics L4 K1 [2/10] qk Acc 23.28% F1 5.82%
+wikics L4 K1 [3/10] qk Acc 85.48% F1 83.36%
+wikics L4 K1 [4/10] qk Acc 32.81% F1 9.13%
+wikics L4 K1 [5/10] qk Acc 23.37% F1 5.85%

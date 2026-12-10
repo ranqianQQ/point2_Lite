@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="862" viewBox="0 0 1440 862"><rect width="100%" height="100%" fill="white"/>
+<rect x="10" y="88" width="714" height="464" rx="12" fill="#eef5fc" stroke="none" stroke-width="2"/>
+<rect x="746" y="88" width="684" height="464" rx="12" fill="#eaf7f3" stroke="none" stroke-width="2"/>
+<rect x="36" y="6" width="662" height="58" rx="12" fill="#142e45" stroke="none" stroke-width="2"/>
+<text x="367" y="44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="28" font-weight="700" text-anchor="middle" fill="white">节点属性 X   ·   归一化邻接矩阵 Â</text>
+<rect x="772" y="6" width="632" height="58" rx="12" fill="#142e45" stroke="none" stroke-width="2"/>
+<text x="1088" y="44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="28" font-weight="700" text-anchor="middle" fill="white">无向简单图 A   ·   诱导图元计数</text>
+<polyline points="366,64 366,152" fill="none" stroke="#1e5792" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M0 0 L-14 -6 L-14 6 Z" fill="#1e5792" transform="translate(366 152) rotate(90.0)"/>
+<polyline points="1088,64 1088,152" fill="none" stroke="#00786e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M0 0 L-14 -6 L-14 6 Z" fill="#00786e" transform="translate(1088 152) rotate(90.0)"/>
+<text x="35" y="125" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#1e5792">A   多跳属性融合</text>
+<text x="770" y="125" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#00786e">B   轨道关系融合</text>
+<rect x="50" y="153" width="632" height="84" rx="12" fill="white" stroke="#1e5792" stroke-width="2"/>
+<text x="366.0" y="187" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="700" text-anchor="middle" fill="#1e5792">逐跳传播与独立变换</text>
+<text x="366.0" y="219" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#4a6074">0 跳、1 跳、…、K 跳</text>
+<rect x="787" y="153" width="602" height="84" rx="12" fill="white" stroke="#00786e" stroke-width="2"/>
+<text x="1088.0" y="187" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="700" text-anchor="middle" fill="#00786e">27 种轨道邻接关系</text>
+<text x="1088.0" y="219" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#4a6074">按行归一化，记录每个节点的有效关系</text>
+<rect x="50" y="284" width="165" height="62" rx="12" fill="#d8e9fb" stroke="#1e5792" stroke-width="2"/>
+<text x="132.5" y="325" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="27" font-weight="700" text-anchor="middle" fill="#1e5792">0 跳 U₀</text>
+<polyline points="132.5,237 132.5,282" fill="none" stroke="#1e5792" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M0 0 L-14 -6 L-14 6 Z" fill="#1e5792" transform="translate(132.5 282) rotate(90.0)"/>
+<polyline points="132.5,346 132.5,391" fill="none" stroke="#1e5792" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M0 0 L-14 -6 L-14 6 Z" fill="#1e5792" transform="translate(132.5 391) rotate(90.0)"/>
+<rect x="266" y="284" width="166" height="62" rx="12" fill="#d8e9fb" stroke="#1e5792" stroke-width="2"/>
+<text x="349.0" y="325" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="27" font-weight="700" text-anchor="middle" fill="#1e5792">1 跳 U₁</text>
+<polyline points="349.0,237 349.0,282" fill="none" stroke="#1e5792" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M0 0 L-14 -6 L-14 6 Z" fill="#1e5792" transform="translate(349.0 282) rotate(90.0)"/>
+<polyline points="349.0,346 349.0,391" fill="none" stroke="#1e5792" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M0 0 L-14 -6 L-14 6 Z" fill="#1e5792" transform="translate(349.0 391) rotate(90.0)"/>
+<rect x="516" y="284" width="166" height="62" rx="12" fill="#d8e9fb" stroke="#1e5792" stroke-width="2"/>
+<text x="599.0" y="325" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="27" font-weight="700" text-anchor="middle" fill="#1e5792">K 跳 Uᴋ</text>
+<polyline points="599.0,237 599.0,282" fill="none" stroke="#1e5792" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M0 0 L-14 -6 L-14 6 Z" fill="#1e5792" transform="translate(599.0 282) rotate(90.0)"/>
+<polyline points="599.0,346 599.0,391" fill="none" stroke="#1e5792" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M0 0 L-14 -6 L-14 6 Z" fill="#1e5792" transform="translate(599.0 391) rotate(90.0)"/>
+<text x="473" y="325" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="33" font-weight="700" text-anchor="middle" fill="#1e5792">···</text>
+<polyline points="145,366 722,366" fill="none" stroke="white" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<polyline points="132,366 736,366 736,328 786,328" fill="none" stroke="#aa5127" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M0 0 L-14 -6 L-14 6 Z" fill="#aa5127" transform="translate(786 328) rotate(0.0)"/>
+<circle cx="132" cy="366" r="5" fill="#aa5127" stroke="none" stroke-width="2"/>
+<text x="662" y="390" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#aa5127">共享 U₀</text>
+<polyline points="1088,237 1088,285" fill="none" stroke="#00786e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M0 0 L-14 -6 L-14 6 Z" fill="#00786e" transform="translate(1088 285) rotate(90.0)"/>
+<rect x="787" y="286" width="602" height="84" rx="12" fill="white" stroke="#00786e" stroke-width="2"/>
+<text x="1088.0" y="320" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="700" text-anchor="middle" fill="#00786e">共享投影与逐关系传播</text>
+<text x="1088.0" y="352" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#4a6074">独立通道调制（FiLM）与 GELU</text>
+<polyline points="1088,370 1088,402" fill="none" stroke="#00786e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M0 0 L-14 -6 L-14 6 Z" fill="#00786e" transform="translate(1088 402) rotate(90.0)"/>
+<rect x="787" y="403" width="602" height="84" rx="12" fill="white" stroke="#00786e" stroke-width="2"/>
+<text x="1088.0" y="437" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="700" text-anchor="middle" fill="#00786e">节点级加性注意力</text>
+<text x="1088.0" y="469" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#4a6074">节点查询、关系键与有效关系掩码</text>
+<rect x="50" y="392" width="632" height="84" rx="12" fill="white" stroke="#1e5792" stroke-width="2"/>
+<text x="366.0" y="426" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="700" text-anchor="middle" fill="#1e5792">逐跳打分与跨跳交互</text>
+<text x="366.0" y="458" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#4a6074">对 K + 1 个通道归一化并加权求和</text>
+<text x="397" y="528" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#1e5792">属性表示 M</text>
+<text x="1120" y="528" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#00786e">关系表示 S</text>
+<polyline points="366,476 366,655 623,655" fill="none" stroke="#1e5792" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M0 0 L-14 -6 L-14 6 Z" fill="#1e5792" transform="translate(623 655) rotate(0.0)"/>
+<polyline points="1088,487 1088,579 947,579" fill="none" stroke="#00786e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M0 0 L-14 -6 L-14 6 Z" fill="#00786e" transform="translate(947 579) rotate(180.0)"/>
+<polyline points="366,579 493,579" fill="none" stroke="#1e5792" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M0 0 L-14 -6 L-14 6 Z" fill="#1e5792" transform="translate(493 579) rotate(0.0)"/>
+<circle cx="366" cy="579" r="5" fill="#1e5792" stroke="none" stroke-width="2"/>
+<rect x="494" y="547" width="452" height="66" rx="12" fill="#fff3e9" stroke="#aa5127" stroke-width="2"/>
+<text x="720" y="589" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="27" font-weight="700" text-anchor="middle" fill="#aa5127">逐维门控   g ⊙ (S Wₒ)</text>
+<polyline points="720,613 720,632" fill="none" stroke="#aa5127" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M0 0 L-14 -6 L-14 6 Z" fill="#aa5127" transform="translate(720 632) rotate(90.0)"/>
+<rect x="624" y="633" width="192" height="48" rx="12" fill="#142e45" stroke="none" stroke-width="2"/>
+<text x="720" y="666" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="white">残差相加</text>
+<polyline points="720,681 720,711" fill="none" stroke="#142e45" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M0 0 L-14 -6 L-14 6 Z" fill="#142e45" transform="translate(720 711) rotate(90.0)"/>
+<rect x="213" y="712" width="1014" height="66" rx="12" fill="#f1f4f7" stroke="#7891a5" stroke-width="2"/>
+<text x="720" y="754" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="700" text-anchor="middle" fill="#142e45">后续 L − 1 层重复多跳属性融合，L = 1 时直接分类</text>
+<polyline points="720,778 720,800" fill="none" stroke="#142e45" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M0 0 L-14 -6 L-14 6 Z" fill="#142e45" transform="translate(720 800) rotate(90.0)"/>
+<rect x="460" y="801" width="520" height="56" rx="12" fill="#142e45" stroke="none" stroke-width="2"/>
+<text x="720" y="839" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="700" text-anchor="middle" fill="white">线性分类器与节点类别预测</text>
+</svg>

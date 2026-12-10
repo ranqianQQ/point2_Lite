@@ -1,0 +1,50 @@
+{
+  "dataset": "amazon-ratings",
+  "config": {
+    "hidden_channels": 512,
+    "learning_rate": 0.005,
+    "spectral_learning_rate": 0.005,
+    "gate_lr_multiplier": 4.0,
+    "weight_decay": 1e-05,
+    "hops": 8,
+    "layers": 2,
+    "patience": 200,
+    "normalization": "layer",
+    "activation": "relu",
+    "pre_linear": true,
+    "cache_hops": true,
+    "input_dropout": 0.0,
+    "hidden_dropout": 0.8,
+    "classifier_dropout": 0.8,
+    "fusion": "raw",
+    "row_normalize_features": true
+  },
+  "width": 32,
+  "orbit_lr_multiplier": 1.0,
+  "max_epochs": 2000,
+  "split_hashes": [
+    "60e30e56c49eb5bf40f58f02ebe3ab904ccc6316593e8fddfca8a4707be0a67d",
+    "aba1bfcfa9e38879f6693a0301ffdcf943069678de0373413ab3e3623d33999b",
+    "55ffb50cb27e5d37674f924469248a2dd27737d55c699e79c5c0c3a0bb61867f",
+    "71d7015dd8bf19c62f166b0ae0408f8125712162a9525d43500833d37a2d16a7",
+    "c3c611acaa851e14fca4d996391714b8dc8ca5c7cd415e36cc50ce5201009b67",
+    "b433fa710732bdcde47f9955a1bed29ac55bef8f5f077b6d357901ee548b8a36",
+    "5dc7e1e75e8158df401024030199e9303d181367937d353a377aec26143e1877",
+    "70e7c52e1c51bf249a648f7bca4db9f157d5eb2c1ab79ca25f267348eef9de28",
+    "4943db0ebe1dc767b277cfd9927f7d8648daa94eacfb3e28ddd734c211db8ae2",
+    "45f5a5d9b40b5d92d2464eb32cf2daec01b2547919e27242fba41365dfc6195f"
+  ],
+  "baseline": [
+    {
+      "split": 0,
+      "seed": 42,
+      "split_hash": "60e30e56c49eb5bf40f58f02ebe3ab904ccc6316593e8fddfca8a4707be0a67d",
+      "epochs": 2000,
+      "best_epoch": 1959,
+      "best_val_accuracy": 0.42707669734954834,
+      "test_accuracy": 0.4180445075035095,
+      "test_macro_f1": 0.20654360949993134
+    }
+  ],
+  "qk": []
+}

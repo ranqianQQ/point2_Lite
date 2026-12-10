@@ -2,7 +2,7 @@
 import argparse
 import hashlib
 import json
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from datetime import datetime
 from itertools import chain
 from statistics import mean, stdev
@@ -72,12 +72,11 @@ def train_split(data: Dataset, config: Config, split: int, max_epochs: int) -> d
                 test_macro_f1=macro_f1(best_pred[test], y[test], data.num_classes))
 
 
-def run(name: str, device: torch.device, max_epochs: int) -> None:
-    config = CONFIGS[name]
+def run(name: str, device: torch.device, max_epochs: int, config: Config) -> None:
     data = load_dataset(name)
     data = Dataset(data.features.to(device), data.labels.to(device),
                    data.operators.to(device), data.masks.to(device))
-    output = ROOT / "exp_results" / name / datetime.now().strftime("%Y%m%d_%H%M%S.json")
+    output = ROOT / "exp_results" / name / datetime.now().strftime(f"hop{config.hops}_%Y%m%d_%H%M%S.json")
     output.parent.mkdir(parents=True, exist_ok=True)
     records = []
     result = dict(dataset=name, config=asdict(config), max_epochs=max_epochs, records=records)
@@ -85,12 +84,12 @@ def run(name: str, device: torch.device, max_epochs: int) -> None:
         row = train_split(data, config, split, max_epochs)
         records.append(row)
         output.write_text(json.dumps(result, indent=2), encoding="utf-8")
-        print(f"{name} [{split + 1}/10]  Acc {row['test_accuracy']:.2%}  "
+        print(f"{name} K={config.hops} [{split + 1}/10]  Acc {row['test_accuracy']:.2%}  "
               f"Macro-F1 {row['test_macro_f1']:.2%}", flush=True)
 
     for key in ("test_accuracy", "test_macro_f1"):
         scores = [100 * row[key] for row in records]
-        print(f"{name}  {key} (%)  {mean(scores):.2f} ± {stdev(scores):.2f}")
+        print(f"{name} K={config.hops}  {key} (%)  {mean(scores):.2f} ± {stdev(scores):.2f}")
 
 
 if __name__ == "__main__":
@@ -98,9 +97,13 @@ if __name__ == "__main__":
     parser.add_argument("--datasets", nargs="+", choices=CONFIGS, default=list(CONFIGS))
     parser.add_argument("--device", default="cuda:0" if torch.cuda.is_available() else "cpu")
     parser.add_argument("--max-epochs", type=int, default=2000)
+    parser.add_argument("--hops", type=int, nargs="+", help="Propagation distances per block")
     args = parser.parse_args()
     if args.max_epochs < 1:
         parser.error("--max-epochs must be positive")
     torch.set_num_threads(1)
+    if args.hops and min(args.hops) < 1:
+        parser.error("--hops must be positive")
     for dataset in args.datasets:
-        run(dataset, torch.device(args.device), args.max_epochs)
+        for k in dict.fromkeys(args.hops or [CONFIGS[dataset].hops]):
+            run(dataset, torch.device(args.device), args.max_epochs, replace(CONFIGS[dataset], hops=k))

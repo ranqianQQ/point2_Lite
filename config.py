@@ -22,6 +22,7 @@ class Config:
     batch_norm: bool = False
     relu: bool = True
     normalize_features: bool = False
+    hops: int = 1
 
 
 CONFIGS = {

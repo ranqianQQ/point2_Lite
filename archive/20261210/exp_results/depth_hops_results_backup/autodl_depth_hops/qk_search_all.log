@@ -1,0 +1,215 @@
+nohup: ignoring input
+/root/autodl-tmp/p2/autodl_depth_hops/exp_results/depth_hops/autodl_01 {'gpu': 'Tesla V100-PCIE-32GB', 'uuid': '', 'torch': '2.0.0+cu118', 'cuda': '11.8', 'cudnn': 8700}
+chameleon L5 K1 | Acc 47.87 -> 47.42 (-0.45 pp) | F1 41.74 -> 41.35 (-0.39 pp) | W/T/L [4, 0, 6]
+chameleon L1 K4 | Acc 44.16 -> 43.76 (-0.39 pp) | F1 37.63 -> 37.75 (+0.12 pp) | W/T/L [4, 2, 4]
+chameleon L1 K8 | Acc 43.60 -> 45.06 (+1.46 pp) | F1 37.59 -> 38.78 (+1.19 pp) | W/T/L [7, 0, 3]
+chameleon L1 K16 | Acc 46.35 -> 45.00 (-1.35 pp) | F1 40.32 -> 39.29 (-1.03 pp) | W/T/L [2, 1, 7]
+chameleon L2 K2 | Acc 48.03 -> 46.07 (-1.97 pp) | F1 41.28 -> 39.51 (-1.78 pp) | W/T/L [1, 2, 7]
+chameleon L2 K3 | Acc 48.03 -> 45.96 (-2.08 pp) | F1 41.02 -> 40.56 (-0.46 pp) | W/T/L [4, 1, 5]
+chameleon L2 K4 | Acc 46.29 -> 47.08 (+0.79 pp) | F1 40.94 -> 41.18 (+0.23 pp) | W/T/L [6, 1, 3]
+chameleon L3 K2 | Acc 46.63 -> 47.25 (+0.62 pp) | F1 40.56 -> 41.13 (+0.57 pp) | W/T/L [6, 1, 3]
+chameleon L3 K4 | Acc 46.24 -> 46.91 (+0.67 pp) | F1 39.45 -> 40.63 (+1.18 pp) | W/T/L [6, 0, 4]
+Completed chameleon. Results: /root/autodl-tmp/p2/autodl_depth_hops/exp_results/depth_hops/autodl_01/chameleon
+squirrel L3 K1 | Acc 42.56 -> 43.35 (+0.79 pp) | F1 35.04 -> 36.36 (+1.32 pp) | W/T/L [6, 0, 4]
+squirrel L1 K4 | Acc 42.22 -> 42.13 (-0.09 pp) | F1 34.10 -> 32.73 (-1.37 pp) | W/T/L [5, 0, 5]
+squirrel L1 K8 | Acc 41.42 -> 41.57 (+0.16 pp) | F1 32.41 -> 34.23 (+1.82 pp) | W/T/L [6, 0, 4]
+Preparing squirrel on cuda:0
+/root/miniconda3/lib/python3.8/site-packages/scipy/sparse/_index.py:146: SparseEfficiencyWarning: Changing the sparsity structure of a csr_matrix is expensive. lil_matrix is more efficient.
+  self._set_arrayXarray(i, j, x)
+squirrel L1 K16 [10/10] qk Acc 43.15% F1 39.36%
+squirrel L1 K16 | Baseline runs: 9/10 | QK runs: 10/10 | QK Acc: 41.84 | QK F1: 33.70
+squirrel L2 K2 [1/10] qk Acc 42.47% F1 33.07%
+squirrel L2 K2 [2/10] qk Acc 47.42% F1 38.46%
+squirrel L2 K2 [3/10] qk Acc 44.49% F1 38.45%
+squirrel L2 K2 [4/10] qk Acc 46.52% F1 39.49%
+squirrel L2 K2 [5/10] qk Acc 40.67% F1 33.20%
+squirrel L2 K2 [6/10] qk Acc 40.22% F1 30.83%
+squirrel L2 K2 [7/10] qk Acc 44.72% F1 36.92%
+squirrel L2 K2 [8/10] qk Acc 41.80% F1 34.23%
+squirrel L2 K2 [9/10] qk Acc 40.90% F1 33.69%
+squirrel L2 K2 [10/10] qk Acc 44.49% F1 35.22%
+squirrel L2 K2 | Baseline runs: 0/10 | QK runs: 10/10 | QK Acc: 43.37 | QK F1: 35.36
+squirrel L2 K3 [1/10] qk Acc 42.70% F1 33.77%
+squirrel L2 K3 [2/10] qk Acc 43.60% F1 34.20%
+squirrel L2 K3 [3/10] qk Acc 41.80% F1 36.33%
+squirrel L2 K3 [4/10] qk Acc 46.52% F1 39.51%
+squirrel L2 K3 [5/10] qk Acc 40.00% F1 31.61%
+squirrel L2 K3 [6/10] qk Acc 43.37% F1 38.85%
+squirrel L2 K3 [7/10] qk Acc 43.82% F1 34.49%
+squirrel L2 K3 [8/10] qk Acc 39.55% F1 32.05%
+squirrel L2 K3 [9/10] qk Acc 42.02% F1 33.39%
+squirrel L2 K3 [10/10] qk Acc 45.39% F1 34.76%
+squirrel L2 K3 | Baseline runs: 0/10 | QK runs: 10/10 | QK Acc: 42.88 | QK F1: 34.90
+squirrel L2 K4 [1/10] qk Acc 41.80% F1 32.55%
+squirrel L2 K4 [2/10] qk Acc 45.17% F1 36.26%
+squirrel L2 K4 [3/10] qk Acc 45.39% F1 40.33%
+squirrel L2 K4 [4/10] qk Acc 47.87% F1 42.23%
+squirrel L2 K4 [5/10] qk Acc 42.70% F1 33.70%
+squirrel L2 K4 [6/10] qk Acc 45.39% F1 41.45%
+squirrel L2 K4 [7/10] qk Acc 44.94% F1 36.93%
+squirrel L2 K4 [8/10] qk Acc 42.25% F1 38.82%
+squirrel L2 K4 [9/10] qk Acc 44.72% F1 37.17%
+squirrel L2 K4 [10/10] qk Acc 43.15% F1 37.09%
+squirrel L2 K4 | Baseline runs: 0/10 | QK runs: 10/10 | QK Acc: 44.34 | QK F1: 37.65
+squirrel L3 K2 [1/10] qk Acc 42.02% F1 35.53%
+squirrel L3 K2 [2/10] qk Acc 42.25% F1 34.81%
+squirrel L3 K2 [3/10] qk Acc 40.45% F1 37.73%
+squirrel L3 K2 [4/10] qk Acc 44.04% F1 37.32%
+squirrel L3 K2 [5/10] qk Acc 41.57% F1 38.26%
+squirrel L3 K2 [6/10] qk Acc 41.12% F1 30.64%
+squirrel L3 K2 [7/10] qk Acc 42.25% F1 34.58%
+squirrel L3 K2 [8/10] qk Acc 42.02% F1 33.22%
+squirrel L3 K2 [9/10] qk Acc 43.82% F1 39.70%
+squirrel L3 K2 [10/10] qk Acc 45.17% F1 35.42%
+squirrel L3 K2 | Baseline runs: 0/10 | QK runs: 10/10 | QK Acc: 42.47 | QK F1: 35.72
+squirrel L3 K4 [1/10] qk Acc 44.27% F1 34.47%
+squirrel L3 K4 [2/10] qk Acc 44.94% F1 37.02%
+squirrel L3 K4 [3/10] qk Acc 43.60% F1 36.61%
+squirrel L3 K4 [4/10] qk Acc 45.62% F1 40.28%
+squirrel L3 K4 [5/10] qk Acc 41.35% F1 33.76%
+squirrel L3 K4 [6/10] qk Acc 42.25% F1 37.76%
+squirrel L3 K4 [7/10] qk Acc 42.02% F1 34.20%
+squirrel L3 K4 [8/10] qk Acc 41.35% F1 37.93%
+squirrel L3 K4 [9/10] qk Acc 43.15% F1 35.39%
+squirrel L3 K4 [10/10] qk Acc 43.37% F1 33.50%
+squirrel L3 K4 | Baseline runs: 0/10 | QK runs: 10/10 | QK Acc: 43.19 | QK F1: 36.09
+Completed squirrel. Results: /root/autodl-tmp/p2/autodl_depth_hops/exp_results/depth_hops/autodl_01/squirrel
+/root/autodl-tmp/p2/autodl_depth_hops/exp_results/depth_hops/autodl_01 {'gpu': 'Tesla V100-PCIE-32GB', 'uuid': '', 'torch': '2.0.0+cu118', 'cuda': '11.8', 'cudnn': 8700}
+Preparing pubmed on cuda:0
+/root/miniconda3/lib/python3.8/site-packages/scipy/sparse/_index.py:146: SparseEfficiencyWarning: Changing the sparsity structure of a csr_matrix is expensive. lil_matrix is more efficient.
+  self._set_arrayXarray(i, j, x)
+pubmed L1 K6 [1/10] qk Acc 88.79% F1 88.35%
+pubmed L1 K6 [2/10] qk Acc 90.34% F1 90.06%
+pubmed L1 K6 [3/10] qk Acc 90.29% F1 89.87%
+pubmed L1 K6 [4/10] qk Acc 90.16% F1 89.91%
+pubmed L1 K6 [5/10] qk Acc 90.97% F1 90.75%
+pubmed L1 K6 [6/10] qk Acc 89.66% F1 89.24%
+pubmed L1 K6 [7/10] qk Acc 90.16% F1 89.84%
+pubmed L1 K6 [8/10] qk Acc 89.91% F1 89.61%
+pubmed L1 K6 [9/10] qk Acc 90.80% F1 90.53%
+pubmed L1 K6 [10/10] qk Acc 89.38% F1 89.10%
+pubmed L1 K6 | Baseline runs: 0/10 | QK runs: 10/10 | QK Acc: 90.05 | QK F1: 89.73
+pubmed L2 K3 [1/10] qk Acc 89.15% F1 88.72%
+pubmed L2 K3 [2/10] qk Acc 90.01% F1 89.73%
+pubmed L2 K3 [3/10] qk Acc 90.52% F1 90.10%
+pubmed L2 K3 [4/10] qk Acc 89.73% F1 89.38%
+pubmed L2 K3 [5/10] qk Acc 90.72% F1 90.58%
+pubmed L2 K3 [6/10] qk Acc 90.06% F1 89.76%
+pubmed L2 K3 [7/10] qk Acc 90.21% F1 90.05%
+pubmed L2 K3 [8/10] qk Acc 89.63% F1 89.43%
+pubmed L2 K3 [9/10] qk Acc 90.06% F1 89.77%
+pubmed L2 K3 [10/10] qk Acc 89.73% F1 89.44%
+pubmed L2 K3 | Baseline runs: 0/10 | QK runs: 10/10 | QK Acc: 89.98 | QK F1: 89.70
+pubmed L3 K2 [1/10] qk Acc 89.05% F1 88.66%
+pubmed L3 K2 [2/10] qk Acc 90.26% F1 90.05%
+pubmed L3 K2 [3/10] qk Acc 89.93% F1 89.66%
+pubmed L3 K2 [4/10] qk Acc 89.60% F1 89.22%
+pubmed L3 K2 [5/10] qk Acc 90.85% F1 90.57%
+pubmed L3 K2 [6/10] qk Acc 89.76% F1 89.43%
+pubmed L3 K2 [7/10] qk Acc 90.59% F1 90.35%
+pubmed L3 K2 [8/10] qk Acc 89.98% F1 89.78%
+pubmed L3 K2 [9/10] qk Acc 90.31% F1 90.00%
+pubmed L3 K2 [10/10] qk Acc 89.40% F1 89.09%
+pubmed L3 K2 | Baseline runs: 0/10 | QK runs: 10/10 | QK Acc: 89.97 | QK F1: 89.68
+pubmed L6 K1 [1/10] qk Acc 40.39% F1 20.82%
+pubmed L6 K1 [2/10] qk Acc 38.97% F1 18.81%
+pubmed L6 K1 [3/10] qk Acc 39.63% F1 24.45%
+pubmed L6 K1 [4/10] qk Acc 39.00% F1 18.70%
+pubmed L6 K1 [5/10] qk Acc 40.42% F1 19.39%
+pubmed L6 K1 [6/10] qk Acc 37.93% F1 18.73%
+pubmed L6 K1 [7/10] qk Acc 41.08% F1 19.41%
+pubmed L6 K1 [8/10] qk Acc 38.84% F1 18.65%
+pubmed L6 K1 [9/10] qk Acc 39.81% F1 23.24%
+pubmed L6 K1 [10/10] qk Acc 42.09% F1 30.25%
+pubmed L6 K1 | Baseline runs: 0/10 | QK runs: 10/10 | QK Acc: 39.81 | QK F1: 21.25
+pubmed L2 K2 [1/10] qk Acc 88.64% F1 88.34%
+pubmed L2 K2 [2/10] qk Acc 90.14% F1 89.78%
+pubmed L2 K2 [3/10] qk Acc 89.73% F1 89.28%
+pubmed L2 K2 [4/10] qk Acc 90.31% F1 90.06%
+pubmed L2 K2 [5/10] qk Acc 90.59% F1 90.33%
+pubmed L2 K2 [6/10] qk Acc 89.81% F1 89.43%
+pubmed L2 K2 [7/10] qk Acc 90.49% F1 90.31%
+pubmed L2 K2 [8/10] qk Acc 89.76% F1 89.43%
+pubmed L2 K2 [9/10] qk Acc 90.31% F1 89.95%
+pubmed L2 K2 [10/10] qk Acc 89.68% F1 89.37%
+pubmed L2 K2 | Baseline runs: 0/10 | QK runs: 10/10 | QK Acc: 89.95 | QK F1: 89.63
+Completed pubmed. Results: /root/autodl-tmp/p2/autodl_depth_hops/exp_results/depth_hops/autodl_01/pubmed
+/root/autodl-tmp/p2/autodl_depth_hops/exp_results/depth_hops/autodl_01 {'gpu': 'Tesla V100-PCIE-32GB', 'uuid': '', 'torch': '2.0.0+cu118', 'cuda': '11.8', 'cudnn': 8700}
+Preparing photo on cuda:0
+/root/miniconda3/lib/python3.8/site-packages/scipy/sparse/_index.py:146: SparseEfficiencyWarning: Changing the sparsity structure of a csr_matrix is expensive. lil_matrix is more efficient.
+  self._set_arrayXarray(i, j, x)
+/root/autodl-tmp/p2/autodl_depth_hops/archive/pre_release/models/orbit_factored.py:39: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at ../aten/src/ATen/SparseCsrTensorImpl.cpp:54.)
+  return torch.sparse_csr_tensor(torch.from_numpy(m.indptr), torch.from_numpy(m.indices),
+photo L1 K3 [1/10] qk Acc 95.75% F1 95.14%
+photo L1 K3 [2/10] qk Acc 94.84% F1 94.22%
+photo L1 K3 [3/10] qk Acc 95.16% F1 94.07%
+photo L1 K3 [4/10] qk Acc 94.97% F1 93.86%
+photo L1 K3 [5/10] qk Acc 95.69% F1 94.52%
+photo L1 K3 [6/10] qk Acc 95.42% F1 95.26%
+photo L1 K3 [7/10] qk Acc 95.95% F1 95.01%
+photo L1 K3 [8/10] qk Acc 95.16% F1 94.08%
+photo L1 K3 [9/10] qk Acc 95.95% F1 94.98%
+photo L1 K3 [10/10] qk Acc 95.88% F1 95.20%
+photo L1 K3 | Baseline runs: 0/10 | QK runs: 10/10 | QK Acc: 95.48 | QK F1: 94.64
+photo L2 K2 [1/10] qk Acc 96.14% F1 95.51%
+photo L2 K2 [2/10] qk Acc 95.62% F1 95.11%
+photo L2 K2 [3/10] qk Acc 95.82% F1 94.86%
+photo L2 K2 [4/10] qk Acc 94.77% F1 93.57%
+photo L2 K2 [5/10] qk Acc 95.82% F1 94.76%
+photo L2 K2 [6/10] qk Acc 95.69% F1 95.41%
+photo L2 K2 [7/10] qk Acc 95.82% F1 94.79%
+photo L2 K2 [8/10] qk Acc 95.49% F1 94.41%
+photo L2 K2 [9/10] qk Acc 96.01% F1 94.88%
+photo L2 K2 [10/10] qk Acc 96.08% F1 95.46%
+photo L2 K2 | Baseline runs: 0/10 | QK runs: 10/10 | QK Acc: 95.73 | QK F1: 94.88
+photo L3 K1 [1/10] qk Acc 95.88% F1 95.05%
+photo L3 K1 [2/10] qk Acc 95.23% F1 94.58%
+photo L3 K1 [3/10] qk Acc 95.56% F1 94.29%
+photo L3 K1 [4/10] qk Acc 94.71% F1 93.48%
+photo L3 K1 [5/10] qk Acc 95.95% F1 94.80%
+photo L3 K1 [6/10] qk Acc 95.69% F1 95.09%
+photo L3 K1 [7/10] qk Acc 95.62% F1 94.71%
+photo L3 K1 [8/10] qk Acc 95.42% F1 94.46%
+photo L3 K1 [9/10] qk Acc 95.95% F1 95.19%
+photo L3 K1 [10/10] qk Acc 96.21% F1 95.49%
+photo L3 K1 | Baseline runs: 0/10 | QK runs: 10/10 | QK Acc: 95.62 | QK F1: 94.71
+Completed photo. Results: /root/autodl-tmp/p2/autodl_depth_hops/exp_results/depth_hops/autodl_01/photo
+Preparing wikics on cuda:0
+wikics L1 K8 [1/10] qk Acc 85.43% F1 84.13%
+wikics L1 K8 [2/10] qk Acc 85.82% F1 83.99%
+wikics L1 K8 [3/10] qk Acc 86.25% F1 84.21%
+wikics L1 K8 [4/10] qk Acc 85.39% F1 83.88%
+wikics L1 K8 [5/10] qk Acc 84.49% F1 82.65%
+wikics L1 K8 [6/10] qk Acc 85.01% F1 83.47%
+wikics L1 K8 [7/10] qk Acc 85.31% F1 83.16%
+wikics L1 K8 [8/10] qk Acc 85.43% F1 83.54%
+wikics L1 K8 [9/10] qk Acc 85.78% F1 84.23%
+wikics L1 K8 [10/10] qk Acc 85.99% F1 84.29%
+wikics L1 K8 | Baseline runs: 0/10 | QK runs: 10/10 | QK Acc: 85.49 | QK F1: 83.75
+wikics L2 K4 [1/10] qk Acc 85.05% F1 83.32%
+wikics L2 K4 [2/10] qk Acc 85.43% F1 84.46%
+wikics L2 K4 [3/10] qk Acc 86.63% F1 84.89%
+wikics L2 K4 [4/10] qk Acc 85.48% F1 83.69%
+wikics L2 K4 [5/10] qk Acc 84.71% F1 82.77%
+wikics L2 K4 [6/10] qk Acc 85.35% F1 83.58%
+wikics L2 K4 [7/10] qk Acc 85.52% F1 83.47%
+wikics L2 K4 [8/10] qk Acc 85.13% F1 83.26%
+wikics L2 K4 [9/10] qk Acc 84.41% F1 82.58%
+wikics L2 K4 [10/10] qk Acc 84.96% F1 83.25%
+wikics L2 K4 | Baseline runs: 0/10 | QK runs: 10/10 | QK Acc: 85.27 | QK F1: 83.53
+wikics L4 K2 [1/10] qk Acc 84.49% F1 82.62%
+wikics L4 K2 [2/10] qk Acc 64.50% F1 59.39%
+wikics L4 K2 [3/10] qk Acc 84.28% F1 82.55%
+wikics L4 K2 [4/10] qk Acc 83.34% F1 80.91%
+wikics L4 K2 [5/10] qk Acc 59.46% F1 54.28%
+wikics L4 K2 [6/10] qk Acc 84.49% F1 82.36%
+wikics L4 K2 [7/10] qk Acc 84.28% F1 81.77%
+wikics L4 K2 [8/10] qk Acc 27.55% F1 9.62%
+wikics L4 K2 [9/10] qk Acc 27.13% F1 9.61%
+wikics L4 K2 [10/10] qk Acc 84.24% F1 81.95%
+wikics L4 K2 | Baseline runs: 0/10 | QK runs: 10/10 | QK Acc: 68.38 | QK F1: 62.51
+wikics L4 K1 [1/10] qk Acc 84.92% F1 82.69%
+wikics L4 K1 [2/10] qk Acc 23.28% F1 5.82%
+wikics L4 K1 [3/10] qk Acc 85.48% F1 83.36%
+wikics L4 K1 [4/10] qk Acc 32.81% F1 9.13%
+wikics L4 K1 [5/10] qk Acc 23.37% F1 5.85%

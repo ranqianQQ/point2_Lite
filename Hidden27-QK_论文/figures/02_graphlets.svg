@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="402" viewBox="0 0 1440 402"><rect width="100%" height="100%" fill="white"/>
+<rect x="4" y="4" width="455" height="393" rx="12" fill="#f1f6fb" stroke="none" stroke-width="2"/>
+<text x="232" y="50" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="29" font-weight="700" text-anchor="middle" fill="#142e45">三棱柱图</text>
+<polyline points="61,284 158,242" fill="none" stroke="#7893a8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<polyline points="230,84 230,155" fill="none" stroke="#7893a8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<polyline points="399,284 302,242" fill="none" stroke="#7893a8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<polyline points="61,284 230,84" fill="none" stroke="#00786e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<polyline points="230,84 399,284" fill="none" stroke="#00786e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<polyline points="399,284 61,284" fill="none" stroke="#00786e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<polyline points="158,242 230,155" fill="none" stroke="#00786e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<polyline points="230,155 302,242" fill="none" stroke="#00786e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<polyline points="302,242 158,242" fill="none" stroke="#00786e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<circle cx="61" cy="284" r="11" fill="#142e45" stroke="white" stroke-width="2"/>
+<circle cx="230" cy="84" r="11" fill="#142e45" stroke="white" stroke-width="2"/>
+<circle cx="399" cy="284" r="11" fill="#142e45" stroke="white" stroke-width="2"/>
+<circle cx="158" cy="242" r="11" fill="#142e45" stroke="white" stroke-width="2"/>
+<circle cx="230" cy="155" r="11" fill="#142e45" stroke="white" stroke-width="2"/>
+<circle cx="302" cy="242" r="11" fill="#142e45" stroke="white" stroke-width="2"/>
+<text x="232" y="355" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#142e45">每条三角形边的计数为 1</text>
+<rect x="479" y="4" width="455" height="393" rx="12" fill="#f0f5f5" stroke="none" stroke-width="2"/>
+<text x="707" y="50" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="29" font-weight="700" text-anchor="middle" fill="#142e45">完全二部图 K₃,₃</text>
+<polyline points="584,90 828,90" fill="none" stroke="#7893a8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<polyline points="584,90 828,189" fill="none" stroke="#7893a8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<polyline points="584,90 828,288" fill="none" stroke="#7893a8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<polyline points="584,189 828,90" fill="none" stroke="#7893a8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<polyline points="584,189 828,189" fill="none" stroke="#7893a8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<polyline points="584,189 828,288" fill="none" stroke="#7893a8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<polyline points="584,288 828,90" fill="none" stroke="#7893a8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<polyline points="584,288 828,189" fill="none" stroke="#7893a8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<polyline points="584,288 828,288" fill="none" stroke="#7893a8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<circle cx="584" cy="90" r="11" fill="#142e45" stroke="white" stroke-width="2"/>
+<circle cx="584" cy="189" r="11" fill="#142e45" stroke="white" stroke-width="2"/>
+<circle cx="584" cy="288" r="11" fill="#142e45" stroke="white" stroke-width="2"/>
+<circle cx="828" cy="90" r="11" fill="#142e45" stroke="white" stroke-width="2"/>
+<circle cx="828" cy="189" r="11" fill="#142e45" stroke="white" stroke-width="2"/>
+<circle cx="828" cy="288" r="11" fill="#142e45" stroke="white" stroke-width="2"/>
+<text x="707" y="355" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#142e45">所有边的三角形计数均为 0</text>
+<rect x="952" y="4" width="484" height="393" rx="12" fill="#fbf5eb" stroke="none" stroke-width="2"/>
+<text x="1194" y="55" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="27" font-weight="700" text-anchor="middle" fill="#1e5792">相同的属性传播</text>
+<text x="1194" y="108" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="#142e45">6 个节点，度数均为 3</text>
+<text x="1194" y="148" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="#142e45">各节点的输入向量相同</text>
+<text x="1194" y="190" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="#142e45">任意跳的归一化聚合均相同</text>
+<text x="1194" y="265" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="27" font-weight="700" text-anchor="middle" fill="#00786e">不同的轨道掩码</text>
+<text x="1194" y="316" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="#142e45">三棱柱图中三角形关系有效</text>
+<text x="1194" y="357" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="#142e45">完全二部图中该关系缺失</text>
+<polyline points="997,222 1391,222" fill="none" stroke="#cdbd9f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+</svg>

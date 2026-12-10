@@ -19,26 +19,26 @@ def projection(in_dim: int, config: Config, dropout: float) -> nn.Sequential:
 
 
 class ChannelFusion(nn.Module):
-    """Mix the self and neighbor channels with node-specific attention."""
+    """Mix hops 0 through K with node-specific attention."""
 
-    def __init__(self, width: int):
+    def __init__(self, width: int, channels: int):
         super().__init__()
-        self.weights = nn.ParameterList([nn.Parameter(torch.empty(width, width)) for _ in range(2)])
-        self.vectors = nn.ParameterList([nn.Parameter(torch.empty(width, 1)) for _ in range(2)])
-        self.norms = nn.ModuleList([nn.LayerNorm(width) for _ in range(2)])
-        self.interaction = nn.Parameter(torch.empty(2, 2))
+        self.weights = nn.ParameterList([nn.Parameter(torch.empty(width, width)) for _ in range(channels)])
+        self.vectors = nn.ParameterList([nn.Parameter(torch.empty(width, 1)) for _ in range(channels)])
+        self.norms = nn.ModuleList([nn.LayerNorm(width) for _ in range(channels)])
+        self.interaction = nn.Parameter(torch.empty(channels, channels))
         bound = 1 / math.sqrt(width)
         for weight, vector in zip(self.weights, self.vectors):
             nn.init.uniform_(weight, -bound, bound)
             nn.init.uniform_(vector, -1, 1)
-        nn.init.uniform_(self.interaction, -1 / math.sqrt(2), 1 / math.sqrt(2))
+        nn.init.uniform_(self.interaction, -1 / math.sqrt(channels), 1 / math.sqrt(channels))
 
-    def forward(self, own: torch.Tensor, neighbors: torch.Tensor) -> torch.Tensor:
-        channels = [F.relu(x @ w) for x, w in zip((own, neighbors), self.weights)]
+    def forward(self, hops: list[torch.Tensor]) -> torch.Tensor:
+        channels = [F.relu(x @ w) for x, w in zip(hops, self.weights)]
         scores = torch.cat([norm(x) @ v for x, norm, v in
                             zip(channels, self.norms, self.vectors)], dim=1)
-        weights = (scores.sigmoid() @ self.interaction / 2).softmax(dim=1)
-        return 2 * (weights.unsqueeze(-1) * torch.stack(channels, dim=1)).sum(dim=1)
+        weights = (scores.sigmoid() @ self.interaction / len(hops)).softmax(dim=1)
+        return len(hops) * (weights.unsqueeze(-1) * torch.stack(channels, dim=1)).sum(dim=1)
 
 
 class GraphLayer(nn.Module):
@@ -52,16 +52,19 @@ class GraphLayer(nn.Module):
             self.input = projection(in_dim, config, dropout)
             in_dim = config.hidden_dim
             dropout = config.hidden_dropout
-        self.own = projection(in_dim, config, dropout)
-        self.neighbors = projection(in_dim, config, dropout)
-        self.bias = nn.Parameter(torch.zeros(in_dim))
-        self.fusion = ChannelFusion(config.hidden_dim)
+        self.transforms = nn.ModuleList(
+            projection(in_dim, config, dropout) for _ in range(config.hops + 1)
+        )
+        self.bias = nn.Parameter(torch.zeros(config.hops, in_dim))
+        self.fusion = ChannelFusion(config.hidden_dim, config.hops + 1)
 
     def forward(self, x: torch.Tensor, adjacency: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
         x = self.input(x)
-        neighbors = torch.sparse.mm(adjacency, x) + self.bias
-        own = self.own(x)
-        return self.fusion(own, self.neighbors(neighbors)), own
+        hops = [self.transforms[0](x)]
+        for i in range(1, len(self.transforms)):
+            x = torch.sparse.mm(adjacency, x) + self.bias[i - 1]
+            hops.append(self.transforms[i](x))
+        return self.fusion(hops), hops[0]
 
 
 class OrbitAttention(nn.Module):

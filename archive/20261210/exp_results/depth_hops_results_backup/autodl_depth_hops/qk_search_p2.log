@@ -1,0 +1,60 @@
+/root/autodl-tmp/p2/autodl_depth_hops/exp_results/depth_hops/autodl_01 {'gpu': 'Tesla V100-PCIE-32GB', 'uuid': '', 'torch': '2.0.0+cu118', 'cuda': '11.8', 'cudnn': 8700}
+Preparing pubmed on cuda:0
+/root/miniconda3/lib/python3.8/site-packages/scipy/sparse/_index.py:146: SparseEfficiencyWarning: Changing the sparsity structure of a csr_matrix is expensive. lil_matrix is more efficient.
+  self._set_arrayXarray(i, j, x)
+pubmed L1 K6 [1/10] qk Acc 88.79% F1 88.35%
+pubmed L1 K6 [2/10] qk Acc 90.34% F1 90.06%
+pubmed L1 K6 [3/10] qk Acc 90.29% F1 89.87%
+pubmed L1 K6 [4/10] qk Acc 90.16% F1 89.91%
+pubmed L1 K6 [5/10] qk Acc 90.97% F1 90.75%
+pubmed L1 K6 [6/10] qk Acc 89.66% F1 89.24%
+pubmed L1 K6 [7/10] qk Acc 90.16% F1 89.84%
+pubmed L1 K6 [8/10] qk Acc 89.91% F1 89.61%
+pubmed L1 K6 [9/10] qk Acc 90.80% F1 90.53%
+pubmed L1 K6 [10/10] qk Acc 89.38% F1 89.10%
+pubmed L1 K6 | Baseline runs: 0/10 | QK runs: 10/10 | QK Acc: 90.05 | QK F1: 89.73
+pubmed L2 K3 [1/10] qk Acc 89.15% F1 88.72%
+pubmed L2 K3 [2/10] qk Acc 90.01% F1 89.73%
+pubmed L2 K3 [3/10] qk Acc 90.52% F1 90.10%
+pubmed L2 K3 [4/10] qk Acc 89.73% F1 89.38%
+pubmed L2 K3 [5/10] qk Acc 90.72% F1 90.58%
+pubmed L2 K3 [6/10] qk Acc 90.06% F1 89.76%
+pubmed L2 K3 [7/10] qk Acc 90.21% F1 90.05%
+pubmed L2 K3 [8/10] qk Acc 89.63% F1 89.43%
+pubmed L2 K3 [9/10] qk Acc 90.06% F1 89.77%
+pubmed L2 K3 [10/10] qk Acc 89.73% F1 89.44%
+pubmed L2 K3 | Baseline runs: 0/10 | QK runs: 10/10 | QK Acc: 89.98 | QK F1: 89.70
+pubmed L3 K2 [1/10] qk Acc 89.05% F1 88.66%
+pubmed L3 K2 [2/10] qk Acc 90.26% F1 90.05%
+pubmed L3 K2 [3/10] qk Acc 89.93% F1 89.66%
+pubmed L3 K2 [4/10] qk Acc 89.60% F1 89.22%
+pubmed L3 K2 [5/10] qk Acc 90.85% F1 90.57%
+pubmed L3 K2 [6/10] qk Acc 89.76% F1 89.43%
+pubmed L3 K2 [7/10] qk Acc 90.59% F1 90.35%
+pubmed L3 K2 [8/10] qk Acc 89.98% F1 89.78%
+pubmed L3 K2 [9/10] qk Acc 90.31% F1 90.00%
+pubmed L3 K2 [10/10] qk Acc 89.40% F1 89.09%
+pubmed L3 K2 | Baseline runs: 0/10 | QK runs: 10/10 | QK Acc: 89.97 | QK F1: 89.68
+pubmed L6 K1 [1/10] qk Acc 40.39% F1 20.82%
+pubmed L6 K1 [2/10] qk Acc 38.97% F1 18.81%
+pubmed L6 K1 [3/10] qk Acc 39.63% F1 24.45%
+pubmed L6 K1 [4/10] qk Acc 39.00% F1 18.70%
+pubmed L6 K1 [5/10] qk Acc 40.42% F1 19.39%
+pubmed L6 K1 [6/10] qk Acc 37.93% F1 18.73%
+pubmed L6 K1 [7/10] qk Acc 41.08% F1 19.41%
+pubmed L6 K1 [8/10] qk Acc 38.84% F1 18.65%
+pubmed L6 K1 [9/10] qk Acc 39.81% F1 23.24%
+pubmed L6 K1 [10/10] qk Acc 42.09% F1 30.25%
+pubmed L6 K1 | Baseline runs: 0/10 | QK runs: 10/10 | QK Acc: 39.81 | QK F1: 21.25
+pubmed L2 K2 [1/10] qk Acc 88.64% F1 88.34%
+pubmed L2 K2 [2/10] qk Acc 90.14% F1 89.78%
+pubmed L2 K2 [3/10] qk Acc 89.73% F1 89.28%
+pubmed L2 K2 [4/10] qk Acc 90.31% F1 90.06%
+pubmed L2 K2 [5/10] qk Acc 90.59% F1 90.33%
+pubmed L2 K2 [6/10] qk Acc 89.81% F1 89.43%
+pubmed L2 K2 [7/10] qk Acc 90.49% F1 90.31%
+pubmed L2 K2 [8/10] qk Acc 89.76% F1 89.43%
+pubmed L2 K2 [9/10] qk Acc 90.31% F1 89.95%
+pubmed L2 K2 [10/10] qk Acc 89.68% F1 89.37%
+pubmed L2 K2 | Baseline runs: 0/10 | QK runs: 10/10 | QK Acc: 89.95 | QK F1: 89.63
+Completed pubmed. Results: /root/autodl-tmp/p2/autodl_depth_hops/exp_results/depth_hops/autodl_01/pubmed

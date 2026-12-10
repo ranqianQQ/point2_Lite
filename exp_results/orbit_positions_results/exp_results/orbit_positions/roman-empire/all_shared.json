@@ -1,0 +1,123 @@
+{
+  "dataset": "roman-empire",
+  "mode": "all_shared",
+  "config": {
+    "graph_file": "roman_empire.npz",
+    "hidden_dim": 256,
+    "orbit_dim": 32,
+    "depth": 5,
+    "learning_rate": 0.01,
+    "orbit_lr_multiplier": 1.0,
+    "weight_decay": 5e-05,
+    "patience": 200,
+    "input_dropout": 0.5,
+    "hidden_dropout": 0.2,
+    "classifier_dropout": 0.4,
+    "pre_project": true,
+    "batch_norm": true,
+    "relu": true,
+    "normalize_features": false
+  },
+  "records": [
+    {
+      "split": 0,
+      "seed": 42,
+      "epochs": 2000,
+      "best_epoch": 1969,
+      "best_val_accuracy": 0.8750689029693604,
+      "test_accuracy": 0.8755791187286377,
+      "test_macro_f1": 0.8270315527915955,
+      "split_hash": "5bb8395b6b3465ec913ae4732934663bbbe4bcacd6ff721148cd5ded6d2252c6"
+    },
+    {
+      "split": 1,
+      "seed": 43,
+      "epochs": 1049,
+      "best_epoch": 849,
+      "best_val_accuracy": 0.8792057037353516,
+      "test_accuracy": 0.8773439526557922,
+      "test_macro_f1": 0.8485078811645508,
+      "split_hash": "24a86f9d99014cf246d522e0c2aa056ac0e6a5fada9ab68746d02b0fb5739818"
+    },
+    {
+      "split": 2,
+      "seed": 44,
+      "epochs": 1329,
+      "best_epoch": 1129,
+      "best_val_accuracy": 0.8834803700447083,
+      "test_accuracy": 0.8729318380355835,
+      "test_macro_f1": 0.8332753777503967,
+      "split_hash": "0469e34d7bff96496330a848b2d2f80c09128a851e35d35189dddfa96798cfbe"
+    },
+    {
+      "split": 3,
+      "seed": 45,
+      "epochs": 960,
+      "best_epoch": 760,
+      "best_val_accuracy": 0.8927192091941833,
+      "test_accuracy": 0.8819766044616699,
+      "test_macro_f1": 0.850471556186676,
+      "split_hash": "76274c501c23aa7bc31b8f689c46754351833f6458fdb907ccaa4d6b379931cd"
+    },
+    {
+      "split": 4,
+      "seed": 46,
+      "epochs": 969,
+      "best_epoch": 769,
+      "best_val_accuracy": 0.8885824084281921,
+      "test_accuracy": 0.8848444819450378,
+      "test_macro_f1": 0.8490813374519348,
+      "split_hash": "da5a3d1a1b5a72c57f7e956ca4da961bd51c88ba70125df48ff50f921b32b166"
+    },
+    {
+      "split": 5,
+      "seed": 47,
+      "epochs": 810,
+      "best_epoch": 610,
+      "best_val_accuracy": 0.8856866359710693,
+      "test_accuracy": 0.885506272315979,
+      "test_macro_f1": 0.845720112323761,
+      "split_hash": "46b28d4973b5fda162147ff4a53935b5b906f37c896c0363ff9206dcc49c0503"
+    },
+    {
+      "split": 6,
+      "seed": 48,
+      "epochs": 907,
+      "best_epoch": 707,
+      "best_val_accuracy": 0.8891339898109436,
+      "test_accuracy": 0.8872711062431335,
+      "test_macro_f1": 0.8583983778953552,
+      "split_hash": "fa422ac7db4f19514e197b3c9738958b75904179d26f9c07d72425c850b58851"
+    },
+    {
+      "split": 7,
+      "seed": 49,
+      "epochs": 1782,
+      "best_epoch": 1582,
+      "best_val_accuracy": 0.8829287886619568,
+      "test_accuracy": 0.8702846169471741,
+      "test_macro_f1": 0.837800920009613,
+      "split_hash": "5bf642780b716e670ff861c3633edeaaae5923411685bff1402196e2ab9d39bf"
+    },
+    {
+      "split": 8,
+      "seed": 50,
+      "epochs": 1159,
+      "best_epoch": 959,
+      "best_val_accuracy": 0.8916160464286804,
+      "test_accuracy": 0.8985219597816467,
+      "test_macro_f1": 0.8641726970672607,
+      "split_hash": "0b795e9e03160376fe1ccdeaefc53e81e444adda2d0fef3aeb1df7ff323e65a0"
+    },
+    {
+      "split": 9,
+      "seed": 51,
+      "epochs": 1378,
+      "best_epoch": 1178,
+      "best_val_accuracy": 0.8749310374259949,
+      "test_accuracy": 0.8744760751724243,
+      "test_macro_f1": 0.8331295251846313,
+      "split_hash": "8f56b435e99ca3e30348617f6991985e3e0f9644b1641912c4c41d99cb75d30e"
+    }
+  ]
+}
